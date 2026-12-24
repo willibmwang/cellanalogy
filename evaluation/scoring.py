@@ -30,11 +30,14 @@ def evaluate(trace, other, ref, support, baseline_loss, copy_loss, real_loss):
         status="ok",
         poisson_b_energy=baseline_loss,
         copy_energy=copy_loss,
-        real_energy=real_loss,
+        energy=float("nan"),
+        energy_on_real_subset=float("nan"),
+        real_energy=float("nan"),
         elapsed_ms=trace.get("elapsed_ms"),
     )
     if other is not None:
         row["swap_pair_valid"] = 0.0
+        row["swap_gain"] = row["swap_win"] = float("nan")
     try:
         pred = validate(trace.get("prediction"), width)
     except ValueError as err:
@@ -49,6 +52,7 @@ def evaluate(trace, other, ref, support, baseline_loss, copy_loss, real_loss):
     anchors = set(map(tuple, support["B"]))
     row["copied_b_fraction"] = sum(tuple(x) in anchors for x in trace["prediction"]) / len(pred)
     if real_loss is not None:
+        row["real_energy"] = real_loss
         row["energy_on_real_subset"] = row["energy"]
     if other is not None:
         try:

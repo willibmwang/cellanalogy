@@ -19,12 +19,22 @@ def main():
     run.add_argument("--seed", type=int, default=SEED, help="built-in comparator seed")
     run.add_argument("--method", choices=["baselines", *METHODS], default="baselines")
     run.add_argument("--name", help="external system and version")
+    run.add_argument(
+        "--frozen", action="store_true", help="one stateless in-context request per episode"
+    )
     run.add_argument("--timeout", type=int, default=60, help="seconds per external phase")
     run.add_argument("--adapter", nargs=argparse.REMAINDER, help="trusted adapter command, place last")
     score = sub.add_parser("score", help="check and score a sealed prediction log")
     score.add_argument("path", type=Path)
+    targets = sub.add_parser("targets", help="test response to C after grading the full suite")
+    targets.add_argument("path", type=Path)
     args = vars(parser.parse_args())
-    if args.pop("command") == "run":
+    command = args.pop("command")
+    if command == "targets":
+        from .targets import score_targets
+
+        score_targets(**args)
+    elif command == "run":
         from .runner import collect
 
         if args["adapter"] == [] or args["timeout"] <= 0:

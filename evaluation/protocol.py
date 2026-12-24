@@ -6,8 +6,6 @@ from hashlib import sha256
 import json
 import random
 
-import numpy as np
-
 from alpha.donor_controls import index as donor_index
 from alpha.episodes import QUOTAS, SEED
 

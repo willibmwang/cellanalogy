@@ -95,6 +95,10 @@ def main():
     elif args.phase == "generate":
         result = generate(packet["state"], packet["query"])
     else:
+        if "messages" in packet:
+            # Exercise the frozen adapter interface locally without calling a provider.
+            content = json.loads(packet["messages"][-1]["content"])
+            packet = {**content["support"], **content["query"]}
         result = predict(packet, args.method, args.seed)
     print(json.dumps(result, separators=(",", ":"), allow_nan=False))
 

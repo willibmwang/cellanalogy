@@ -70,11 +70,34 @@ def call(adapter, phase, packet, timeout):
         raise AdapterError(phase + "_json") from e
 
 
-def attempt(episode, support, method, seed, adapter, timeout):
+def frozen_prefix(support):
+    """Use only the support packet to prepare an in-context prompt. No optimizer or model call."""
+    blocks = "B contains three anchor types in the given block sizes."
+    if "A" in support:
+        blocks += " A has the same three types in matching block order."
+        blocks += " Cells are paired by row." if support["paired_anchors"] else " Cells are unpaired."
+    return dict(
+        system=(
+            "Use only the supplied observations. Do not use tools, retrieval, additional examples or "
+            "parameter updates. " + blocks + " C contains a fourth type in the giver domain. "
+            "Each domain uses its own feature order. Predict eight new profiles of C's type "
+            "in the receiver donor and domain in B column order. Return only a JSON array "
+            "of eight rows of nonnegative integer counts with the requested output_shape."
+        ),
+        support={k: v for k, v in support.items() if k != "instruction"},
+    )
+
+
+def attempt(episode, support, method, seed, adapter, timeout, in_context=False):
     start = monotonic()
     trace = {}
     try:
-        state = call(adapter, "fit", support, timeout) if adapter else worker.fit(support, method, seed)
+        if in_context:
+            state = frozen_prefix(support)
+        else:
+            state = (
+                call(adapter, "fit", support, timeout) if adapter else worker.fit(support, method, seed)
+            )
         if not isinstance(state, dict):
             raise AdapterError("fit_not_object")
         # A serialized commitment prevents mutable state from crossing the boundary.
@@ -84,11 +107,24 @@ def attempt(episode, support, method, seed, adapter, timeout):
         query = episode.query()
         trace["query_sha256"] = digest(query)
         state = json.loads(frozen)
-        prediction = (
-            call(adapter, "generate", dict(state=state, query=query), timeout)
-            if adapter
-            else worker.generate(state, query)
-        )
+        if in_context:
+            messages = [
+                dict(role="system", content=state["system"]),
+                dict(
+                    role="user",
+                    content=json.dumps(
+                        {"support": state["support"], "query": {"C": query["C"]}},
+                        separators=(",", ":"),
+                        allow_nan=False,
+                    ),
+                ),
+            ]
+            trace["request_sha256"] = digest(messages)
+            prediction = call(adapter, "predict", {"messages": messages}, timeout)
+        elif adapter:
+            prediction = call(adapter, "generate", dict(state=state, query=query), timeout)
+        else:
+            prediction = worker.generate(state, query)
         trace["prediction"] = prediction
     except AdapterError as e:
         trace["error"] = str(e)
@@ -106,6 +142,7 @@ def collect(
     method="baselines",
     name=None,
     adapter=None,
+    frozen=False,
     timeout=60,
     root=None,
 ):
@@ -116,8 +153,8 @@ def collect(
             raise ValueError("Give the external adapter a unique --name and omit --method")
         models = [name]
     else:
-        if name:
-            raise ValueError("--name requires --adapter")
+        if name or frozen:
+            raise ValueError("--name and --frozen require --adapter")
         models = (
             [m for m in worker.METHODS if context == "ab" or m != "poisson-abc"]
             if method == "baselines"
@@ -129,6 +166,7 @@ def collect(
     config = dict(suite=suite, visibility=visibility, context=context, c_cells=c_cells, seed=seed)
     manifest = dict(
         **snapshot(reader),
+        mode="frozen" if frozen else "fit-generate",
         config=config,
         models=models,
         started=stamp(),
@@ -149,7 +187,7 @@ def collect(
             record = dict(
                 case=case.matched["id"],
                 support_sha256=digest(support),
-                outputs={m: attempt(ep, support, m, seed, adapter, timeout) for m in models},
+                outputs={m: attempt(ep, support, m, seed, adapter, timeout, frozen) for m in models},
             )
             stream.write(encode(record).decode() + "\n")
             total += 1

@@ -2,7 +2,7 @@
 
 **Can a model generate the missing cell population of a particular human donor from a few examples across species?**
 
-OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. No model scores are included.
+OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. [Five local baselines](evaluation/results/README.md) have been scored. Frontier models have yet to be evaluated.
 
 The [benchmark assessment](alpha/metadata/README.md) reports **62 study donors and 79 cell-type labels**, including **54 targets**. For cross-species transfers into humans, 26 people supply 216 donor and target groups. The strongest candidate for a donor holdout is adipose tissue with 13 people and six mice.
 
@@ -18,6 +18,16 @@ The [benchmark assessment](alpha/metadata/README.md) reports **62 study donors a
 | A fourth cell type | **C** · 16 observed cells | **D** · Generate 8 profiles. Hide real profiles for scoring. |
 
 Use one tissue and a single donor on each side within an episode. Split anchors 11/11/10. Every type, including each anchor, must have at least **three distinct donors per tested domain**. In the current screen the same three or more donors in each domain must individually meet all four quotas. Paired measurements, repeat libraries, extra cell draws and pooled samples cannot stand in for independent donors.
+
+## How do we test few-shot transfer?
+
+Use [the evaluation environment](evaluation/README.md) to give a frozen model three anchor correspondences and a query from a new cell type. A separate track lets a method fit on A and B before the organizer reveals C. Both tracks keep D private. The [scorecard](evaluation/results/README.md) tests population fidelity, responses to changes in C, and responses to a different donor in B.
+
+```bash
+# Requires the local measured alpha and alpha/requirements.txt
+python -m evaluation run runs/pilot
+python -m evaluation score runs/pilot
+```
 
 ## Which designs are feasible in the larger studies?
 
@@ -57,6 +67,6 @@ python3 cross_modality/audit.py
 python3 -m unittest discover -s tests -v
 ```
 
-The next evaluation should compare full A+B+C against C alone, B+C and a different donor's B, holding tissue, anchor identities, assay and cell budget fixed. Score distributional fidelity against withheld measurements, calibrate with independent real-versus-real draws and report whether the correct donor's B improves the result. Small reference groups can support feasibility checks while giving noisy estimates of distributional fidelity.
+Use the full and B+C conditions to measure the added value of A on the same cases. The alpha supports real-cell calibration and controlled donor swaps. Small reference groups can support feasibility checks while giving noisy estimates of distributional fidelity.
 
 **Scope.** Retrospective research benchmark under development. Human data are observational and the scientific task is population-level generation. Clinical conclusions and prospective validation are outside this screen. The [earlier evidence-revision pilot](docs/evidence-pilot.md) remains separate.

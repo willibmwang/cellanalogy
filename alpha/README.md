@@ -21,6 +21,8 @@ Species comparisons match tissue and use one donor per side. Several runs from t
 
 ## Run a model
 
+For benchmark runs use the [two-stage controller and private grader](../evaluation/README.md). It separates fitting on A/B from prediction using C, supplies a separate frozen in-context interface and omits the sequential episode ID from worker packets. The single-object export below is useful for inspection and custom trusted adapters.
+
 [This mouse → mouse lemur example](examples/mouse-to-lemur.json) is one complete worker input. For the local release, a trusted runner can read a single example from the compressed stream using the Python standard library.
 
 ```python

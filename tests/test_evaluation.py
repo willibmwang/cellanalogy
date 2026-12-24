@@ -1,6 +1,7 @@
 """Mechanical controls for staged support, held-out labels and failure accounting."""
 
 from pathlib import Path
+import json
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -19,6 +20,7 @@ if ad is not None:
     from evaluation.protocol import assignments, Episode, reserve_rows
     from evaluation.runner import attempt, collect, AdapterError
     from evaluation.scoring import aggregate, evaluate, score_run
+    from evaluation.targets import eligible_pairs, target_score
 
 
 @unittest.skipIf(ad is None, "Install alpha/requirements.txt first")
@@ -146,6 +148,37 @@ class EvaluationTests(unittest.TestCase):
         ]
         report, _ = aggregate(pd.DataFrame(rows))
         self.assertEqual(report.energy.iloc[0], 6)
+
+    def test_frozen_mode_sends_one_stateless_request(self):
+        ep = Episode(
+            self.reader, next(assignments(self.tasks, self.reader, "pilot")), visibility="masked"
+        )
+        with patch("evaluation.runner.call", return_value=[[0] * 64] * 8) as model:
+            trace = attempt(ep, ep.support(), "frozen", 0, ["demo"], 1, True)
+        self.assertEqual(model.call_count, 1)
+        _, phase, packet, _ = model.call_args.args
+        self.assertEqual(phase, "predict")
+        self.assertIn("request_sha256", trace)
+        system, user = packet["messages"]
+        self.assertEqual(system["role"], "system")
+        item = json.loads(user["content"])
+        self.assertTrue({"C", "D", "id", "donor", "target", "tissue"}.isdisjoint(item["support"]))
+        self.assertEqual(item["query"], {"C": ep.query()["C"]})
+
+    def test_identical_support_target_pairing(self):
+        x, y = np.ones((8, 64)), np.zeros((8, 64))
+        self.assertEqual(target_score(x, y, x, y)["target_win"], 1)
+        self.assertEqual(target_score(x, y, y, x)["target_win"], 0)
+        self.assertEqual(target_score(x, x, x, y)["target_win"], 0.5)
+        self.assertEqual(target_score(None, y, x, y)["valid"], 0)
+        # Two eligible conditional targets must share support in three distinct donors.
+        tasks = [t for t in self.tasks if t["receiver"] == "test_human"]
+        others = [dict(t, target="fifth") for t in tasks]
+        donors = self.reader.data.obs.donor.tolist()
+        self.assertEqual(len(list(eligible_pairs(tasks + others, donors))), 1)
+        self.assertFalse(list(eligible_pairs(tasks + others[:2], donors)))
+        others[-1]["B"] = list(reversed(others[-1]["B"]))
+        self.assertFalse(list(eligible_pairs(tasks + others, donors)))
 
     def test_replay_and_tampering(self):
         path = self.root / "run"
