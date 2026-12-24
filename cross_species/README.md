@@ -31,3 +31,26 @@ For the three Tabula releases we counted observations from the full CELLxGENE H5
 - [Zemke et al., Nature 2023](https://doi.org/10.1038/s41586-023-06819-6) · [GSE229169 filtered metadata](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE229nnn/GSE229169/suppl/). Use the published subclass labels and primary libraries of three humans, three macaques and three marmosets. Exclude NeuN-enriched and repeat libraries. Mouse libraries in this study are pools and cannot count as individual donors. See the [study data guide](https://github.com/AllenInstitute/EnhancerBenchmark/blob/main/_pages/data.markdown).
 
 The inventory is derived from public metadata. Retain study attribution and respect [CELLxGENE terms](https://cellxgene.cziscience.com/tos). No cell barcodes, raw counts of gene expression or donor demographics are included.
+
+## A balanced panel for all 20 primate directions
+
+The [five-primate middle temporal gyrus study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10659116/) and its [author metadata](https://github.com/AllenInstitute/Great_Ape_MTG) allow an unusually clean comparison. The filtered subset contains 515,958 nuclei across 7 chimpanzees, 4 gorillas, 3 humans, 3 rhesus macaques and 3 marmosets. Of 57 published consensus types, [33 have at least 16 nuclei in every one of the 20 donors](five_primate_core.csv).
+
+Fix this core for a fair species comparison. Each of 33 targets admits 4,960 unordered triples of the remaining 32 types. That gives **163,680 templates per direction** with no donor or resampling multiplier. Each template can use any of the 20 ordered species pairs. The number of distinct molecular targets remains small relative to the number of possible prompts.
+
+Run `python3 cross_species/directions.py` to regenerate [directions.csv](directions.csv). The all-species panel fixes the anchor pool across species. The pair-only comparison can admit additional types supported by every donor of the two species. Each panel uses a minimum of 16 in every donor for all candidate types. Raising the real D floor further restricts the receiver targets. The separate five-primate row in [capacity.csv](capacity.csv) counts a broader human-receiver screen using the three-donor rule and exact 11/11/10 quotas. These counts overlap and answer different questions.
+
+### Rebuild the MTG counts
+
+Use the [NeMO archive](https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/) files named `{chimp,gorilla,human,rhesus,marmoset}_meta.RDS`. For each file the reduction is
+
+```r
+d <- readRDS(path)
+v <- d[grepl("_10x$", d$species_tech) & !d$dataset %in% "AIBS_L5", ]
+x <- as.data.frame(table(species = as.character(v$species),
+                         donor = as.character(v$donor),
+                         celltype = as.character(v$cross_species_cluster)), responseName = "n")
+x <- x[x$n > 0, ]
+```
+
+Map the sorted study donor codes to local integers within species. The cross-species cluster is an evaluation stratum. Do not feed the label or a joint embedding fitted on hidden profiles to the model. Confirm sample provenance before splitting. Two human donor codes occur in both the [MTG donor ledger](https://data.nemoarchive.org/publication_release/Great_Ape_MTG_Analysis/Human_Donors_By_Dataset.csv) and the [motor cortex study](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE229nnn/GSE229169/matrix/GSE229169-GPL24676_series_matrix.txt.gz). A local integer is not a cross-study key. Keep overlapping donors in one partition or keep these studies in the same evaluation partition.

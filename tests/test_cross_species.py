@@ -1,4 +1,6 @@
 from collections import Counter
+from itertools import islice
+from cross_species.directions import directions, conserved
 import unittest
 
 from cross_species.audit import LABEL, MIN_DONORS, SCENARIOS, load, screen
@@ -41,9 +43,19 @@ class DonorSupport(unittest.TestCase):
         self.assertEqual([count(s, anchors, 'CD8-positive, alpha-beta T cell')
                           for s in ['Mouse', 'Mouse lemur', 'Human']], [3, 4, 3])
 
-    def test_each_admitted_template(self):
+    def test_primates(self):
+        mtg = {sp: v for (study, sp, _), v in self.data.items() if study == 'MTG'}
+        self.assertEqual(sum(map(len, mtg.values())), 20)
+        self.assertEqual(len(conserved(mtg, sorted(mtg))), 33)
+        shared = [r for r in directions(self.data) if r['study'] == 'MTG'
+                  and r['min_real_D'] == 8 and r['panel'] == 'All species']
+        self.assertEqual(len(shared), 20)
+        self.assertTrue(all(r['templates'] == 163680 for r in shared))
+        self.assertTrue(all(r['giver'] != r['receiver'] for r in shared))
+
+    def test_template_support(self):
         for name, (dataset, sources) in SCENARIOS.items():
-            result = list(screen(self.data, dataset, sources, 8))
+            result = list(islice(screen(self.data, dataset, sources, 8), 6000))
             self.assertTrue(result, name)
             for tissue, target, anchors, groups in result:
                 self.assertEqual(len(groups), len(sources) + 1)

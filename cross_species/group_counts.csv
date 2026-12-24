@@ -6118,3 +6118,1142 @@ GSE229169,Marmoset,3,motor cortex,SNCG,137
 GSE229169,Marmoset,3,motor cortex,SST,409
 GSE229169,Marmoset,3,motor cortex,VIP,282
 GSE229169,Marmoset,3,motor cortex,VLMC,165
+MTG,Chimpanzee,1,middle temporal gyrus,Astro_1,123
+MTG,Chimpanzee,2,middle temporal gyrus,Astro_1,315
+MTG,Chimpanzee,3,middle temporal gyrus,Astro_1,484
+MTG,Chimpanzee,4,middle temporal gyrus,Astro_1,259
+MTG,Chimpanzee,5,middle temporal gyrus,Astro_1,963
+MTG,Chimpanzee,6,middle temporal gyrus,Astro_1,154
+MTG,Chimpanzee,7,middle temporal gyrus,Astro_1,343
+MTG,Chimpanzee,1,middle temporal gyrus,Chandelier_1,72
+MTG,Chimpanzee,2,middle temporal gyrus,Chandelier_1,114
+MTG,Chimpanzee,3,middle temporal gyrus,Chandelier_1,102
+MTG,Chimpanzee,4,middle temporal gyrus,Chandelier_1,106
+MTG,Chimpanzee,5,middle temporal gyrus,Chandelier_1,80
+MTG,Chimpanzee,6,middle temporal gyrus,Chandelier_1,44
+MTG,Chimpanzee,7,middle temporal gyrus,Chandelier_1,72
+MTG,Chimpanzee,1,middle temporal gyrus,Endo_1,54
+MTG,Chimpanzee,2,middle temporal gyrus,Endo_1,14
+MTG,Chimpanzee,3,middle temporal gyrus,Endo_1,30
+MTG,Chimpanzee,4,middle temporal gyrus,Endo_1,36
+MTG,Chimpanzee,5,middle temporal gyrus,Endo_1,128
+MTG,Chimpanzee,6,middle temporal gyrus,Endo_1,9
+MTG,Chimpanzee,7,middle temporal gyrus,Endo_1,13
+MTG,Chimpanzee,1,middle temporal gyrus,L2/3 IT_1,5742
+MTG,Chimpanzee,2,middle temporal gyrus,L2/3 IT_1,4336
+MTG,Chimpanzee,3,middle temporal gyrus,L2/3 IT_1,2608
+MTG,Chimpanzee,4,middle temporal gyrus,L2/3 IT_1,3291
+MTG,Chimpanzee,5,middle temporal gyrus,L2/3 IT_1,7073
+MTG,Chimpanzee,6,middle temporal gyrus,L2/3 IT_1,2136
+MTG,Chimpanzee,7,middle temporal gyrus,L2/3 IT_1,2496
+MTG,Chimpanzee,1,middle temporal gyrus,L2/3 IT_2,281
+MTG,Chimpanzee,2,middle temporal gyrus,L2/3 IT_2,225
+MTG,Chimpanzee,3,middle temporal gyrus,L2/3 IT_2,369
+MTG,Chimpanzee,4,middle temporal gyrus,L2/3 IT_2,341
+MTG,Chimpanzee,5,middle temporal gyrus,L2/3 IT_2,501
+MTG,Chimpanzee,6,middle temporal gyrus,L2/3 IT_2,151
+MTG,Chimpanzee,7,middle temporal gyrus,L2/3 IT_2,292
+MTG,Chimpanzee,1,middle temporal gyrus,L2/3 IT_3,2079
+MTG,Chimpanzee,2,middle temporal gyrus,L2/3 IT_3,1728
+MTG,Chimpanzee,3,middle temporal gyrus,L2/3 IT_3,814
+MTG,Chimpanzee,4,middle temporal gyrus,L2/3 IT_3,1121
+MTG,Chimpanzee,5,middle temporal gyrus,L2/3 IT_3,2090
+MTG,Chimpanzee,6,middle temporal gyrus,L2/3 IT_3,738
+MTG,Chimpanzee,7,middle temporal gyrus,L2/3 IT_3,775
+MTG,Chimpanzee,1,middle temporal gyrus,L4 IT_1,1629
+MTG,Chimpanzee,2,middle temporal gyrus,L4 IT_1,901
+MTG,Chimpanzee,3,middle temporal gyrus,L4 IT_1,1343
+MTG,Chimpanzee,4,middle temporal gyrus,L4 IT_1,1139
+MTG,Chimpanzee,5,middle temporal gyrus,L4 IT_1,1689
+MTG,Chimpanzee,6,middle temporal gyrus,L4 IT_1,653
+MTG,Chimpanzee,7,middle temporal gyrus,L4 IT_1,1799
+MTG,Chimpanzee,1,middle temporal gyrus,L4 IT_2,292
+MTG,Chimpanzee,2,middle temporal gyrus,L4 IT_2,115
+MTG,Chimpanzee,3,middle temporal gyrus,L4 IT_2,180
+MTG,Chimpanzee,4,middle temporal gyrus,L4 IT_2,126
+MTG,Chimpanzee,5,middle temporal gyrus,L4 IT_2,188
+MTG,Chimpanzee,6,middle temporal gyrus,L4 IT_2,66
+MTG,Chimpanzee,7,middle temporal gyrus,L4 IT_2,214
+MTG,Chimpanzee,1,middle temporal gyrus,L5 ET_1,40
+MTG,Chimpanzee,2,middle temporal gyrus,L5 ET_1,25
+MTG,Chimpanzee,3,middle temporal gyrus,L5 ET_1,5
+MTG,Chimpanzee,4,middle temporal gyrus,L5 ET_1,7
+MTG,Chimpanzee,5,middle temporal gyrus,L5 ET_1,17
+MTG,Chimpanzee,6,middle temporal gyrus,L5 ET_1,3
+MTG,Chimpanzee,7,middle temporal gyrus,L5 ET_1,18
+MTG,Chimpanzee,1,middle temporal gyrus,L5 ET_2,12
+MTG,Chimpanzee,2,middle temporal gyrus,L5 ET_2,27
+MTG,Chimpanzee,3,middle temporal gyrus,L5 ET_2,3
+MTG,Chimpanzee,4,middle temporal gyrus,L5 ET_2,5
+MTG,Chimpanzee,5,middle temporal gyrus,L5 ET_2,16
+MTG,Chimpanzee,6,middle temporal gyrus,L5 ET_2,3
+MTG,Chimpanzee,7,middle temporal gyrus,L5 ET_2,11
+MTG,Chimpanzee,1,middle temporal gyrus,L5 IT_1,288
+MTG,Chimpanzee,2,middle temporal gyrus,L5 IT_1,170
+MTG,Chimpanzee,3,middle temporal gyrus,L5 IT_1,294
+MTG,Chimpanzee,4,middle temporal gyrus,L5 IT_1,192
+MTG,Chimpanzee,5,middle temporal gyrus,L5 IT_1,272
+MTG,Chimpanzee,6,middle temporal gyrus,L5 IT_1,89
+MTG,Chimpanzee,7,middle temporal gyrus,L5 IT_1,260
+MTG,Chimpanzee,1,middle temporal gyrus,L5 IT_2,1821
+MTG,Chimpanzee,2,middle temporal gyrus,L5 IT_2,1327
+MTG,Chimpanzee,3,middle temporal gyrus,L5 IT_2,1187
+MTG,Chimpanzee,4,middle temporal gyrus,L5 IT_2,866
+MTG,Chimpanzee,5,middle temporal gyrus,L5 IT_2,1889
+MTG,Chimpanzee,6,middle temporal gyrus,L5 IT_2,419
+MTG,Chimpanzee,7,middle temporal gyrus,L5 IT_2,1388
+MTG,Chimpanzee,1,middle temporal gyrus,L5/6 NP_1,24
+MTG,Chimpanzee,2,middle temporal gyrus,L5/6 NP_1,16
+MTG,Chimpanzee,3,middle temporal gyrus,L5/6 NP_1,30
+MTG,Chimpanzee,4,middle temporal gyrus,L5/6 NP_1,24
+MTG,Chimpanzee,5,middle temporal gyrus,L5/6 NP_1,30
+MTG,Chimpanzee,6,middle temporal gyrus,L5/6 NP_1,5
+MTG,Chimpanzee,7,middle temporal gyrus,L5/6 NP_1,33
+MTG,Chimpanzee,1,middle temporal gyrus,L5/6 NP_2,189
+MTG,Chimpanzee,2,middle temporal gyrus,L5/6 NP_2,117
+MTG,Chimpanzee,3,middle temporal gyrus,L5/6 NP_2,265
+MTG,Chimpanzee,4,middle temporal gyrus,L5/6 NP_2,140
+MTG,Chimpanzee,5,middle temporal gyrus,L5/6 NP_2,234
+MTG,Chimpanzee,6,middle temporal gyrus,L5/6 NP_2,49
+MTG,Chimpanzee,7,middle temporal gyrus,L5/6 NP_2,222
+MTG,Chimpanzee,1,middle temporal gyrus,L6 CT_1,207
+MTG,Chimpanzee,2,middle temporal gyrus,L6 CT_1,76
+MTG,Chimpanzee,3,middle temporal gyrus,L6 CT_1,171
+MTG,Chimpanzee,4,middle temporal gyrus,L6 CT_1,67
+MTG,Chimpanzee,5,middle temporal gyrus,L6 CT_1,169
+MTG,Chimpanzee,6,middle temporal gyrus,L6 CT_1,12
+MTG,Chimpanzee,7,middle temporal gyrus,L6 CT_1,282
+MTG,Chimpanzee,1,middle temporal gyrus,L6 CT_2,26
+MTG,Chimpanzee,2,middle temporal gyrus,L6 CT_2,16
+MTG,Chimpanzee,3,middle temporal gyrus,L6 CT_2,18
+MTG,Chimpanzee,4,middle temporal gyrus,L6 CT_2,18
+MTG,Chimpanzee,5,middle temporal gyrus,L6 CT_2,29
+MTG,Chimpanzee,6,middle temporal gyrus,L6 CT_2,3
+MTG,Chimpanzee,7,middle temporal gyrus,L6 CT_2,28
+MTG,Chimpanzee,1,middle temporal gyrus,L6 IT Car3_1,58
+MTG,Chimpanzee,2,middle temporal gyrus,L6 IT Car3_1,46
+MTG,Chimpanzee,3,middle temporal gyrus,L6 IT Car3_1,57
+MTG,Chimpanzee,4,middle temporal gyrus,L6 IT Car3_1,57
+MTG,Chimpanzee,5,middle temporal gyrus,L6 IT Car3_1,87
+MTG,Chimpanzee,6,middle temporal gyrus,L6 IT Car3_1,30
+MTG,Chimpanzee,7,middle temporal gyrus,L6 IT Car3_1,44
+MTG,Chimpanzee,1,middle temporal gyrus,L6 IT Car3_2,279
+MTG,Chimpanzee,2,middle temporal gyrus,L6 IT Car3_2,205
+MTG,Chimpanzee,3,middle temporal gyrus,L6 IT Car3_2,252
+MTG,Chimpanzee,4,middle temporal gyrus,L6 IT Car3_2,216
+MTG,Chimpanzee,5,middle temporal gyrus,L6 IT Car3_2,317
+MTG,Chimpanzee,6,middle temporal gyrus,L6 IT Car3_2,92
+MTG,Chimpanzee,7,middle temporal gyrus,L6 IT Car3_2,282
+MTG,Chimpanzee,1,middle temporal gyrus,L6 IT_1,1174
+MTG,Chimpanzee,2,middle temporal gyrus,L6 IT_1,445
+MTG,Chimpanzee,3,middle temporal gyrus,L6 IT_1,448
+MTG,Chimpanzee,4,middle temporal gyrus,L6 IT_1,356
+MTG,Chimpanzee,5,middle temporal gyrus,L6 IT_1,692
+MTG,Chimpanzee,6,middle temporal gyrus,L6 IT_1,109
+MTG,Chimpanzee,7,middle temporal gyrus,L6 IT_1,783
+MTG,Chimpanzee,1,middle temporal gyrus,L6b_1,4
+MTG,Chimpanzee,2,middle temporal gyrus,L6b_1,1
+MTG,Chimpanzee,3,middle temporal gyrus,L6b_1,5
+MTG,Chimpanzee,4,middle temporal gyrus,L6b_1,1
+MTG,Chimpanzee,5,middle temporal gyrus,L6b_1,9
+MTG,Chimpanzee,7,middle temporal gyrus,L6b_1,21
+MTG,Chimpanzee,1,middle temporal gyrus,L6b_2,80
+MTG,Chimpanzee,2,middle temporal gyrus,L6b_2,72
+MTG,Chimpanzee,3,middle temporal gyrus,L6b_2,86
+MTG,Chimpanzee,4,middle temporal gyrus,L6b_2,47
+MTG,Chimpanzee,5,middle temporal gyrus,L6b_2,155
+MTG,Chimpanzee,6,middle temporal gyrus,L6b_2,12
+MTG,Chimpanzee,7,middle temporal gyrus,L6b_2,249
+MTG,Chimpanzee,1,middle temporal gyrus,L6b_3,10
+MTG,Chimpanzee,2,middle temporal gyrus,L6b_3,6
+MTG,Chimpanzee,3,middle temporal gyrus,L6b_3,15
+MTG,Chimpanzee,4,middle temporal gyrus,L6b_3,4
+MTG,Chimpanzee,5,middle temporal gyrus,L6b_3,19
+MTG,Chimpanzee,6,middle temporal gyrus,L6b_3,3
+MTG,Chimpanzee,7,middle temporal gyrus,L6b_3,25
+MTG,Chimpanzee,1,middle temporal gyrus,Lamp5_1,420
+MTG,Chimpanzee,2,middle temporal gyrus,Lamp5_1,354
+MTG,Chimpanzee,3,middle temporal gyrus,Lamp5_1,477
+MTG,Chimpanzee,4,middle temporal gyrus,Lamp5_1,311
+MTG,Chimpanzee,5,middle temporal gyrus,Lamp5_1,556
+MTG,Chimpanzee,6,middle temporal gyrus,Lamp5_1,231
+MTG,Chimpanzee,7,middle temporal gyrus,Lamp5_1,186
+MTG,Chimpanzee,1,middle temporal gyrus,Lamp5_2,123
+MTG,Chimpanzee,2,middle temporal gyrus,Lamp5_2,101
+MTG,Chimpanzee,3,middle temporal gyrus,Lamp5_2,184
+MTG,Chimpanzee,4,middle temporal gyrus,Lamp5_2,153
+MTG,Chimpanzee,5,middle temporal gyrus,Lamp5_2,301
+MTG,Chimpanzee,6,middle temporal gyrus,Lamp5_2,114
+MTG,Chimpanzee,7,middle temporal gyrus,Lamp5_2,37
+MTG,Chimpanzee,1,middle temporal gyrus,Lamp5_Lhx6_1,277
+MTG,Chimpanzee,2,middle temporal gyrus,Lamp5_Lhx6_1,170
+MTG,Chimpanzee,3,middle temporal gyrus,Lamp5_Lhx6_1,302
+MTG,Chimpanzee,4,middle temporal gyrus,Lamp5_Lhx6_1,224
+MTG,Chimpanzee,5,middle temporal gyrus,Lamp5_Lhx6_1,293
+MTG,Chimpanzee,6,middle temporal gyrus,Lamp5_Lhx6_1,116
+MTG,Chimpanzee,7,middle temporal gyrus,Lamp5_Lhx6_1,129
+MTG,Chimpanzee,1,middle temporal gyrus,Micro-PVM_1,22
+MTG,Chimpanzee,2,middle temporal gyrus,Micro-PVM_1,32
+MTG,Chimpanzee,3,middle temporal gyrus,Micro-PVM_1,46
+MTG,Chimpanzee,4,middle temporal gyrus,Micro-PVM_1,50
+MTG,Chimpanzee,5,middle temporal gyrus,Micro-PVM_1,29
+MTG,Chimpanzee,6,middle temporal gyrus,Micro-PVM_1,14
+MTG,Chimpanzee,7,middle temporal gyrus,Micro-PVM_1,39
+MTG,Chimpanzee,1,middle temporal gyrus,Oligo_1,801
+MTG,Chimpanzee,2,middle temporal gyrus,Oligo_1,798
+MTG,Chimpanzee,3,middle temporal gyrus,Oligo_1,1099
+MTG,Chimpanzee,4,middle temporal gyrus,Oligo_1,859
+MTG,Chimpanzee,5,middle temporal gyrus,Oligo_1,984
+MTG,Chimpanzee,6,middle temporal gyrus,Oligo_1,317
+MTG,Chimpanzee,7,middle temporal gyrus,Oligo_1,1690
+MTG,Chimpanzee,1,middle temporal gyrus,OPC_1,4
+MTG,Chimpanzee,2,middle temporal gyrus,OPC_1,6
+MTG,Chimpanzee,3,middle temporal gyrus,OPC_1,4
+MTG,Chimpanzee,4,middle temporal gyrus,OPC_1,5
+MTG,Chimpanzee,5,middle temporal gyrus,OPC_1,8
+MTG,Chimpanzee,6,middle temporal gyrus,OPC_1,1
+MTG,Chimpanzee,7,middle temporal gyrus,OPC_1,4
+MTG,Chimpanzee,1,middle temporal gyrus,OPC_2,143
+MTG,Chimpanzee,2,middle temporal gyrus,OPC_2,181
+MTG,Chimpanzee,3,middle temporal gyrus,OPC_2,288
+MTG,Chimpanzee,4,middle temporal gyrus,OPC_2,129
+MTG,Chimpanzee,5,middle temporal gyrus,OPC_2,482
+MTG,Chimpanzee,6,middle temporal gyrus,OPC_2,107
+MTG,Chimpanzee,7,middle temporal gyrus,OPC_2,144
+MTG,Chimpanzee,1,middle temporal gyrus,Pax6_1,64
+MTG,Chimpanzee,2,middle temporal gyrus,Pax6_1,52
+MTG,Chimpanzee,3,middle temporal gyrus,Pax6_1,80
+MTG,Chimpanzee,4,middle temporal gyrus,Pax6_1,78
+MTG,Chimpanzee,5,middle temporal gyrus,Pax6_1,101
+MTG,Chimpanzee,6,middle temporal gyrus,Pax6_1,48
+MTG,Chimpanzee,7,middle temporal gyrus,Pax6_1,22
+MTG,Chimpanzee,1,middle temporal gyrus,Pax6_2,13
+MTG,Chimpanzee,2,middle temporal gyrus,Pax6_2,9
+MTG,Chimpanzee,3,middle temporal gyrus,Pax6_2,14
+MTG,Chimpanzee,4,middle temporal gyrus,Pax6_2,8
+MTG,Chimpanzee,5,middle temporal gyrus,Pax6_2,12
+MTG,Chimpanzee,6,middle temporal gyrus,Pax6_2,5
+MTG,Chimpanzee,7,middle temporal gyrus,Pax6_2,2
+MTG,Chimpanzee,1,middle temporal gyrus,Pvalb_1,7
+MTG,Chimpanzee,2,middle temporal gyrus,Pvalb_1,8
+MTG,Chimpanzee,3,middle temporal gyrus,Pvalb_1,24
+MTG,Chimpanzee,4,middle temporal gyrus,Pvalb_1,11
+MTG,Chimpanzee,5,middle temporal gyrus,Pvalb_1,9
+MTG,Chimpanzee,6,middle temporal gyrus,Pvalb_1,7
+MTG,Chimpanzee,7,middle temporal gyrus,Pvalb_1,18
+MTG,Chimpanzee,1,middle temporal gyrus,Pvalb_2,26
+MTG,Chimpanzee,2,middle temporal gyrus,Pvalb_2,27
+MTG,Chimpanzee,3,middle temporal gyrus,Pvalb_2,57
+MTG,Chimpanzee,4,middle temporal gyrus,Pvalb_2,39
+MTG,Chimpanzee,5,middle temporal gyrus,Pvalb_2,18
+MTG,Chimpanzee,6,middle temporal gyrus,Pvalb_2,30
+MTG,Chimpanzee,7,middle temporal gyrus,Pvalb_2,31
+MTG,Chimpanzee,1,middle temporal gyrus,Pvalb_3,101
+MTG,Chimpanzee,2,middle temporal gyrus,Pvalb_3,46
+MTG,Chimpanzee,3,middle temporal gyrus,Pvalb_3,81
+MTG,Chimpanzee,4,middle temporal gyrus,Pvalb_3,52
+MTG,Chimpanzee,5,middle temporal gyrus,Pvalb_3,51
+MTG,Chimpanzee,6,middle temporal gyrus,Pvalb_3,23
+MTG,Chimpanzee,7,middle temporal gyrus,Pvalb_3,58
+MTG,Chimpanzee,1,middle temporal gyrus,Pvalb_4,970
+MTG,Chimpanzee,2,middle temporal gyrus,Pvalb_4,769
+MTG,Chimpanzee,3,middle temporal gyrus,Pvalb_4,932
+MTG,Chimpanzee,4,middle temporal gyrus,Pvalb_4,741
+MTG,Chimpanzee,5,middle temporal gyrus,Pvalb_4,674
+MTG,Chimpanzee,6,middle temporal gyrus,Pvalb_4,406
+MTG,Chimpanzee,7,middle temporal gyrus,Pvalb_4,481
+MTG,Chimpanzee,1,middle temporal gyrus,Sncg_1,13
+MTG,Chimpanzee,2,middle temporal gyrus,Sncg_1,18
+MTG,Chimpanzee,3,middle temporal gyrus,Sncg_1,24
+MTG,Chimpanzee,4,middle temporal gyrus,Sncg_1,7
+MTG,Chimpanzee,5,middle temporal gyrus,Sncg_1,28
+MTG,Chimpanzee,6,middle temporal gyrus,Sncg_1,10
+MTG,Chimpanzee,7,middle temporal gyrus,Sncg_1,3
+MTG,Chimpanzee,1,middle temporal gyrus,Sncg_2,117
+MTG,Chimpanzee,2,middle temporal gyrus,Sncg_2,86
+MTG,Chimpanzee,3,middle temporal gyrus,Sncg_2,150
+MTG,Chimpanzee,4,middle temporal gyrus,Sncg_2,109
+MTG,Chimpanzee,5,middle temporal gyrus,Sncg_2,153
+MTG,Chimpanzee,6,middle temporal gyrus,Sncg_2,76
+MTG,Chimpanzee,7,middle temporal gyrus,Sncg_2,26
+MTG,Chimpanzee,1,middle temporal gyrus,Sncg_3,49
+MTG,Chimpanzee,2,middle temporal gyrus,Sncg_3,34
+MTG,Chimpanzee,3,middle temporal gyrus,Sncg_3,68
+MTG,Chimpanzee,4,middle temporal gyrus,Sncg_3,46
+MTG,Chimpanzee,5,middle temporal gyrus,Sncg_3,73
+MTG,Chimpanzee,6,middle temporal gyrus,Sncg_3,34
+MTG,Chimpanzee,7,middle temporal gyrus,Sncg_3,20
+MTG,Chimpanzee,1,middle temporal gyrus,Sst Chodl_1,14
+MTG,Chimpanzee,2,middle temporal gyrus,Sst Chodl_1,8
+MTG,Chimpanzee,3,middle temporal gyrus,Sst Chodl_1,5
+MTG,Chimpanzee,4,middle temporal gyrus,Sst Chodl_1,8
+MTG,Chimpanzee,5,middle temporal gyrus,Sst Chodl_1,8
+MTG,Chimpanzee,6,middle temporal gyrus,Sst Chodl_1,1
+MTG,Chimpanzee,7,middle temporal gyrus,Sst Chodl_1,13
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_1,21
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_1,7
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_1,19
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_1,8
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_1,14
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_1,6
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_1,18
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_2,62
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_2,27
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_2,46
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_2,31
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_2,52
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_2,8
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_2,48
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_3,222
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_3,153
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_3,249
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_3,186
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_3,175
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_3,57
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_3,217
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_4,44
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_4,53
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_4,99
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_4,79
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_4,48
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_4,24
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_4,98
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_5,472
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_5,407
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_5,651
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_5,472
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_5,472
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_5,213
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_5,362
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_6,20
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_6,11
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_6,21
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_6,21
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_6,11
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_6,10
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_6,10
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_7,380
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_7,179
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_7,309
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_7,281
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_7,269
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_7,142
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_7,143
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_8,87
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_8,61
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_8,88
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_8,61
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_8,70
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_8,21
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_8,103
+MTG,Chimpanzee,1,middle temporal gyrus,Sst_9,63
+MTG,Chimpanzee,2,middle temporal gyrus,Sst_9,27
+MTG,Chimpanzee,3,middle temporal gyrus,Sst_9,39
+MTG,Chimpanzee,4,middle temporal gyrus,Sst_9,39
+MTG,Chimpanzee,5,middle temporal gyrus,Sst_9,31
+MTG,Chimpanzee,6,middle temporal gyrus,Sst_9,17
+MTG,Chimpanzee,7,middle temporal gyrus,Sst_9,50
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_1,300
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_1,221
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_1,408
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_1,263
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_1,297
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_1,164
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_1,131
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_2,320
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_2,300
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_2,489
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_2,332
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_2,328
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_2,216
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_2,210
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_3,196
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_3,157
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_3,207
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_3,166
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_3,152
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_3,82
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_3,79
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_4,30
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_4,34
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_4,37
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_4,42
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_4,51
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_4,20
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_4,16
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_5,116
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_5,88
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_5,144
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_5,116
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_5,85
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_5,61
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_5,50
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_6,29
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_6,19
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_6,30
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_6,17
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_6,27
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_6,19
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_6,9
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_7,127
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_7,77
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_7,129
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_7,87
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_7,121
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_7,63
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_7,29
+MTG,Chimpanzee,1,middle temporal gyrus,Vip_8,163
+MTG,Chimpanzee,2,middle temporal gyrus,Vip_8,115
+MTG,Chimpanzee,3,middle temporal gyrus,Vip_8,139
+MTG,Chimpanzee,4,middle temporal gyrus,Vip_8,131
+MTG,Chimpanzee,5,middle temporal gyrus,Vip_8,214
+MTG,Chimpanzee,6,middle temporal gyrus,Vip_8,61
+MTG,Chimpanzee,7,middle temporal gyrus,Vip_8,53
+MTG,Chimpanzee,1,middle temporal gyrus,VLMC_1,6
+MTG,Chimpanzee,2,middle temporal gyrus,VLMC_1,8
+MTG,Chimpanzee,3,middle temporal gyrus,VLMC_1,17
+MTG,Chimpanzee,4,middle temporal gyrus,VLMC_1,5
+MTG,Chimpanzee,5,middle temporal gyrus,VLMC_1,10
+MTG,Chimpanzee,6,middle temporal gyrus,VLMC_1,2
+MTG,Chimpanzee,7,middle temporal gyrus,VLMC_1,3
+MTG,Gorilla,1,middle temporal gyrus,Astro_1,981
+MTG,Gorilla,2,middle temporal gyrus,Astro_1,1560
+MTG,Gorilla,3,middle temporal gyrus,Astro_1,1303
+MTG,Gorilla,4,middle temporal gyrus,Astro_1,319
+MTG,Gorilla,1,middle temporal gyrus,Chandelier_1,142
+MTG,Gorilla,2,middle temporal gyrus,Chandelier_1,171
+MTG,Gorilla,3,middle temporal gyrus,Chandelier_1,269
+MTG,Gorilla,4,middle temporal gyrus,Chandelier_1,222
+MTG,Gorilla,1,middle temporal gyrus,Endo_1,41
+MTG,Gorilla,2,middle temporal gyrus,Endo_1,27
+MTG,Gorilla,3,middle temporal gyrus,Endo_1,68
+MTG,Gorilla,4,middle temporal gyrus,Endo_1,13
+MTG,Gorilla,1,middle temporal gyrus,L2/3 IT_1,6872
+MTG,Gorilla,2,middle temporal gyrus,L2/3 IT_1,4380
+MTG,Gorilla,3,middle temporal gyrus,L2/3 IT_1,1137
+MTG,Gorilla,4,middle temporal gyrus,L2/3 IT_1,1677
+MTG,Gorilla,1,middle temporal gyrus,L2/3 IT_2,1563
+MTG,Gorilla,2,middle temporal gyrus,L2/3 IT_2,824
+MTG,Gorilla,3,middle temporal gyrus,L2/3 IT_2,836
+MTG,Gorilla,4,middle temporal gyrus,L2/3 IT_2,244
+MTG,Gorilla,1,middle temporal gyrus,L2/3 IT_3,9644
+MTG,Gorilla,2,middle temporal gyrus,L2/3 IT_3,7974
+MTG,Gorilla,3,middle temporal gyrus,L2/3 IT_3,3135
+MTG,Gorilla,4,middle temporal gyrus,L2/3 IT_3,2211
+MTG,Gorilla,1,middle temporal gyrus,L4 IT_1,3934
+MTG,Gorilla,2,middle temporal gyrus,L4 IT_1,3814
+MTG,Gorilla,3,middle temporal gyrus,L4 IT_1,1748
+MTG,Gorilla,4,middle temporal gyrus,L4 IT_1,1057
+MTG,Gorilla,1,middle temporal gyrus,L4 IT_2,697
+MTG,Gorilla,2,middle temporal gyrus,L4 IT_2,722
+MTG,Gorilla,3,middle temporal gyrus,L4 IT_2,466
+MTG,Gorilla,4,middle temporal gyrus,L4 IT_2,438
+MTG,Gorilla,1,middle temporal gyrus,L5 ET_1,40
+MTG,Gorilla,2,middle temporal gyrus,L5 ET_1,48
+MTG,Gorilla,3,middle temporal gyrus,L5 ET_1,22
+MTG,Gorilla,4,middle temporal gyrus,L5 ET_1,15
+MTG,Gorilla,1,middle temporal gyrus,L5 ET_2,72
+MTG,Gorilla,2,middle temporal gyrus,L5 ET_2,65
+MTG,Gorilla,3,middle temporal gyrus,L5 ET_2,40
+MTG,Gorilla,4,middle temporal gyrus,L5 ET_2,11
+MTG,Gorilla,1,middle temporal gyrus,L5 IT_1,805
+MTG,Gorilla,2,middle temporal gyrus,L5 IT_1,553
+MTG,Gorilla,3,middle temporal gyrus,L5 IT_1,436
+MTG,Gorilla,4,middle temporal gyrus,L5 IT_1,247
+MTG,Gorilla,1,middle temporal gyrus,L5 IT_2,3841
+MTG,Gorilla,2,middle temporal gyrus,L5 IT_2,2819
+MTG,Gorilla,3,middle temporal gyrus,L5 IT_2,1416
+MTG,Gorilla,4,middle temporal gyrus,L5 IT_2,927
+MTG,Gorilla,1,middle temporal gyrus,L5/6 NP_1,575
+MTG,Gorilla,2,middle temporal gyrus,L5/6 NP_1,617
+MTG,Gorilla,3,middle temporal gyrus,L5/6 NP_1,437
+MTG,Gorilla,4,middle temporal gyrus,L5/6 NP_1,195
+MTG,Gorilla,1,middle temporal gyrus,L5/6 NP_2,27
+MTG,Gorilla,2,middle temporal gyrus,L5/6 NP_2,14
+MTG,Gorilla,3,middle temporal gyrus,L5/6 NP_2,16
+MTG,Gorilla,4,middle temporal gyrus,L5/6 NP_2,9
+MTG,Gorilla,1,middle temporal gyrus,L6 CT_1,955
+MTG,Gorilla,2,middle temporal gyrus,L6 CT_1,538
+MTG,Gorilla,3,middle temporal gyrus,L6 CT_1,654
+MTG,Gorilla,4,middle temporal gyrus,L6 CT_1,311
+MTG,Gorilla,1,middle temporal gyrus,L6 CT_2,21
+MTG,Gorilla,2,middle temporal gyrus,L6 CT_2,21
+MTG,Gorilla,3,middle temporal gyrus,L6 CT_2,17
+MTG,Gorilla,4,middle temporal gyrus,L6 CT_2,16
+MTG,Gorilla,1,middle temporal gyrus,L6 IT Car3_1,217
+MTG,Gorilla,2,middle temporal gyrus,L6 IT Car3_1,112
+MTG,Gorilla,3,middle temporal gyrus,L6 IT Car3_1,160
+MTG,Gorilla,4,middle temporal gyrus,L6 IT Car3_1,8
+MTG,Gorilla,1,middle temporal gyrus,L6 IT Car3_2,655
+MTG,Gorilla,2,middle temporal gyrus,L6 IT Car3_2,503
+MTG,Gorilla,3,middle temporal gyrus,L6 IT Car3_2,433
+MTG,Gorilla,4,middle temporal gyrus,L6 IT Car3_2,156
+MTG,Gorilla,1,middle temporal gyrus,L6 IT_1,2329
+MTG,Gorilla,2,middle temporal gyrus,L6 IT_1,1461
+MTG,Gorilla,3,middle temporal gyrus,L6 IT_1,825
+MTG,Gorilla,4,middle temporal gyrus,L6 IT_1,344
+MTG,Gorilla,1,middle temporal gyrus,L6b_1,110
+MTG,Gorilla,2,middle temporal gyrus,L6b_1,52
+MTG,Gorilla,3,middle temporal gyrus,L6b_1,61
+MTG,Gorilla,4,middle temporal gyrus,L6b_1,55
+MTG,Gorilla,1,middle temporal gyrus,L6b_2,289
+MTG,Gorilla,2,middle temporal gyrus,L6b_2,171
+MTG,Gorilla,3,middle temporal gyrus,L6b_2,185
+MTG,Gorilla,4,middle temporal gyrus,L6b_2,131
+MTG,Gorilla,1,middle temporal gyrus,L6b_3,33
+MTG,Gorilla,2,middle temporal gyrus,L6b_3,22
+MTG,Gorilla,3,middle temporal gyrus,L6b_3,41
+MTG,Gorilla,4,middle temporal gyrus,L6b_3,6
+MTG,Gorilla,1,middle temporal gyrus,Lamp5_1,643
+MTG,Gorilla,2,middle temporal gyrus,Lamp5_1,823
+MTG,Gorilla,3,middle temporal gyrus,Lamp5_1,1013
+MTG,Gorilla,4,middle temporal gyrus,Lamp5_1,751
+MTG,Gorilla,1,middle temporal gyrus,Lamp5_2,220
+MTG,Gorilla,2,middle temporal gyrus,Lamp5_2,326
+MTG,Gorilla,3,middle temporal gyrus,Lamp5_2,304
+MTG,Gorilla,4,middle temporal gyrus,Lamp5_2,305
+MTG,Gorilla,1,middle temporal gyrus,Lamp5_Lhx6_1,516
+MTG,Gorilla,2,middle temporal gyrus,Lamp5_Lhx6_1,375
+MTG,Gorilla,3,middle temporal gyrus,Lamp5_Lhx6_1,488
+MTG,Gorilla,4,middle temporal gyrus,Lamp5_Lhx6_1,289
+MTG,Gorilla,1,middle temporal gyrus,Micro-PVM_1,46
+MTG,Gorilla,2,middle temporal gyrus,Micro-PVM_1,140
+MTG,Gorilla,3,middle temporal gyrus,Micro-PVM_1,339
+MTG,Gorilla,4,middle temporal gyrus,Micro-PVM_1,315
+MTG,Gorilla,1,middle temporal gyrus,Oligo_1,3837
+MTG,Gorilla,2,middle temporal gyrus,Oligo_1,2776
+MTG,Gorilla,3,middle temporal gyrus,Oligo_1,670
+MTG,Gorilla,4,middle temporal gyrus,Oligo_1,1433
+MTG,Gorilla,1,middle temporal gyrus,OPC_1,51
+MTG,Gorilla,2,middle temporal gyrus,OPC_1,212
+MTG,Gorilla,3,middle temporal gyrus,OPC_1,66
+MTG,Gorilla,4,middle temporal gyrus,OPC_1,48
+MTG,Gorilla,1,middle temporal gyrus,OPC_2,352
+MTG,Gorilla,2,middle temporal gyrus,OPC_2,839
+MTG,Gorilla,3,middle temporal gyrus,OPC_2,324
+MTG,Gorilla,4,middle temporal gyrus,OPC_2,224
+MTG,Gorilla,1,middle temporal gyrus,Pax6_1,161
+MTG,Gorilla,2,middle temporal gyrus,Pax6_1,181
+MTG,Gorilla,3,middle temporal gyrus,Pax6_1,277
+MTG,Gorilla,4,middle temporal gyrus,Pax6_1,160
+MTG,Gorilla,1,middle temporal gyrus,Pax6_2,54
+MTG,Gorilla,2,middle temporal gyrus,Pax6_2,29
+MTG,Gorilla,3,middle temporal gyrus,Pax6_2,23
+MTG,Gorilla,4,middle temporal gyrus,Pax6_2,20
+MTG,Gorilla,1,middle temporal gyrus,Pvalb_1,66
+MTG,Gorilla,2,middle temporal gyrus,Pvalb_1,52
+MTG,Gorilla,3,middle temporal gyrus,Pvalb_1,71
+MTG,Gorilla,4,middle temporal gyrus,Pvalb_1,24
+MTG,Gorilla,1,middle temporal gyrus,Pvalb_2,92
+MTG,Gorilla,2,middle temporal gyrus,Pvalb_2,126
+MTG,Gorilla,3,middle temporal gyrus,Pvalb_2,119
+MTG,Gorilla,4,middle temporal gyrus,Pvalb_2,17
+MTG,Gorilla,1,middle temporal gyrus,Pvalb_3,238
+MTG,Gorilla,2,middle temporal gyrus,Pvalb_3,293
+MTG,Gorilla,3,middle temporal gyrus,Pvalb_3,195
+MTG,Gorilla,4,middle temporal gyrus,Pvalb_3,114
+MTG,Gorilla,1,middle temporal gyrus,Pvalb_4,1753
+MTG,Gorilla,2,middle temporal gyrus,Pvalb_4,2297
+MTG,Gorilla,3,middle temporal gyrus,Pvalb_4,1608
+MTG,Gorilla,4,middle temporal gyrus,Pvalb_4,1124
+MTG,Gorilla,1,middle temporal gyrus,Sncg_1,66
+MTG,Gorilla,2,middle temporal gyrus,Sncg_1,42
+MTG,Gorilla,3,middle temporal gyrus,Sncg_1,60
+MTG,Gorilla,4,middle temporal gyrus,Sncg_1,30
+MTG,Gorilla,1,middle temporal gyrus,Sncg_2,173
+MTG,Gorilla,2,middle temporal gyrus,Sncg_2,261
+MTG,Gorilla,3,middle temporal gyrus,Sncg_2,276
+MTG,Gorilla,4,middle temporal gyrus,Sncg_2,239
+MTG,Gorilla,1,middle temporal gyrus,Sncg_3,116
+MTG,Gorilla,2,middle temporal gyrus,Sncg_3,127
+MTG,Gorilla,3,middle temporal gyrus,Sncg_3,169
+MTG,Gorilla,4,middle temporal gyrus,Sncg_3,127
+MTG,Gorilla,1,middle temporal gyrus,Sst Chodl_1,36
+MTG,Gorilla,2,middle temporal gyrus,Sst Chodl_1,24
+MTG,Gorilla,3,middle temporal gyrus,Sst Chodl_1,37
+MTG,Gorilla,4,middle temporal gyrus,Sst Chodl_1,17
+MTG,Gorilla,1,middle temporal gyrus,Sst_1,11
+MTG,Gorilla,2,middle temporal gyrus,Sst_1,7
+MTG,Gorilla,3,middle temporal gyrus,Sst_1,8
+MTG,Gorilla,4,middle temporal gyrus,Sst_1,4
+MTG,Gorilla,1,middle temporal gyrus,Sst_2,140
+MTG,Gorilla,2,middle temporal gyrus,Sst_2,134
+MTG,Gorilla,3,middle temporal gyrus,Sst_2,90
+MTG,Gorilla,4,middle temporal gyrus,Sst_2,64
+MTG,Gorilla,1,middle temporal gyrus,Sst_3,291
+MTG,Gorilla,2,middle temporal gyrus,Sst_3,339
+MTG,Gorilla,3,middle temporal gyrus,Sst_3,284
+MTG,Gorilla,4,middle temporal gyrus,Sst_3,154
+MTG,Gorilla,1,middle temporal gyrus,Sst_4,243
+MTG,Gorilla,2,middle temporal gyrus,Sst_4,484
+MTG,Gorilla,3,middle temporal gyrus,Sst_4,377
+MTG,Gorilla,4,middle temporal gyrus,Sst_4,196
+MTG,Gorilla,1,middle temporal gyrus,Sst_5,869
+MTG,Gorilla,2,middle temporal gyrus,Sst_5,1585
+MTG,Gorilla,3,middle temporal gyrus,Sst_5,1228
+MTG,Gorilla,4,middle temporal gyrus,Sst_5,936
+MTG,Gorilla,1,middle temporal gyrus,Sst_6,94
+MTG,Gorilla,2,middle temporal gyrus,Sst_6,150
+MTG,Gorilla,3,middle temporal gyrus,Sst_6,80
+MTG,Gorilla,4,middle temporal gyrus,Sst_6,82
+MTG,Gorilla,1,middle temporal gyrus,Sst_7,544
+MTG,Gorilla,2,middle temporal gyrus,Sst_7,965
+MTG,Gorilla,3,middle temporal gyrus,Sst_7,631
+MTG,Gorilla,4,middle temporal gyrus,Sst_7,793
+MTG,Gorilla,1,middle temporal gyrus,Sst_8,189
+MTG,Gorilla,2,middle temporal gyrus,Sst_8,171
+MTG,Gorilla,3,middle temporal gyrus,Sst_8,139
+MTG,Gorilla,4,middle temporal gyrus,Sst_8,80
+MTG,Gorilla,1,middle temporal gyrus,Sst_9,49
+MTG,Gorilla,2,middle temporal gyrus,Sst_9,47
+MTG,Gorilla,3,middle temporal gyrus,Sst_9,24
+MTG,Gorilla,4,middle temporal gyrus,Sst_9,19
+MTG,Gorilla,1,middle temporal gyrus,Vip_1,366
+MTG,Gorilla,2,middle temporal gyrus,Vip_1,788
+MTG,Gorilla,3,middle temporal gyrus,Vip_1,797
+MTG,Gorilla,4,middle temporal gyrus,Vip_1,376
+MTG,Gorilla,1,middle temporal gyrus,Vip_2,665
+MTG,Gorilla,2,middle temporal gyrus,Vip_2,1227
+MTG,Gorilla,3,middle temporal gyrus,Vip_2,1198
+MTG,Gorilla,4,middle temporal gyrus,Vip_2,647
+MTG,Gorilla,1,middle temporal gyrus,Vip_3,251
+MTG,Gorilla,2,middle temporal gyrus,Vip_3,469
+MTG,Gorilla,3,middle temporal gyrus,Vip_3,439
+MTG,Gorilla,4,middle temporal gyrus,Vip_3,237
+MTG,Gorilla,1,middle temporal gyrus,Vip_4,49
+MTG,Gorilla,2,middle temporal gyrus,Vip_4,73
+MTG,Gorilla,3,middle temporal gyrus,Vip_4,100
+MTG,Gorilla,4,middle temporal gyrus,Vip_4,78
+MTG,Gorilla,1,middle temporal gyrus,Vip_5,199
+MTG,Gorilla,2,middle temporal gyrus,Vip_5,416
+MTG,Gorilla,3,middle temporal gyrus,Vip_5,439
+MTG,Gorilla,4,middle temporal gyrus,Vip_5,239
+MTG,Gorilla,1,middle temporal gyrus,Vip_6,45
+MTG,Gorilla,2,middle temporal gyrus,Vip_6,97
+MTG,Gorilla,3,middle temporal gyrus,Vip_6,97
+MTG,Gorilla,4,middle temporal gyrus,Vip_6,69
+MTG,Gorilla,1,middle temporal gyrus,Vip_7,272
+MTG,Gorilla,2,middle temporal gyrus,Vip_7,354
+MTG,Gorilla,3,middle temporal gyrus,Vip_7,336
+MTG,Gorilla,4,middle temporal gyrus,Vip_7,207
+MTG,Gorilla,1,middle temporal gyrus,Vip_8,451
+MTG,Gorilla,2,middle temporal gyrus,Vip_8,571
+MTG,Gorilla,3,middle temporal gyrus,Vip_8,582
+MTG,Gorilla,4,middle temporal gyrus,Vip_8,334
+MTG,Gorilla,1,middle temporal gyrus,VLMC_1,79
+MTG,Gorilla,2,middle temporal gyrus,VLMC_1,41
+MTG,Gorilla,3,middle temporal gyrus,VLMC_1,192
+MTG,Gorilla,4,middle temporal gyrus,VLMC_1,40
+MTG,Human,1,middle temporal gyrus,Astro_1,682
+MTG,Human,2,middle temporal gyrus,Astro_1,1181
+MTG,Human,3,middle temporal gyrus,Astro_1,880
+MTG,Human,1,middle temporal gyrus,Chandelier_1,62
+MTG,Human,2,middle temporal gyrus,Chandelier_1,289
+MTG,Human,3,middle temporal gyrus,Chandelier_1,176
+MTG,Human,1,middle temporal gyrus,Endo_1,15
+MTG,Human,2,middle temporal gyrus,Endo_1,80
+MTG,Human,3,middle temporal gyrus,Endo_1,31
+MTG,Human,1,middle temporal gyrus,L2/3 IT_1,4649
+MTG,Human,2,middle temporal gyrus,L2/3 IT_1,8544
+MTG,Human,3,middle temporal gyrus,L2/3 IT_1,5116
+MTG,Human,1,middle temporal gyrus,L2/3 IT_2,285
+MTG,Human,2,middle temporal gyrus,L2/3 IT_2,589
+MTG,Human,3,middle temporal gyrus,L2/3 IT_2,528
+MTG,Human,1,middle temporal gyrus,L2/3 IT_3,2575
+MTG,Human,2,middle temporal gyrus,L2/3 IT_3,4368
+MTG,Human,3,middle temporal gyrus,L2/3 IT_3,2721
+MTG,Human,1,middle temporal gyrus,L4 IT_1,1944
+MTG,Human,2,middle temporal gyrus,L4 IT_1,4810
+MTG,Human,3,middle temporal gyrus,L4 IT_1,2931
+MTG,Human,1,middle temporal gyrus,L4 IT_2,231
+MTG,Human,2,middle temporal gyrus,L4 IT_2,669
+MTG,Human,3,middle temporal gyrus,L4 IT_2,357
+MTG,Human,1,middle temporal gyrus,L5 ET_1,18
+MTG,Human,2,middle temporal gyrus,L5 ET_1,22
+MTG,Human,3,middle temporal gyrus,L5 ET_1,18
+MTG,Human,1,middle temporal gyrus,L5 ET_2,20
+MTG,Human,2,middle temporal gyrus,L5 ET_2,41
+MTG,Human,3,middle temporal gyrus,L5 ET_2,37
+MTG,Human,1,middle temporal gyrus,L5 IT_1,356
+MTG,Human,2,middle temporal gyrus,L5 IT_1,719
+MTG,Human,3,middle temporal gyrus,L5 IT_1,427
+MTG,Human,1,middle temporal gyrus,L5 IT_2,1951
+MTG,Human,2,middle temporal gyrus,L5 IT_2,4422
+MTG,Human,3,middle temporal gyrus,L5 IT_2,3007
+MTG,Human,1,middle temporal gyrus,L5/6 NP_1,194
+MTG,Human,2,middle temporal gyrus,L5/6 NP_1,480
+MTG,Human,3,middle temporal gyrus,L5/6 NP_1,314
+MTG,Human,1,middle temporal gyrus,L5/6 NP_2,104
+MTG,Human,2,middle temporal gyrus,L5/6 NP_2,269
+MTG,Human,3,middle temporal gyrus,L5/6 NP_2,148
+MTG,Human,1,middle temporal gyrus,L6 CT_1,370
+MTG,Human,2,middle temporal gyrus,L6 CT_1,788
+MTG,Human,3,middle temporal gyrus,L6 CT_1,581
+MTG,Human,1,middle temporal gyrus,L6 CT_2,25
+MTG,Human,2,middle temporal gyrus,L6 CT_2,74
+MTG,Human,3,middle temporal gyrus,L6 CT_2,71
+MTG,Human,1,middle temporal gyrus,L6 IT Car3_1,70
+MTG,Human,2,middle temporal gyrus,L6 IT Car3_1,124
+MTG,Human,3,middle temporal gyrus,L6 IT Car3_1,77
+MTG,Human,1,middle temporal gyrus,L6 IT Car3_2,364
+MTG,Human,2,middle temporal gyrus,L6 IT Car3_2,474
+MTG,Human,3,middle temporal gyrus,L6 IT Car3_2,365
+MTG,Human,1,middle temporal gyrus,L6 IT_1,952
+MTG,Human,2,middle temporal gyrus,L6 IT_1,1669
+MTG,Human,3,middle temporal gyrus,L6 IT_1,1652
+MTG,Human,1,middle temporal gyrus,L6b_1,28
+MTG,Human,2,middle temporal gyrus,L6b_1,98
+MTG,Human,3,middle temporal gyrus,L6b_1,121
+MTG,Human,1,middle temporal gyrus,L6b_2,251
+MTG,Human,2,middle temporal gyrus,L6b_2,704
+MTG,Human,3,middle temporal gyrus,L6b_2,563
+MTG,Human,1,middle temporal gyrus,L6b_3,14
+MTG,Human,2,middle temporal gyrus,L6b_3,53
+MTG,Human,3,middle temporal gyrus,L6b_3,58
+MTG,Human,1,middle temporal gyrus,Lamp5_1,439
+MTG,Human,2,middle temporal gyrus,Lamp5_1,963
+MTG,Human,3,middle temporal gyrus,Lamp5_1,662
+MTG,Human,1,middle temporal gyrus,Lamp5_2,177
+MTG,Human,2,middle temporal gyrus,Lamp5_2,425
+MTG,Human,3,middle temporal gyrus,Lamp5_2,196
+MTG,Human,1,middle temporal gyrus,Lamp5_Lhx6_1,251
+MTG,Human,2,middle temporal gyrus,Lamp5_Lhx6_1,689
+MTG,Human,3,middle temporal gyrus,Lamp5_Lhx6_1,415
+MTG,Human,1,middle temporal gyrus,Micro-PVM_1,173
+MTG,Human,2,middle temporal gyrus,Micro-PVM_1,681
+MTG,Human,3,middle temporal gyrus,Micro-PVM_1,325
+MTG,Human,1,middle temporal gyrus,Oligo_1,980
+MTG,Human,2,middle temporal gyrus,Oligo_1,4136
+MTG,Human,3,middle temporal gyrus,Oligo_1,2417
+MTG,Human,1,middle temporal gyrus,OPC_1,6
+MTG,Human,2,middle temporal gyrus,OPC_1,18
+MTG,Human,3,middle temporal gyrus,OPC_1,30
+MTG,Human,1,middle temporal gyrus,OPC_2,334
+MTG,Human,2,middle temporal gyrus,OPC_2,1197
+MTG,Human,3,middle temporal gyrus,OPC_2,570
+MTG,Human,1,middle temporal gyrus,Pax6_1,82
+MTG,Human,2,middle temporal gyrus,Pax6_1,250
+MTG,Human,3,middle temporal gyrus,Pax6_1,143
+MTG,Human,1,middle temporal gyrus,Pax6_2,19
+MTG,Human,2,middle temporal gyrus,Pax6_2,27
+MTG,Human,3,middle temporal gyrus,Pax6_2,16
+MTG,Human,1,middle temporal gyrus,Pvalb_1,21
+MTG,Human,2,middle temporal gyrus,Pvalb_1,101
+MTG,Human,3,middle temporal gyrus,Pvalb_1,50
+MTG,Human,1,middle temporal gyrus,Pvalb_2,85
+MTG,Human,2,middle temporal gyrus,Pvalb_2,228
+MTG,Human,3,middle temporal gyrus,Pvalb_2,94
+MTG,Human,1,middle temporal gyrus,Pvalb_3,105
+MTG,Human,2,middle temporal gyrus,Pvalb_3,242
+MTG,Human,3,middle temporal gyrus,Pvalb_3,152
+MTG,Human,1,middle temporal gyrus,Pvalb_4,1171
+MTG,Human,2,middle temporal gyrus,Pvalb_4,2738
+MTG,Human,3,middle temporal gyrus,Pvalb_4,1491
+MTG,Human,1,middle temporal gyrus,Sncg_1,29
+MTG,Human,2,middle temporal gyrus,Sncg_1,50
+MTG,Human,3,middle temporal gyrus,Sncg_1,26
+MTG,Human,1,middle temporal gyrus,Sncg_2,112
+MTG,Human,2,middle temporal gyrus,Sncg_2,378
+MTG,Human,3,middle temporal gyrus,Sncg_2,156
+MTG,Human,1,middle temporal gyrus,Sncg_3,73
+MTG,Human,2,middle temporal gyrus,Sncg_3,183
+MTG,Human,3,middle temporal gyrus,Sncg_3,78
+MTG,Human,1,middle temporal gyrus,Sst Chodl_1,18
+MTG,Human,2,middle temporal gyrus,Sst Chodl_1,18
+MTG,Human,3,middle temporal gyrus,Sst Chodl_1,21
+MTG,Human,1,middle temporal gyrus,Sst_1,18
+MTG,Human,2,middle temporal gyrus,Sst_1,66
+MTG,Human,3,middle temporal gyrus,Sst_1,35
+MTG,Human,1,middle temporal gyrus,Sst_2,67
+MTG,Human,2,middle temporal gyrus,Sst_2,214
+MTG,Human,3,middle temporal gyrus,Sst_2,79
+MTG,Human,1,middle temporal gyrus,Sst_3,141
+MTG,Human,2,middle temporal gyrus,Sst_3,457
+MTG,Human,3,middle temporal gyrus,Sst_3,247
+MTG,Human,1,middle temporal gyrus,Sst_4,225
+MTG,Human,2,middle temporal gyrus,Sst_4,743
+MTG,Human,3,middle temporal gyrus,Sst_4,307
+MTG,Human,1,middle temporal gyrus,Sst_5,522
+MTG,Human,2,middle temporal gyrus,Sst_5,1279
+MTG,Human,3,middle temporal gyrus,Sst_5,534
+MTG,Human,1,middle temporal gyrus,Sst_6,176
+MTG,Human,2,middle temporal gyrus,Sst_6,248
+MTG,Human,3,middle temporal gyrus,Sst_6,191
+MTG,Human,1,middle temporal gyrus,Sst_7,412
+MTG,Human,2,middle temporal gyrus,Sst_7,968
+MTG,Human,3,middle temporal gyrus,Sst_7,556
+MTG,Human,1,middle temporal gyrus,Sst_8,95
+MTG,Human,2,middle temporal gyrus,Sst_8,337
+MTG,Human,3,middle temporal gyrus,Sst_8,169
+MTG,Human,1,middle temporal gyrus,Sst_9,51
+MTG,Human,2,middle temporal gyrus,Sst_9,174
+MTG,Human,3,middle temporal gyrus,Sst_9,80
+MTG,Human,1,middle temporal gyrus,Vip_1,457
+MTG,Human,2,middle temporal gyrus,Vip_1,1119
+MTG,Human,3,middle temporal gyrus,Vip_1,642
+MTG,Human,1,middle temporal gyrus,Vip_2,243
+MTG,Human,2,middle temporal gyrus,Vip_2,679
+MTG,Human,3,middle temporal gyrus,Vip_2,374
+MTG,Human,1,middle temporal gyrus,Vip_3,240
+MTG,Human,2,middle temporal gyrus,Vip_3,690
+MTG,Human,3,middle temporal gyrus,Vip_3,325
+MTG,Human,1,middle temporal gyrus,Vip_4,35
+MTG,Human,2,middle temporal gyrus,Vip_4,89
+MTG,Human,3,middle temporal gyrus,Vip_4,58
+MTG,Human,1,middle temporal gyrus,Vip_5,207
+MTG,Human,2,middle temporal gyrus,Vip_5,647
+MTG,Human,3,middle temporal gyrus,Vip_5,299
+MTG,Human,1,middle temporal gyrus,Vip_6,38
+MTG,Human,2,middle temporal gyrus,Vip_6,121
+MTG,Human,3,middle temporal gyrus,Vip_6,51
+MTG,Human,1,middle temporal gyrus,Vip_7,151
+MTG,Human,2,middle temporal gyrus,Vip_7,446
+MTG,Human,3,middle temporal gyrus,Vip_7,177
+MTG,Human,1,middle temporal gyrus,Vip_8,304
+MTG,Human,2,middle temporal gyrus,Vip_8,878
+MTG,Human,3,middle temporal gyrus,Vip_8,345
+MTG,Human,1,middle temporal gyrus,VLMC_1,30
+MTG,Human,2,middle temporal gyrus,VLMC_1,155
+MTG,Human,3,middle temporal gyrus,VLMC_1,59
+MTG,Rhesus macaque,1,middle temporal gyrus,Astro_1,199
+MTG,Rhesus macaque,2,middle temporal gyrus,Astro_1,599
+MTG,Rhesus macaque,3,middle temporal gyrus,Astro_1,40
+MTG,Rhesus macaque,1,middle temporal gyrus,Chandelier_1,265
+MTG,Rhesus macaque,2,middle temporal gyrus,Chandelier_1,218
+MTG,Rhesus macaque,3,middle temporal gyrus,Chandelier_1,290
+MTG,Rhesus macaque,1,middle temporal gyrus,Endo_1,19
+MTG,Rhesus macaque,2,middle temporal gyrus,Endo_1,38
+MTG,Rhesus macaque,3,middle temporal gyrus,Endo_1,10
+MTG,Rhesus macaque,1,middle temporal gyrus,L2/3 IT_1,4148
+MTG,Rhesus macaque,2,middle temporal gyrus,L2/3 IT_1,5252
+MTG,Rhesus macaque,3,middle temporal gyrus,L2/3 IT_1,3143
+MTG,Rhesus macaque,1,middle temporal gyrus,L2/3 IT_2,104
+MTG,Rhesus macaque,2,middle temporal gyrus,L2/3 IT_2,120
+MTG,Rhesus macaque,3,middle temporal gyrus,L2/3 IT_2,113
+MTG,Rhesus macaque,1,middle temporal gyrus,L2/3 IT_3,1453
+MTG,Rhesus macaque,2,middle temporal gyrus,L2/3 IT_3,1639
+MTG,Rhesus macaque,3,middle temporal gyrus,L2/3 IT_3,559
+MTG,Rhesus macaque,1,middle temporal gyrus,L4 IT_1,4985
+MTG,Rhesus macaque,2,middle temporal gyrus,L4 IT_1,1789
+MTG,Rhesus macaque,3,middle temporal gyrus,L4 IT_1,4204
+MTG,Rhesus macaque,1,middle temporal gyrus,L4 IT_2,759
+MTG,Rhesus macaque,2,middle temporal gyrus,L4 IT_2,401
+MTG,Rhesus macaque,3,middle temporal gyrus,L4 IT_2,656
+MTG,Rhesus macaque,1,middle temporal gyrus,L5 ET_1,19
+MTG,Rhesus macaque,2,middle temporal gyrus,L5 ET_1,22
+MTG,Rhesus macaque,3,middle temporal gyrus,L5 ET_1,24
+MTG,Rhesus macaque,1,middle temporal gyrus,L5 ET_2,4
+MTG,Rhesus macaque,2,middle temporal gyrus,L5 ET_2,13
+MTG,Rhesus macaque,3,middle temporal gyrus,L5 ET_2,7
+MTG,Rhesus macaque,1,middle temporal gyrus,L5 IT_1,537
+MTG,Rhesus macaque,2,middle temporal gyrus,L5 IT_1,349
+MTG,Rhesus macaque,3,middle temporal gyrus,L5 IT_1,660
+MTG,Rhesus macaque,1,middle temporal gyrus,L5 IT_2,3042
+MTG,Rhesus macaque,2,middle temporal gyrus,L5 IT_2,1811
+MTG,Rhesus macaque,3,middle temporal gyrus,L5 IT_2,2193
+MTG,Rhesus macaque,1,middle temporal gyrus,L5/6 NP_1,509
+MTG,Rhesus macaque,2,middle temporal gyrus,L5/6 NP_1,286
+MTG,Rhesus macaque,3,middle temporal gyrus,L5/6 NP_1,592
+MTG,Rhesus macaque,1,middle temporal gyrus,L5/6 NP_2,25
+MTG,Rhesus macaque,2,middle temporal gyrus,L5/6 NP_2,10
+MTG,Rhesus macaque,3,middle temporal gyrus,L5/6 NP_2,18
+MTG,Rhesus macaque,1,middle temporal gyrus,L6 CT_1,850
+MTG,Rhesus macaque,2,middle temporal gyrus,L6 CT_1,523
+MTG,Rhesus macaque,3,middle temporal gyrus,L6 CT_1,692
+MTG,Rhesus macaque,1,middle temporal gyrus,L6 CT_2,17
+MTG,Rhesus macaque,2,middle temporal gyrus,L6 CT_2,12
+MTG,Rhesus macaque,3,middle temporal gyrus,L6 CT_2,15
+MTG,Rhesus macaque,1,middle temporal gyrus,L6 IT Car3_1,104
+MTG,Rhesus macaque,2,middle temporal gyrus,L6 IT Car3_1,72
+MTG,Rhesus macaque,3,middle temporal gyrus,L6 IT Car3_1,20
+MTG,Rhesus macaque,1,middle temporal gyrus,L6 IT Car3_2,141
+MTG,Rhesus macaque,2,middle temporal gyrus,L6 IT Car3_2,142
+MTG,Rhesus macaque,3,middle temporal gyrus,L6 IT Car3_2,131
+MTG,Rhesus macaque,1,middle temporal gyrus,L6 IT_1,1068
+MTG,Rhesus macaque,2,middle temporal gyrus,L6 IT_1,902
+MTG,Rhesus macaque,3,middle temporal gyrus,L6 IT_1,560
+MTG,Rhesus macaque,1,middle temporal gyrus,L6b_1,73
+MTG,Rhesus macaque,2,middle temporal gyrus,L6b_1,59
+MTG,Rhesus macaque,3,middle temporal gyrus,L6b_1,113
+MTG,Rhesus macaque,1,middle temporal gyrus,L6b_2,530
+MTG,Rhesus macaque,2,middle temporal gyrus,L6b_2,586
+MTG,Rhesus macaque,3,middle temporal gyrus,L6b_2,611
+MTG,Rhesus macaque,1,middle temporal gyrus,L6b_3,91
+MTG,Rhesus macaque,2,middle temporal gyrus,L6b_3,78
+MTG,Rhesus macaque,3,middle temporal gyrus,L6b_3,134
+MTG,Rhesus macaque,1,middle temporal gyrus,Lamp5_1,467
+MTG,Rhesus macaque,2,middle temporal gyrus,Lamp5_1,589
+MTG,Rhesus macaque,3,middle temporal gyrus,Lamp5_1,588
+MTG,Rhesus macaque,1,middle temporal gyrus,Lamp5_2,483
+MTG,Rhesus macaque,2,middle temporal gyrus,Lamp5_2,672
+MTG,Rhesus macaque,3,middle temporal gyrus,Lamp5_2,675
+MTG,Rhesus macaque,1,middle temporal gyrus,Lamp5_Lhx6_1,371
+MTG,Rhesus macaque,2,middle temporal gyrus,Lamp5_Lhx6_1,474
+MTG,Rhesus macaque,3,middle temporal gyrus,Lamp5_Lhx6_1,474
+MTG,Rhesus macaque,1,middle temporal gyrus,Micro-PVM_1,192
+MTG,Rhesus macaque,2,middle temporal gyrus,Micro-PVM_1,389
+MTG,Rhesus macaque,3,middle temporal gyrus,Micro-PVM_1,361
+MTG,Rhesus macaque,1,middle temporal gyrus,Oligo_1,4057
+MTG,Rhesus macaque,2,middle temporal gyrus,Oligo_1,1889
+MTG,Rhesus macaque,3,middle temporal gyrus,Oligo_1,3499
+MTG,Rhesus macaque,1,middle temporal gyrus,OPC_1,6
+MTG,Rhesus macaque,2,middle temporal gyrus,OPC_1,10
+MTG,Rhesus macaque,3,middle temporal gyrus,OPC_1,11
+MTG,Rhesus macaque,1,middle temporal gyrus,OPC_2,601
+MTG,Rhesus macaque,2,middle temporal gyrus,OPC_2,1119
+MTG,Rhesus macaque,3,middle temporal gyrus,OPC_2,340
+MTG,Rhesus macaque,1,middle temporal gyrus,Pax6_1,165
+MTG,Rhesus macaque,2,middle temporal gyrus,Pax6_1,223
+MTG,Rhesus macaque,3,middle temporal gyrus,Pax6_1,196
+MTG,Rhesus macaque,1,middle temporal gyrus,Pax6_2,31
+MTG,Rhesus macaque,2,middle temporal gyrus,Pax6_2,58
+MTG,Rhesus macaque,3,middle temporal gyrus,Pax6_2,32
+MTG,Rhesus macaque,1,middle temporal gyrus,Pvalb_1,63
+MTG,Rhesus macaque,2,middle temporal gyrus,Pvalb_1,59
+MTG,Rhesus macaque,3,middle temporal gyrus,Pvalb_1,99
+MTG,Rhesus macaque,1,middle temporal gyrus,Pvalb_2,63
+MTG,Rhesus macaque,2,middle temporal gyrus,Pvalb_2,48
+MTG,Rhesus macaque,3,middle temporal gyrus,Pvalb_2,109
+MTG,Rhesus macaque,1,middle temporal gyrus,Pvalb_3,32
+MTG,Rhesus macaque,2,middle temporal gyrus,Pvalb_3,28
+MTG,Rhesus macaque,3,middle temporal gyrus,Pvalb_3,51
+MTG,Rhesus macaque,1,middle temporal gyrus,Pvalb_4,1304
+MTG,Rhesus macaque,2,middle temporal gyrus,Pvalb_4,1264
+MTG,Rhesus macaque,3,middle temporal gyrus,Pvalb_4,1571
+MTG,Rhesus macaque,1,middle temporal gyrus,Sncg_1,14
+MTG,Rhesus macaque,2,middle temporal gyrus,Sncg_1,12
+MTG,Rhesus macaque,3,middle temporal gyrus,Sncg_1,10
+MTG,Rhesus macaque,1,middle temporal gyrus,Sncg_2,278
+MTG,Rhesus macaque,2,middle temporal gyrus,Sncg_2,363
+MTG,Rhesus macaque,3,middle temporal gyrus,Sncg_2,431
+MTG,Rhesus macaque,1,middle temporal gyrus,Sncg_3,21
+MTG,Rhesus macaque,2,middle temporal gyrus,Sncg_3,33
+MTG,Rhesus macaque,3,middle temporal gyrus,Sncg_3,30
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst Chodl_1,7
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst Chodl_1,25
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst Chodl_1,12
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_1,7
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_1,8
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_1,8
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_2,88
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_2,102
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_2,112
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_3,196
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_3,110
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_3,258
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_4,614
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_4,371
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_4,779
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_5,705
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_5,720
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_5,832
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_6,105
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_6,135
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_6,136
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_7,695
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_7,803
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_7,852
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_8,170
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_8,141
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_8,293
+MTG,Rhesus macaque,1,middle temporal gyrus,Sst_9,87
+MTG,Rhesus macaque,2,middle temporal gyrus,Sst_9,85
+MTG,Rhesus macaque,3,middle temporal gyrus,Sst_9,113
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_1,723
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_1,760
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_1,682
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_2,709
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_2,705
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_2,759
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_3,323
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_3,307
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_3,426
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_4,45
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_4,67
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_4,59
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_5,52
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_5,72
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_5,53
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_6,81
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_6,103
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_6,100
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_7,201
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_7,290
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_7,247
+MTG,Rhesus macaque,1,middle temporal gyrus,Vip_8,309
+MTG,Rhesus macaque,2,middle temporal gyrus,Vip_8,451
+MTG,Rhesus macaque,3,middle temporal gyrus,Vip_8,427
+MTG,Rhesus macaque,1,middle temporal gyrus,VLMC_1,12
+MTG,Rhesus macaque,2,middle temporal gyrus,VLMC_1,89
+MTG,Rhesus macaque,3,middle temporal gyrus,VLMC_1,12
+MTG,Marmoset,1,middle temporal gyrus,Astro_1,2159
+MTG,Marmoset,2,middle temporal gyrus,Astro_1,3216
+MTG,Marmoset,3,middle temporal gyrus,Astro_1,1396
+MTG,Marmoset,1,middle temporal gyrus,Chandelier_1,158
+MTG,Marmoset,2,middle temporal gyrus,Chandelier_1,280
+MTG,Marmoset,3,middle temporal gyrus,Chandelier_1,92
+MTG,Marmoset,1,middle temporal gyrus,Endo_1,302
+MTG,Marmoset,2,middle temporal gyrus,Endo_1,132
+MTG,Marmoset,3,middle temporal gyrus,Endo_1,74
+MTG,Marmoset,1,middle temporal gyrus,L2/3 IT_1,1414
+MTG,Marmoset,2,middle temporal gyrus,L2/3 IT_1,3234
+MTG,Marmoset,3,middle temporal gyrus,L2/3 IT_1,1062
+MTG,Marmoset,1,middle temporal gyrus,L2/3 IT_2,933
+MTG,Marmoset,2,middle temporal gyrus,L2/3 IT_2,2041
+MTG,Marmoset,3,middle temporal gyrus,L2/3 IT_2,789
+MTG,Marmoset,1,middle temporal gyrus,L2/3 IT_3,4431
+MTG,Marmoset,2,middle temporal gyrus,L2/3 IT_3,8539
+MTG,Marmoset,3,middle temporal gyrus,L2/3 IT_3,3329
+MTG,Marmoset,1,middle temporal gyrus,L4 IT_1,940
+MTG,Marmoset,2,middle temporal gyrus,L4 IT_1,1104
+MTG,Marmoset,3,middle temporal gyrus,L4 IT_1,1112
+MTG,Marmoset,1,middle temporal gyrus,L4 IT_2,485
+MTG,Marmoset,2,middle temporal gyrus,L4 IT_2,1056
+MTG,Marmoset,3,middle temporal gyrus,L4 IT_2,445
+MTG,Marmoset,1,middle temporal gyrus,L5 ET_1,123
+MTG,Marmoset,2,middle temporal gyrus,L5 ET_1,239
+MTG,Marmoset,3,middle temporal gyrus,L5 ET_1,87
+MTG,Marmoset,1,middle temporal gyrus,L5 ET_2,63
+MTG,Marmoset,2,middle temporal gyrus,L5 ET_2,134
+MTG,Marmoset,3,middle temporal gyrus,L5 ET_2,47
+MTG,Marmoset,1,middle temporal gyrus,L5 IT_1,327
+MTG,Marmoset,2,middle temporal gyrus,L5 IT_1,606
+MTG,Marmoset,3,middle temporal gyrus,L5 IT_1,337
+MTG,Marmoset,1,middle temporal gyrus,L5 IT_2,1246
+MTG,Marmoset,2,middle temporal gyrus,L5 IT_2,2293
+MTG,Marmoset,3,middle temporal gyrus,L5 IT_2,1189
+MTG,Marmoset,1,middle temporal gyrus,L5/6 NP_1,207
+MTG,Marmoset,2,middle temporal gyrus,L5/6 NP_1,337
+MTG,Marmoset,3,middle temporal gyrus,L5/6 NP_1,216
+MTG,Marmoset,1,middle temporal gyrus,L5/6 NP_2,9
+MTG,Marmoset,2,middle temporal gyrus,L5/6 NP_2,12
+MTG,Marmoset,3,middle temporal gyrus,L5/6 NP_2,10
+MTG,Marmoset,1,middle temporal gyrus,L6 CT_1,552
+MTG,Marmoset,2,middle temporal gyrus,L6 CT_1,837
+MTG,Marmoset,3,middle temporal gyrus,L6 CT_1,546
+MTG,Marmoset,1,middle temporal gyrus,L6 CT_2,33
+MTG,Marmoset,2,middle temporal gyrus,L6 CT_2,43
+MTG,Marmoset,3,middle temporal gyrus,L6 CT_2,36
+MTG,Marmoset,1,middle temporal gyrus,L6 IT Car3_1,150
+MTG,Marmoset,2,middle temporal gyrus,L6 IT Car3_1,177
+MTG,Marmoset,3,middle temporal gyrus,L6 IT Car3_1,105
+MTG,Marmoset,1,middle temporal gyrus,L6 IT Car3_2,637
+MTG,Marmoset,2,middle temporal gyrus,L6 IT Car3_2,948
+MTG,Marmoset,3,middle temporal gyrus,L6 IT Car3_2,365
+MTG,Marmoset,1,middle temporal gyrus,L6 IT_1,844
+MTG,Marmoset,2,middle temporal gyrus,L6 IT_1,1436
+MTG,Marmoset,3,middle temporal gyrus,L6 IT_1,738
+MTG,Marmoset,1,middle temporal gyrus,L6b_1,4
+MTG,Marmoset,2,middle temporal gyrus,L6b_1,18
+MTG,Marmoset,3,middle temporal gyrus,L6b_1,7
+MTG,Marmoset,1,middle temporal gyrus,L6b_2,312
+MTG,Marmoset,2,middle temporal gyrus,L6b_2,555
+MTG,Marmoset,3,middle temporal gyrus,L6b_2,249
+MTG,Marmoset,1,middle temporal gyrus,L6b_3,43
+MTG,Marmoset,2,middle temporal gyrus,L6b_3,52
+MTG,Marmoset,3,middle temporal gyrus,L6b_3,43
+MTG,Marmoset,1,middle temporal gyrus,Lamp5_1,210
+MTG,Marmoset,2,middle temporal gyrus,Lamp5_1,337
+MTG,Marmoset,3,middle temporal gyrus,Lamp5_1,144
+MTG,Marmoset,1,middle temporal gyrus,Lamp5_2,80
+MTG,Marmoset,2,middle temporal gyrus,Lamp5_2,100
+MTG,Marmoset,3,middle temporal gyrus,Lamp5_2,29
+MTG,Marmoset,1,middle temporal gyrus,Lamp5_Lhx6_1,108
+MTG,Marmoset,2,middle temporal gyrus,Lamp5_Lhx6_1,212
+MTG,Marmoset,3,middle temporal gyrus,Lamp5_Lhx6_1,102
+MTG,Marmoset,1,middle temporal gyrus,Micro-PVM_1,741
+MTG,Marmoset,2,middle temporal gyrus,Micro-PVM_1,1336
+MTG,Marmoset,3,middle temporal gyrus,Micro-PVM_1,396
+MTG,Marmoset,1,middle temporal gyrus,Oligo_1,1403
+MTG,Marmoset,2,middle temporal gyrus,Oligo_1,1307
+MTG,Marmoset,3,middle temporal gyrus,Oligo_1,1160
+MTG,Marmoset,1,middle temporal gyrus,OPC_1,15
+MTG,Marmoset,2,middle temporal gyrus,OPC_1,10
+MTG,Marmoset,3,middle temporal gyrus,OPC_1,3
+MTG,Marmoset,1,middle temporal gyrus,OPC_2,798
+MTG,Marmoset,2,middle temporal gyrus,OPC_2,1481
+MTG,Marmoset,3,middle temporal gyrus,OPC_2,561
+MTG,Marmoset,1,middle temporal gyrus,Pax6_1,55
+MTG,Marmoset,2,middle temporal gyrus,Pax6_1,103
+MTG,Marmoset,3,middle temporal gyrus,Pax6_1,43
+MTG,Marmoset,1,middle temporal gyrus,Pax6_2,23
+MTG,Marmoset,2,middle temporal gyrus,Pax6_2,43
+MTG,Marmoset,3,middle temporal gyrus,Pax6_2,16
+MTG,Marmoset,1,middle temporal gyrus,Pvalb_1,29
+MTG,Marmoset,2,middle temporal gyrus,Pvalb_1,27
+MTG,Marmoset,3,middle temporal gyrus,Pvalb_1,17
+MTG,Marmoset,1,middle temporal gyrus,Pvalb_2,37
+MTG,Marmoset,2,middle temporal gyrus,Pvalb_2,44
+MTG,Marmoset,3,middle temporal gyrus,Pvalb_2,29
+MTG,Marmoset,1,middle temporal gyrus,Pvalb_3,10
+MTG,Marmoset,2,middle temporal gyrus,Pvalb_3,36
+MTG,Marmoset,3,middle temporal gyrus,Pvalb_3,11
+MTG,Marmoset,1,middle temporal gyrus,Pvalb_4,696
+MTG,Marmoset,2,middle temporal gyrus,Pvalb_4,1078
+MTG,Marmoset,3,middle temporal gyrus,Pvalb_4,426
+MTG,Marmoset,1,middle temporal gyrus,Sncg_1,32
+MTG,Marmoset,2,middle temporal gyrus,Sncg_1,73
+MTG,Marmoset,3,middle temporal gyrus,Sncg_1,13
+MTG,Marmoset,1,middle temporal gyrus,Sncg_2,91
+MTG,Marmoset,2,middle temporal gyrus,Sncg_2,172
+MTG,Marmoset,3,middle temporal gyrus,Sncg_2,59
+MTG,Marmoset,1,middle temporal gyrus,Sncg_3,45
+MTG,Marmoset,2,middle temporal gyrus,Sncg_3,102
+MTG,Marmoset,3,middle temporal gyrus,Sncg_3,36
+MTG,Marmoset,1,middle temporal gyrus,Sst Chodl_1,19
+MTG,Marmoset,2,middle temporal gyrus,Sst Chodl_1,14
+MTG,Marmoset,3,middle temporal gyrus,Sst Chodl_1,10
+MTG,Marmoset,1,middle temporal gyrus,Sst_1,17
+MTG,Marmoset,2,middle temporal gyrus,Sst_1,28
+MTG,Marmoset,3,middle temporal gyrus,Sst_1,17
+MTG,Marmoset,1,middle temporal gyrus,Sst_2,54
+MTG,Marmoset,2,middle temporal gyrus,Sst_2,77
+MTG,Marmoset,3,middle temporal gyrus,Sst_2,35
+MTG,Marmoset,1,middle temporal gyrus,Sst_3,107
+MTG,Marmoset,2,middle temporal gyrus,Sst_3,211
+MTG,Marmoset,3,middle temporal gyrus,Sst_3,108
+MTG,Marmoset,1,middle temporal gyrus,Sst_4,170
+MTG,Marmoset,2,middle temporal gyrus,Sst_4,284
+MTG,Marmoset,3,middle temporal gyrus,Sst_4,116
+MTG,Marmoset,1,middle temporal gyrus,Sst_5,264
+MTG,Marmoset,2,middle temporal gyrus,Sst_5,364
+MTG,Marmoset,3,middle temporal gyrus,Sst_5,171
+MTG,Marmoset,1,middle temporal gyrus,Sst_6,64
+MTG,Marmoset,2,middle temporal gyrus,Sst_6,123
+MTG,Marmoset,3,middle temporal gyrus,Sst_6,46
+MTG,Marmoset,1,middle temporal gyrus,Sst_7,217
+MTG,Marmoset,2,middle temporal gyrus,Sst_7,350
+MTG,Marmoset,3,middle temporal gyrus,Sst_7,141
+MTG,Marmoset,1,middle temporal gyrus,Sst_8,90
+MTG,Marmoset,2,middle temporal gyrus,Sst_8,129
+MTG,Marmoset,3,middle temporal gyrus,Sst_8,69
+MTG,Marmoset,1,middle temporal gyrus,Sst_9,43
+MTG,Marmoset,2,middle temporal gyrus,Sst_9,100
+MTG,Marmoset,3,middle temporal gyrus,Sst_9,36
+MTG,Marmoset,1,middle temporal gyrus,Vip_1,142
+MTG,Marmoset,2,middle temporal gyrus,Vip_1,219
+MTG,Marmoset,3,middle temporal gyrus,Vip_1,91
+MTG,Marmoset,1,middle temporal gyrus,Vip_2,306
+MTG,Marmoset,2,middle temporal gyrus,Vip_2,492
+MTG,Marmoset,3,middle temporal gyrus,Vip_2,243
+MTG,Marmoset,1,middle temporal gyrus,Vip_3,156
+MTG,Marmoset,2,middle temporal gyrus,Vip_3,178
+MTG,Marmoset,3,middle temporal gyrus,Vip_3,86
+MTG,Marmoset,1,middle temporal gyrus,Vip_4,15
+MTG,Marmoset,2,middle temporal gyrus,Vip_4,23
+MTG,Marmoset,3,middle temporal gyrus,Vip_4,12
+MTG,Marmoset,1,middle temporal gyrus,Vip_5,82
+MTG,Marmoset,2,middle temporal gyrus,Vip_5,158
+MTG,Marmoset,3,middle temporal gyrus,Vip_5,68
+MTG,Marmoset,1,middle temporal gyrus,Vip_6,18
+MTG,Marmoset,2,middle temporal gyrus,Vip_6,26
+MTG,Marmoset,3,middle temporal gyrus,Vip_6,12
+MTG,Marmoset,1,middle temporal gyrus,Vip_7,81
+MTG,Marmoset,2,middle temporal gyrus,Vip_7,126
+MTG,Marmoset,3,middle temporal gyrus,Vip_7,53
+MTG,Marmoset,1,middle temporal gyrus,Vip_8,130
+MTG,Marmoset,2,middle temporal gyrus,Vip_8,153
+MTG,Marmoset,3,middle temporal gyrus,Vip_8,79
+MTG,Marmoset,1,middle temporal gyrus,VLMC_1,192
+MTG,Marmoset,2,middle temporal gyrus,VLMC_1,426
+MTG,Marmoset,3,middle temporal gyrus,VLMC_1,6

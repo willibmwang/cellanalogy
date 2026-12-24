@@ -1,0 +1,313 @@
+study,panel,giver,receiver,min_real_D,giver_donors,receiver_donors,anchor_pool,eligible_targets,templates,receiver_target_groups
+MTG,All species,Chimpanzee,Gorilla,8,7,4,33,33,163680,132
+MTG,All species,Chimpanzee,Gorilla,16,7,4,33,33,163680,132
+MTG,All species,Chimpanzee,Gorilla,32,7,4,33,31,153760,124
+MTG,All species,Chimpanzee,Gorilla,64,7,4,33,31,153760,124
+MTG,All species,Chimpanzee,Gorilla,128,7,4,33,29,143840,116
+MTG,All species,Chimpanzee,Gorilla,256,7,4,33,16,79360,64
+MTG,All species,Chimpanzee,Human,8,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Human,16,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Human,32,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Human,64,7,3,33,31,153760,93
+MTG,All species,Chimpanzee,Human,128,7,3,33,26,128960,78
+MTG,All species,Chimpanzee,Human,256,7,3,33,17,84320,51
+MTG,All species,Chimpanzee,Marmoset,8,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Marmoset,16,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Marmoset,32,7,3,33,31,153760,93
+MTG,All species,Chimpanzee,Marmoset,64,7,3,33,26,128960,78
+MTG,All species,Chimpanzee,Marmoset,128,7,3,33,17,84320,51
+MTG,All species,Chimpanzee,Marmoset,256,7,3,33,13,64480,39
+MTG,All species,Chimpanzee,Rhesus macaque,8,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Rhesus macaque,16,7,3,33,33,163680,99
+MTG,All species,Chimpanzee,Rhesus macaque,32,7,3,33,32,158720,96
+MTG,All species,Chimpanzee,Rhesus macaque,64,7,3,33,29,143840,87
+MTG,All species,Chimpanzee,Rhesus macaque,128,7,3,33,26,128960,78
+MTG,All species,Chimpanzee,Rhesus macaque,256,7,3,33,21,104160,63
+MTG,All species,Gorilla,Chimpanzee,8,4,7,33,33,163680,231
+MTG,All species,Gorilla,Chimpanzee,16,4,7,33,33,163680,231
+MTG,All species,Gorilla,Chimpanzee,32,4,7,33,25,124000,175
+MTG,All species,Gorilla,Chimpanzee,64,4,7,33,20,99200,140
+MTG,All species,Gorilla,Chimpanzee,128,4,7,33,12,59520,84
+MTG,All species,Gorilla,Chimpanzee,256,4,7,33,6,29760,42
+MTG,All species,Gorilla,Human,8,4,3,33,33,163680,99
+MTG,All species,Gorilla,Human,16,4,3,33,33,163680,99
+MTG,All species,Gorilla,Human,32,4,3,33,33,163680,99
+MTG,All species,Gorilla,Human,64,4,3,33,31,153760,93
+MTG,All species,Gorilla,Human,128,4,3,33,26,128960,78
+MTG,All species,Gorilla,Human,256,4,3,33,17,84320,51
+MTG,All species,Gorilla,Marmoset,8,4,3,33,33,163680,99
+MTG,All species,Gorilla,Marmoset,16,4,3,33,33,163680,99
+MTG,All species,Gorilla,Marmoset,32,4,3,33,31,153760,93
+MTG,All species,Gorilla,Marmoset,64,4,3,33,26,128960,78
+MTG,All species,Gorilla,Marmoset,128,4,3,33,17,84320,51
+MTG,All species,Gorilla,Marmoset,256,4,3,33,13,64480,39
+MTG,All species,Gorilla,Rhesus macaque,8,4,3,33,33,163680,99
+MTG,All species,Gorilla,Rhesus macaque,16,4,3,33,33,163680,99
+MTG,All species,Gorilla,Rhesus macaque,32,4,3,33,32,158720,96
+MTG,All species,Gorilla,Rhesus macaque,64,4,3,33,29,143840,87
+MTG,All species,Gorilla,Rhesus macaque,128,4,3,33,26,128960,78
+MTG,All species,Gorilla,Rhesus macaque,256,4,3,33,21,104160,63
+MTG,All species,Human,Chimpanzee,8,3,7,33,33,163680,231
+MTG,All species,Human,Chimpanzee,16,3,7,33,33,163680,231
+MTG,All species,Human,Chimpanzee,32,3,7,33,25,124000,175
+MTG,All species,Human,Chimpanzee,64,3,7,33,20,99200,140
+MTG,All species,Human,Chimpanzee,128,3,7,33,12,59520,84
+MTG,All species,Human,Chimpanzee,256,3,7,33,6,29760,42
+MTG,All species,Human,Gorilla,8,3,4,33,33,163680,132
+MTG,All species,Human,Gorilla,16,3,4,33,33,163680,132
+MTG,All species,Human,Gorilla,32,3,4,33,31,153760,124
+MTG,All species,Human,Gorilla,64,3,4,33,31,153760,124
+MTG,All species,Human,Gorilla,128,3,4,33,29,143840,116
+MTG,All species,Human,Gorilla,256,3,4,33,16,79360,64
+MTG,All species,Human,Marmoset,8,3,3,33,33,163680,99
+MTG,All species,Human,Marmoset,16,3,3,33,33,163680,99
+MTG,All species,Human,Marmoset,32,3,3,33,31,153760,93
+MTG,All species,Human,Marmoset,64,3,3,33,26,128960,78
+MTG,All species,Human,Marmoset,128,3,3,33,17,84320,51
+MTG,All species,Human,Marmoset,256,3,3,33,13,64480,39
+MTG,All species,Human,Rhesus macaque,8,3,3,33,33,163680,99
+MTG,All species,Human,Rhesus macaque,16,3,3,33,33,163680,99
+MTG,All species,Human,Rhesus macaque,32,3,3,33,32,158720,96
+MTG,All species,Human,Rhesus macaque,64,3,3,33,29,143840,87
+MTG,All species,Human,Rhesus macaque,128,3,3,33,26,128960,78
+MTG,All species,Human,Rhesus macaque,256,3,3,33,21,104160,63
+MTG,All species,Marmoset,Chimpanzee,8,3,7,33,33,163680,231
+MTG,All species,Marmoset,Chimpanzee,16,3,7,33,33,163680,231
+MTG,All species,Marmoset,Chimpanzee,32,3,7,33,25,124000,175
+MTG,All species,Marmoset,Chimpanzee,64,3,7,33,20,99200,140
+MTG,All species,Marmoset,Chimpanzee,128,3,7,33,12,59520,84
+MTG,All species,Marmoset,Chimpanzee,256,3,7,33,6,29760,42
+MTG,All species,Marmoset,Gorilla,8,3,4,33,33,163680,132
+MTG,All species,Marmoset,Gorilla,16,3,4,33,33,163680,132
+MTG,All species,Marmoset,Gorilla,32,3,4,33,31,153760,124
+MTG,All species,Marmoset,Gorilla,64,3,4,33,31,153760,124
+MTG,All species,Marmoset,Gorilla,128,3,4,33,29,143840,116
+MTG,All species,Marmoset,Gorilla,256,3,4,33,16,79360,64
+MTG,All species,Marmoset,Human,8,3,3,33,33,163680,99
+MTG,All species,Marmoset,Human,16,3,3,33,33,163680,99
+MTG,All species,Marmoset,Human,32,3,3,33,33,163680,99
+MTG,All species,Marmoset,Human,64,3,3,33,31,153760,93
+MTG,All species,Marmoset,Human,128,3,3,33,26,128960,78
+MTG,All species,Marmoset,Human,256,3,3,33,17,84320,51
+MTG,All species,Marmoset,Rhesus macaque,8,3,3,33,33,163680,99
+MTG,All species,Marmoset,Rhesus macaque,16,3,3,33,33,163680,99
+MTG,All species,Marmoset,Rhesus macaque,32,3,3,33,32,158720,96
+MTG,All species,Marmoset,Rhesus macaque,64,3,3,33,29,143840,87
+MTG,All species,Marmoset,Rhesus macaque,128,3,3,33,26,128960,78
+MTG,All species,Marmoset,Rhesus macaque,256,3,3,33,21,104160,63
+MTG,All species,Rhesus macaque,Chimpanzee,8,3,7,33,33,163680,231
+MTG,All species,Rhesus macaque,Chimpanzee,16,3,7,33,33,163680,231
+MTG,All species,Rhesus macaque,Chimpanzee,32,3,7,33,25,124000,175
+MTG,All species,Rhesus macaque,Chimpanzee,64,3,7,33,20,99200,140
+MTG,All species,Rhesus macaque,Chimpanzee,128,3,7,33,12,59520,84
+MTG,All species,Rhesus macaque,Chimpanzee,256,3,7,33,6,29760,42
+MTG,All species,Rhesus macaque,Gorilla,8,3,4,33,33,163680,132
+MTG,All species,Rhesus macaque,Gorilla,16,3,4,33,33,163680,132
+MTG,All species,Rhesus macaque,Gorilla,32,3,4,33,31,153760,124
+MTG,All species,Rhesus macaque,Gorilla,64,3,4,33,31,153760,124
+MTG,All species,Rhesus macaque,Gorilla,128,3,4,33,29,143840,116
+MTG,All species,Rhesus macaque,Gorilla,256,3,4,33,16,79360,64
+MTG,All species,Rhesus macaque,Human,8,3,3,33,33,163680,99
+MTG,All species,Rhesus macaque,Human,16,3,3,33,33,163680,99
+MTG,All species,Rhesus macaque,Human,32,3,3,33,33,163680,99
+MTG,All species,Rhesus macaque,Human,64,3,3,33,31,153760,93
+MTG,All species,Rhesus macaque,Human,128,3,3,33,26,128960,78
+MTG,All species,Rhesus macaque,Human,256,3,3,33,17,84320,51
+MTG,All species,Rhesus macaque,Marmoset,8,3,3,33,33,163680,99
+MTG,All species,Rhesus macaque,Marmoset,16,3,3,33,33,163680,99
+MTG,All species,Rhesus macaque,Marmoset,32,3,3,33,31,153760,93
+MTG,All species,Rhesus macaque,Marmoset,64,3,3,33,26,128960,78
+MTG,All species,Rhesus macaque,Marmoset,128,3,3,33,17,84320,51
+MTG,All species,Rhesus macaque,Marmoset,256,3,3,33,13,64480,39
+MTG,Pair only,Chimpanzee,Gorilla,8,7,4,35,35,209440,140
+MTG,Pair only,Chimpanzee,Gorilla,16,7,4,35,35,209440,140
+MTG,Pair only,Chimpanzee,Gorilla,32,7,4,35,33,197472,132
+MTG,Pair only,Chimpanzee,Gorilla,64,7,4,35,32,191488,128
+MTG,Pair only,Chimpanzee,Gorilla,128,7,4,35,29,173536,116
+MTG,Pair only,Chimpanzee,Gorilla,256,7,4,35,16,95744,64
+MTG,Pair only,Chimpanzee,Human,8,7,3,37,37,264180,111
+MTG,Pair only,Chimpanzee,Human,16,7,3,37,37,264180,111
+MTG,Pair only,Chimpanzee,Human,32,7,3,37,37,264180,111
+MTG,Pair only,Chimpanzee,Human,64,7,3,37,34,242760,102
+MTG,Pair only,Chimpanzee,Human,128,7,3,37,26,185640,78
+MTG,Pair only,Chimpanzee,Human,256,7,3,37,17,121380,51
+MTG,Pair only,Chimpanzee,Marmoset,8,7,3,34,34,185504,102
+MTG,Pair only,Chimpanzee,Marmoset,16,7,3,34,34,185504,102
+MTG,Pair only,Chimpanzee,Marmoset,32,7,3,34,32,174592,96
+MTG,Pair only,Chimpanzee,Marmoset,64,7,3,34,27,147312,81
+MTG,Pair only,Chimpanzee,Marmoset,128,7,3,34,17,92752,51
+MTG,Pair only,Chimpanzee,Marmoset,256,7,3,34,13,70928,39
+MTG,Pair only,Chimpanzee,Rhesus macaque,8,7,3,36,36,235620,108
+MTG,Pair only,Chimpanzee,Rhesus macaque,16,7,3,36,36,235620,108
+MTG,Pair only,Chimpanzee,Rhesus macaque,32,7,3,36,33,215985,99
+MTG,Pair only,Chimpanzee,Rhesus macaque,64,7,3,36,29,189805,87
+MTG,Pair only,Chimpanzee,Rhesus macaque,128,7,3,36,26,170170,78
+MTG,Pair only,Chimpanzee,Rhesus macaque,256,7,3,36,21,137445,63
+MTG,Pair only,Gorilla,Chimpanzee,8,4,7,35,35,209440,245
+MTG,Pair only,Gorilla,Chimpanzee,16,4,7,35,35,209440,245
+MTG,Pair only,Gorilla,Chimpanzee,32,4,7,35,25,149600,175
+MTG,Pair only,Gorilla,Chimpanzee,64,4,7,35,20,119680,140
+MTG,Pair only,Gorilla,Chimpanzee,128,4,7,35,12,71808,84
+MTG,Pair only,Gorilla,Chimpanzee,256,4,7,35,6,35904,42
+MTG,Pair only,Gorilla,Human,8,4,3,49,49,847504,147
+MTG,Pair only,Gorilla,Human,16,4,3,49,49,847504,147
+MTG,Pair only,Gorilla,Human,32,4,3,49,42,726432,126
+MTG,Pair only,Gorilla,Human,64,4,3,49,38,657248,114
+MTG,Pair only,Gorilla,Human,128,4,3,49,31,536176,93
+MTG,Pair only,Gorilla,Human,256,4,3,49,18,311328,54
+MTG,Pair only,Gorilla,Marmoset,8,4,3,42,42,447720,126
+MTG,Pair only,Gorilla,Marmoset,16,4,3,42,42,447720,126
+MTG,Pair only,Gorilla,Marmoset,32,4,3,42,38,405080,114
+MTG,Pair only,Gorilla,Marmoset,64,4,3,42,30,319800,90
+MTG,Pair only,Gorilla,Marmoset,128,4,3,42,21,223860,63
+MTG,Pair only,Gorilla,Marmoset,256,4,3,42,15,159900,45
+MTG,Pair only,Gorilla,Rhesus macaque,8,4,3,45,45,595980,135
+MTG,Pair only,Gorilla,Rhesus macaque,16,4,3,45,45,595980,135
+MTG,Pair only,Gorilla,Rhesus macaque,32,4,3,45,42,556248,126
+MTG,Pair only,Gorilla,Rhesus macaque,64,4,3,45,36,476784,108
+MTG,Pair only,Gorilla,Rhesus macaque,128,4,3,45,30,397320,90
+MTG,Pair only,Gorilla,Rhesus macaque,256,4,3,45,24,317856,72
+MTG,Pair only,Human,Chimpanzee,8,3,7,37,37,264180,259
+MTG,Pair only,Human,Chimpanzee,16,3,7,37,37,264180,259
+MTG,Pair only,Human,Chimpanzee,32,3,7,37,26,185640,182
+MTG,Pair only,Human,Chimpanzee,64,3,7,37,20,142800,140
+MTG,Pair only,Human,Chimpanzee,128,3,7,37,12,85680,84
+MTG,Pair only,Human,Chimpanzee,256,3,7,37,6,42840,42
+MTG,Pair only,Human,Gorilla,8,3,4,49,49,847504,196
+MTG,Pair only,Human,Gorilla,16,3,4,49,49,847504,196
+MTG,Pair only,Human,Gorilla,32,3,4,49,42,726432,168
+MTG,Pair only,Human,Gorilla,64,3,4,49,37,639952,148
+MTG,Pair only,Human,Gorilla,128,3,4,49,32,553472,128
+MTG,Pair only,Human,Gorilla,256,3,4,49,17,294032,68
+MTG,Pair only,Human,Marmoset,8,3,3,46,46,652740,138
+MTG,Pair only,Human,Marmoset,16,3,3,46,46,652740,138
+MTG,Pair only,Human,Marmoset,32,3,3,46,41,581790,123
+MTG,Pair only,Human,Marmoset,64,3,3,46,32,454080,96
+MTG,Pair only,Human,Marmoset,128,3,3,46,21,297990,63
+MTG,Pair only,Human,Marmoset,256,3,3,46,15,212850,45
+MTG,Pair only,Human,Rhesus macaque,8,3,3,47,47,713460,141
+MTG,Pair only,Human,Rhesus macaque,16,3,3,47,47,713460,141
+MTG,Pair only,Human,Rhesus macaque,32,3,3,47,42,637560,126
+MTG,Pair only,Human,Rhesus macaque,64,3,3,47,36,546480,108
+MTG,Pair only,Human,Rhesus macaque,128,3,3,47,30,455400,90
+MTG,Pair only,Human,Rhesus macaque,256,3,3,47,24,364320,72
+MTG,Pair only,Marmoset,Chimpanzee,8,3,7,34,34,185504,238
+MTG,Pair only,Marmoset,Chimpanzee,16,3,7,34,34,185504,238
+MTG,Pair only,Marmoset,Chimpanzee,32,3,7,34,25,136400,175
+MTG,Pair only,Marmoset,Chimpanzee,64,3,7,34,20,109120,140
+MTG,Pair only,Marmoset,Chimpanzee,128,3,7,34,12,65472,84
+MTG,Pair only,Marmoset,Chimpanzee,256,3,7,34,6,32736,42
+MTG,Pair only,Marmoset,Gorilla,8,3,4,42,42,447720,168
+MTG,Pair only,Marmoset,Gorilla,16,3,4,42,42,447720,168
+MTG,Pair only,Marmoset,Gorilla,32,3,4,42,37,394420,148
+MTG,Pair only,Marmoset,Gorilla,64,3,4,42,36,383760,144
+MTG,Pair only,Marmoset,Gorilla,128,3,4,42,32,341120,128
+MTG,Pair only,Marmoset,Gorilla,256,3,4,42,17,181220,68
+MTG,Pair only,Marmoset,Human,8,3,3,46,46,652740,138
+MTG,Pair only,Marmoset,Human,16,3,3,46,46,652740,138
+MTG,Pair only,Marmoset,Human,32,3,3,46,40,567600,120
+MTG,Pair only,Marmoset,Human,64,3,3,46,38,539220,114
+MTG,Pair only,Marmoset,Human,128,3,3,46,31,439890,93
+MTG,Pair only,Marmoset,Human,256,3,3,46,18,255420,54
+MTG,Pair only,Marmoset,Rhesus macaque,8,3,3,44,44,543004,132
+MTG,Pair only,Marmoset,Rhesus macaque,16,3,3,44,44,543004,132
+MTG,Pair only,Marmoset,Rhesus macaque,32,3,3,44,40,493640,120
+MTG,Pair only,Marmoset,Rhesus macaque,64,3,3,44,36,444276,108
+MTG,Pair only,Marmoset,Rhesus macaque,128,3,3,44,30,370230,90
+MTG,Pair only,Marmoset,Rhesus macaque,256,3,3,44,24,296184,72
+MTG,Pair only,Rhesus macaque,Chimpanzee,8,3,7,36,36,235620,252
+MTG,Pair only,Rhesus macaque,Chimpanzee,16,3,7,36,36,235620,252
+MTG,Pair only,Rhesus macaque,Chimpanzee,32,3,7,36,25,163625,175
+MTG,Pair only,Rhesus macaque,Chimpanzee,64,3,7,36,20,130900,140
+MTG,Pair only,Rhesus macaque,Chimpanzee,128,3,7,36,12,78540,84
+MTG,Pair only,Rhesus macaque,Chimpanzee,256,3,7,36,6,39270,42
+MTG,Pair only,Rhesus macaque,Gorilla,8,3,4,45,45,595980,180
+MTG,Pair only,Rhesus macaque,Gorilla,16,3,4,45,45,595980,180
+MTG,Pair only,Rhesus macaque,Gorilla,32,3,4,45,41,543004,164
+MTG,Pair only,Rhesus macaque,Gorilla,64,3,4,45,37,490028,148
+MTG,Pair only,Rhesus macaque,Gorilla,128,3,4,45,32,423808,128
+MTG,Pair only,Rhesus macaque,Gorilla,256,3,4,45,17,225148,68
+MTG,Pair only,Rhesus macaque,Human,8,3,3,47,47,713460,141
+MTG,Pair only,Rhesus macaque,Human,16,3,3,47,47,713460,141
+MTG,Pair only,Rhesus macaque,Human,32,3,3,47,43,652740,129
+MTG,Pair only,Rhesus macaque,Human,64,3,3,47,39,592020,117
+MTG,Pair only,Rhesus macaque,Human,128,3,3,47,31,470580,93
+MTG,Pair only,Rhesus macaque,Human,256,3,3,47,18,273240,54
+MTG,Pair only,Rhesus macaque,Marmoset,8,3,3,44,44,543004,132
+MTG,Pair only,Rhesus macaque,Marmoset,16,3,3,44,44,543004,132
+MTG,Pair only,Rhesus macaque,Marmoset,32,3,3,44,40,493640,120
+MTG,Pair only,Rhesus macaque,Marmoset,64,3,3,44,32,394912,96
+MTG,Pair only,Rhesus macaque,Marmoset,128,3,3,44,21,259161,63
+MTG,Pair only,Rhesus macaque,Marmoset,256,3,3,44,15,185115,45
+GSE229169,All species,Human,Macaque,8,3,3,14,14,4004,42
+GSE229169,All species,Human,Macaque,16,3,3,14,14,4004,42
+GSE229169,All species,Human,Macaque,32,3,3,14,14,4004,42
+GSE229169,All species,Human,Macaque,64,3,3,14,12,3432,36
+GSE229169,All species,Human,Macaque,128,3,3,14,11,3146,33
+GSE229169,All species,Human,Macaque,256,3,3,14,6,1716,18
+GSE229169,All species,Human,Marmoset,8,3,3,14,14,4004,42
+GSE229169,All species,Human,Marmoset,16,3,3,14,14,4004,42
+GSE229169,All species,Human,Marmoset,32,3,3,14,14,4004,42
+GSE229169,All species,Human,Marmoset,64,3,3,14,14,4004,42
+GSE229169,All species,Human,Marmoset,128,3,3,14,13,3718,39
+GSE229169,All species,Human,Marmoset,256,3,3,14,7,2002,21
+GSE229169,All species,Macaque,Human,8,3,3,14,14,4004,42
+GSE229169,All species,Macaque,Human,16,3,3,14,14,4004,42
+GSE229169,All species,Macaque,Human,32,3,3,14,8,2288,24
+GSE229169,All species,Macaque,Human,64,3,3,14,4,1144,12
+GSE229169,All species,Macaque,Human,128,3,3,14,4,1144,12
+GSE229169,All species,Macaque,Human,256,3,3,14,1,286,3
+GSE229169,All species,Macaque,Marmoset,8,3,3,14,14,4004,42
+GSE229169,All species,Macaque,Marmoset,16,3,3,14,14,4004,42
+GSE229169,All species,Macaque,Marmoset,32,3,3,14,14,4004,42
+GSE229169,All species,Macaque,Marmoset,64,3,3,14,14,4004,42
+GSE229169,All species,Macaque,Marmoset,128,3,3,14,13,3718,39
+GSE229169,All species,Macaque,Marmoset,256,3,3,14,7,2002,21
+GSE229169,All species,Marmoset,Human,8,3,3,14,14,4004,42
+GSE229169,All species,Marmoset,Human,16,3,3,14,14,4004,42
+GSE229169,All species,Marmoset,Human,32,3,3,14,8,2288,24
+GSE229169,All species,Marmoset,Human,64,3,3,14,4,1144,12
+GSE229169,All species,Marmoset,Human,128,3,3,14,4,1144,12
+GSE229169,All species,Marmoset,Human,256,3,3,14,1,286,3
+GSE229169,All species,Marmoset,Macaque,8,3,3,14,14,4004,42
+GSE229169,All species,Marmoset,Macaque,16,3,3,14,14,4004,42
+GSE229169,All species,Marmoset,Macaque,32,3,3,14,14,4004,42
+GSE229169,All species,Marmoset,Macaque,64,3,3,14,12,3432,36
+GSE229169,All species,Marmoset,Macaque,128,3,3,14,11,3146,33
+GSE229169,All species,Marmoset,Macaque,256,3,3,14,6,1716,18
+GSE229169,Pair only,Human,Macaque,8,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Macaque,16,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Macaque,32,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Macaque,64,3,3,14,12,3432,36
+GSE229169,Pair only,Human,Macaque,128,3,3,14,11,3146,33
+GSE229169,Pair only,Human,Macaque,256,3,3,14,6,1716,18
+GSE229169,Pair only,Human,Marmoset,8,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Marmoset,16,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Marmoset,32,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Marmoset,64,3,3,14,14,4004,42
+GSE229169,Pair only,Human,Marmoset,128,3,3,14,13,3718,39
+GSE229169,Pair only,Human,Marmoset,256,3,3,14,7,2002,21
+GSE229169,Pair only,Macaque,Human,8,3,3,14,14,4004,42
+GSE229169,Pair only,Macaque,Human,16,3,3,14,14,4004,42
+GSE229169,Pair only,Macaque,Human,32,3,3,14,8,2288,24
+GSE229169,Pair only,Macaque,Human,64,3,3,14,4,1144,12
+GSE229169,Pair only,Macaque,Human,128,3,3,14,4,1144,12
+GSE229169,Pair only,Macaque,Human,256,3,3,14,1,286,3
+GSE229169,Pair only,Macaque,Marmoset,8,3,3,19,19,15504,57
+GSE229169,Pair only,Macaque,Marmoset,16,3,3,19,19,15504,57
+GSE229169,Pair only,Macaque,Marmoset,32,3,3,19,18,14688,54
+GSE229169,Pair only,Macaque,Marmoset,64,3,3,19,17,13872,51
+GSE229169,Pair only,Macaque,Marmoset,128,3,3,19,14,11424,42
+GSE229169,Pair only,Macaque,Marmoset,256,3,3,19,8,6528,24
+GSE229169,Pair only,Marmoset,Human,8,3,3,14,14,4004,42
+GSE229169,Pair only,Marmoset,Human,16,3,3,14,14,4004,42
+GSE229169,Pair only,Marmoset,Human,32,3,3,14,8,2288,24
+GSE229169,Pair only,Marmoset,Human,64,3,3,14,4,1144,12
+GSE229169,Pair only,Marmoset,Human,128,3,3,14,4,1144,12
+GSE229169,Pair only,Marmoset,Human,256,3,3,14,1,286,3
+GSE229169,Pair only,Marmoset,Macaque,8,3,3,19,19,15504,57
+GSE229169,Pair only,Marmoset,Macaque,16,3,3,19,19,15504,57
+GSE229169,Pair only,Marmoset,Macaque,32,3,3,19,17,13872,51
+GSE229169,Pair only,Marmoset,Macaque,64,3,3,19,14,11424,42
+GSE229169,Pair only,Marmoset,Macaque,128,3,3,19,12,9792,36
+GSE229169,Pair only,Marmoset,Macaque,256,3,3,19,6,4896,18

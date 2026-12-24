@@ -15,6 +15,12 @@ OmniGenoBench is a proposed benchmark for conditional generation across biologic
 
 Use one tissue and a single donor on each side within an episode. Split anchors 11/11/10. Every type, including each anchor, must have at least **three distinct donors per tested domain**. In the current screen the same three or more donors in each domain must individually meet all four quotas. Paired measurements, repeat libraries, extra cell draws and pooled samples cannot stand in for independent donors.
 
+## Choose the giver and receiver
+
+The [five-primate core](cross_species/five_primate_core.csv) supports all 20 directed transfers between human, chimpanzee, gorilla, rhesus macaque and marmoset. Each of 33 consensus cell types has at least 16 nuclei in every one of 20 donors. That gives **163,680 templates per direction** before sampling donors or cells. Hold the receiver, hidden target and anchor identities fixed while changing only the giver species.
+
+[Compare directions](cross_species/directions.csv) · [Cohort and counting details](cross_species/README.md#a-balanced-panel-for-all-20-primate-directions)
+
 ## A matched lung comparison
 
 Hold the human cells and anchor allocation fixed. Change the source from mouse to mouse lemur. The mouse lemur is a primate. This example uses matching Cell Ontology labels across all three atlases.
@@ -38,6 +44,7 @@ Python 3.10+ and the standard library suffice for the checked-in aggregate data.
 
 ```bash
 python3 cross_species/audit.py
+python3 cross_species/directions.py
 python3 -m unittest discover -s tests -v
 ```
 

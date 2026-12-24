@@ -11,6 +11,7 @@ SCENARIOS = {
     'Mouse lemur': ('Tabula', ['Mouse lemur']),
     'Mouse': ('Tabula', ['Mouse']),
     'Matched Tabula': ('Tabula', ['Mouse lemur', 'Mouse']),
+    'Five primates': ('MTG', ['Chimpanzee', 'Gorilla', 'Rhesus macaque', 'Marmoset']),
     'Matched cortex': ('GSE229169', ['Macaque', 'Marmoset']),
 }
 MIN_DONORS = 3
@@ -66,8 +67,29 @@ def screen(groups, dataset, sources, floor):
                     yield tissue, y, ordered, sets
 
 
+def three_human_summary(groups, study, sources):
+    # With exactly 3 humans, all must support the same template at every floor.
+    # One pass suffices. Cache the minimum density per eligible target label.
+    totals = Counter()
+    for t, y, _, sets in screen(groups, study, sources, 8):
+        assert len(groups[study, 'Human', t]) == MIN_DONORS
+        totals[t, y] += 1
+    for floor in FLOORS:
+        selected = {(t, y): n for (t, y), n in totals.items()
+                    if min(d[y] for d in groups[study, 'Human', t].values()) >= floor}
+        for tissue in [None] + sorted({t for t, y in selected}):
+            sub = [n for (t, y), n in selected.items() if tissue is None or tissue == t]
+            yield dict(min_real_D=floor, tissue=tissue or 'All', templates=sum(sub),
+                       designs=sum(sub) * MIN_DONORS, target_groups=len(sub) * MIN_DONORS,
+                       human_donors=MIN_DONORS if sub else 0)
+
+
 def summarize(groups):
     for name, (study, sources) in SCENARIOS.items():
+        if study == 'MTG':
+            for r in three_human_summary(groups, study, sources):
+                yield dict(scenario=name, **r)
+            continue
         for floor in FLOORS:
             rows = list(screen(groups, study, sources, floor))
             for tissue in [None] + sorted({r[0] for r in rows}):
