@@ -1,5 +1,7 @@
 # Frontier pilot
 
+See the [50-model candidate panel](model-panel.md) for study groups, endpoint checks, retention alternatives and cost scenarios. Live execution remains limited to the approved configuration.
+
 **Offline by default.** No model, price, credential, data release or spending authority ships with this repository. From the repository root, print counts without contacting a provider.
 
 ```sh
