@@ -12,6 +12,23 @@ The command checks the local episode file against the combined release manifest 
 
 Run `.venv/bin/python -m evaluation.gateway --check-packets` to validate both pilot interfaces against measured cells locally. It checks the release, constructs direct inputs and replays the smaller three-arm rehearsal with a scripted policy. Only aggregate counts and maximum serialized packet sizes are returned for these checks. With `--config`, it also checks provider request sizes against the supplied input bounds. No credentials or model calls are involved.
 
+## Local keys on macOS
+
+Double-click [tools/connect-mac.command](../tools/connect-mac.command) in Finder or run it from the repository root. The helper uses Apple's Python 3 from the Command Line Tools. Create and paste one key at a time into the hidden Terminal prompts. Press Return after each paste. A blank response skips that provider and preserves its existing key.
+
+1. In [OpenAI Platform](https://platform.openai.com/api-keys), create a project key with permission to call the Responses API.
+2. In [Claude Console](https://platform.claude.com/keys/api-keys), create a **Developer API key** scoped to one workspace. If prompted, choose **Somewhere else**. [Organization-wide Claude keys](https://platform.claude.com/docs/en/get-api-key) require an extra workspace header that this adapter does not send.
+
+Each nonblank entry replaces the corresponding `OmniGenoBench.openai` or `OmniGenoBench.anthropic` item in the default macOS Keychain. The helper checks the saved value locally. Run `./tools/connect-mac.command status` to check for entries without printing or retrieving either secret. Neither step tests provider authentication, model access or billing. Keep keys out of chat, shell commands, approval files and Git. To remove a key, delete its item in Keychain Access and revoke it in the provider console.
+
+The helper leaves your shell environment unchanged. For an approved run using Keychain, keep the runner and approval settings below and replace the final `--adapter` line in either collection example with this line. Set `family` to `openai` or `anthropic`.
+
+```sh
+  --adapter "$PWD/tools/connect-mac.command" adapter "$family" --config "$cfg" --live
+```
+
+The launcher passes only the selected provider's API key to the existing adapter. Setup alone never starts an evaluation or grants permission to release data or spend funds.
+
 ## What each comparison measures
 
 A frozen direct model receives A/B and C in one stateless request. It returns an 8 × 64 matrix of nonnegative integer counts. The host scores generated D against measured D later. There is no weight update, retrieval or added example. A public atlas may have appeared in pretraining, so call this zero-shot **for the withheld receiver type in that episode**. This experiment cannot establish pretraining exclusion.
