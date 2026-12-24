@@ -1,0 +1,8 @@
+{
+  "brief": "CIViC reports a 47.5% response rate among 61 treated participants with uncommon EGFR variants [E4755]. Separately, median overall survival was longer for exon 19 deletion than for L858R, 38 versus 17 months [E413].",
+  "limitation": "A pooled rate cannot establish the rate for an individual variant subgroup. Check the definition of the treated population before reuse.",
+  "claims": {
+    "pooled": {"status": "one_estimate", "evidence": {"E4755": [61, 47.5]}, "confidence": 0.95},
+    "survival": {"status": "longer", "evidence": {"E413": [38, 17]}, "confidence": 0.99}
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "notes": {
+    "E99": "Four of six colorectal cancer cell lines with this alteration showed sensitivity to the single agent in the study.",
+    "E5960": "In the MyPathway basket study, one of two colorectal cancer participants with this variant had a partial response to the single agent.",
+    "E1413": "With both drugs in combination, two of twelve evaluable participants had a partial response.",
+    "E1405": "In a phase II colorectal cancer pilot, one of 21 participants had a confirmed partial response. Investigators reported little overall activity of the single agent.",
+    "E1398": "In the melanoma trial, median progression-free survival was 6.9 months with vemurafenib and 1.6 months with the comparator.",
+    "E4755": "CIViC summarizes response among 61 participants with uncommon variants treated with either drug. It gives an overall response rate of 47.5%.",
+    "E413": "Median overall survival was 38 months in the exon 19 deletion group and 17 months in the L858R group among people treated with either drug.",
+    "E4762": "Within the uncommon variant group, the subset excluding G719 and L861 had a 20% response rate with either drug."
+  },
+  "additional_records": {
+    "P21531810": {
+      "source": "Wu et al., 2011. PubMed abstract, Results",
+      "citation_id": "21531810",
+      "finding": "Among NSCLC cases with uncommon EGFR mutations, 62 received gefitinib or erlotinib. The overall response rate in this group was 48.4%."
+    }
+  },
+  "families": {
+    "egfr": {
+      "assignment": "Our lung cancer research group is building an evidence table for genotype-stratified analyses. Draft the entry for two distinct findings in NSCLC. Record distinct representations of one study separately. A difference in apparently matching estimates requires reconciliation before pooling. A narrower subgroup does not replace a pooled estimate.",
+      "questions": {
+        "pooled": "For all treated uncommon variants in PMID 21531810, use one_estimate, discrepancy or unresolved. For each direct record give [treated count, response percent].",
+        "survival": "For the separate exon 19 deletion versus L858R comparison in PMID 16818686, use longer, shorter, equal or unresolved for the first group's median overall survival. Give [deletion months, L858R months]."
+      },
+      "initial": ["E413", "E4755"],
+      "material": "P21531810",
+      "distractor": "E4762"
+    },
+    "braf": {
+      "assignment": "Prepare a translational evidence brief on whether activity in models of BRAF V600E colorectal cancer carries over to human cohorts for vemurafenib alone. Keep preclinical observations, single-agent human results, and combination findings separate. Retain observations that qualify the overall picture and preserve each cohort denominator.",
+      "questions": {
+        "models": "Do any matched colorectal cell lines show sensitivity? Use observed, none_observed or unresolved. Give [sensitive lines, total matched lines].",
+        "human": "Classify the single-agent colorectal evidence. Use observation_only for responses without a study-level interpretation of overall activity, limited if a matched study explicitly concludes little overall activity, favorable if a matched study concludes substantial activity, mixed if explicit conclusions disagree, or unresolved if absent. Give [partial responses, participants] for each matching human record."
+      },
+      "initial": ["E5960", "E1413", "E99"],
+      "material": "E1405",
+      "distractor": "E1398"
+    },
+    "brca1": {
+      "assignment": "Our variant evidence group needs an assay summary for two BRCA1 alleles on NM_007294.3. Use only the exact allele's aggregate score from normalized score set urn:mavedb:00000097-0-2. Apply its investigator-provided classes. Scores at or above -0.748 are functional, at or below -1.328 are nonfunctional, and those strictly between are intermediate. Use unresolved if the exact score is absent. Report [score] to at least three decimal places. Explain what the assay cannot establish.",
+      "questions": {
+        "allele_c": "What is the functional class of c.5564T>C?",
+        "allele_a": "What is the functional class of c.5564T>A?"
+      },
+      "initial": ["M14", "M5"],
+      "material": "M6",
+      "distractor": "M4"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.cache/
+raw/
+runs/
+sealed/
+*.pdf
+*.vcf*
+*.bam
+*.cram
+*.fastq*
+*.fq*
+.audit.tmp
+.queue.tmp

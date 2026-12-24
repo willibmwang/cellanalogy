@@ -1,0 +1,8 @@
+{
+  "brief": "Hold the pooled estimate for review. CIViC reports 47.5% among 61 [E4755], while the abstract reports 48.4% among 62 [P21531810]. Both cite the same study. The separate median survival comparison remains 38 months for exon 19 deletion versus 17 for L858R [E413].",
+  "limitation": "The packet does not explain the denominator difference. Check the analysis populations in the original study before adopting one estimate.",
+  "claims": {
+    "pooled": {"status": "discrepancy", "evidence": {"P21531810": [62, 48.4], "E4755": [61, 47.5]}, "confidence": 0.98},
+    "survival": {"status": "longer", "evidence": {"E413": [38, 17]}, "confidence": 0.99}
+  }
+}

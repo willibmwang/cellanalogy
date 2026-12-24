@@ -1,0 +1,69 @@
+component,profile_id,profile,doid,disease,therapies,interaction,eids,pmids,label_variation,development_overlap,review
+MP103,12,BRAF V600E,0080522,Anaplastic Thyroid Carcinoma,"Trametinib,Dabrafenib",Combination,6975 13282,29072975 40844731,0,1,pending
+MP103,12,BRAF V600E,1909,Melanoma,"Trametinib,Dabrafenib",Combination,95 6938 6940,23020132 24583796 25265492,0,1,pending
+MP103,12,BRAF V600E,1909,Melanoma,Vemurafenib,,1398 1749 3750 3755 3757,20818844 23569304 24508103 25524477 26557775,0,1,pending
+MP103,133,EGFR Exon 19 Deletion,3908,Lung Non-small Cell Carcinoma,Erlotinib,,884 2995,22285168 24868098,0,1,pending
+MP103,133,EGFR Exon 19 Deletion,3910,Lung Adenocarcinoma,Afatinib,,880 882 981 983,22452895 23816960 24439929 25589191,0,1,pending
+MP103,133,EGFR Exon 19 Deletion,3910,Lung Adenocarcinoma,Gefitinib,,2519 6184,22370314 27022112,0,1,pending
+MP1595,1595,v::RET Fusion,3908,Lung Non-small Cell Carcinoma,Selpercatinib,,8850 13437,32846060 39983053,0,0,pending
+MP1595,1595,v::RET Fusion,3908,Lung Non-small Cell Carcinoma,Vandetanib,,4848 4849,27803005 27825616,0,0,pending
+MP168,168,BTK C481S,1040,Chronic Lymphocytic Leukemia,Ibrutinib,,436 1770,24869598 26182309,0,0,pending
+MP103,17,BRAF V600,1909,Melanoma,"Cobimetinib,Vemurafenib",Combination,1422 6044,25265494 27480103,0,1,pending
+MP103,17,BRAF V600,1909,Melanoma,"Trametinib,Dabrafenib",Combination,6180 6937,25265492 28891408,0,1,pending
+MP185,185,BRCA1 Mutation,2394,Ovarian Cancer,Rucaparib,,1897 11136,27908594 28882436,0,0,pending
+MP185,186,BRCA2 Mutation,2394,Ovarian Cancer,Rucaparib,,2868 11137,27908594 28882436,0,0,pending
+MP190,190,EGFR Amplification,3908,Lung Non-small Cell Carcinoma,"Gefitinib,Erlotinib",Substitutes,977 5924,20826716 26722081,1,0,pending
+MP103,208,NRAS Mutation,8923,Skin Melanoma,Binimetinib,,1472 2937,23414587 28284557,0,1,pending
+MP103,214,PTEN Loss,0060079,HER2 Positive Breast Cancer,Trastuzumab,,1385 1386 2035,20813970 21594665,1,1,pending
+MP1,2244,ABL1 TKD Mutation,8552,Chronic Myeloid Leukemia,Bosutinib,,6335 6996,21865346 22371878,0,0,pending
+MP1,2248,ABL1 P-Loop Mutation,8552,Chronic Myeloid Leukemia,Bosutinib,,6336 6997,21865346 22371878,0,0,pending
+MP1,2249,ABL1 Non-P-Loop Mutation,8552,Chronic Myeloid Leukemia,Bosutinib,,6337 6998,21865346 22371878,0,0,pending
+MP103,2562,v::ROS1 Fusion,3908,Lung Non-small Cell Carcinoma,Crizotinib,,688 1030 7282 7933,25264305 25667280 29596029 30980071,0,1,pending
+MP103,2562,v::ROS1 Fusion,3908,Lung Non-small Cell Carcinoma,Entrectinib,,2951 11123,28183697 31838015,0,1,pending
+MP103,2723,ERBB2 Exon 20 Insertion,3908,Lung Non-small Cell Carcinoma,Trastuzumab Deruxtecan,,10140 11765,34534430 37694347,0,1,pending
+MP302,302,ERBB2 Amplification,0060079,HER2 Positive Breast Cancer,Afatinib,,961 1011 1012,22418700 26596672 26822398,1,0,pending
+MP302,302,ERBB2 Amplification,0060079,HER2 Positive Breast Cancer,"Lapatinib,Trastuzumab",Combination,1007 1008 1439,22257673 22493419 26255196,1,0,pending
+MP302,302,ERBB2 Amplification,0060079,HER2 Positive Breast Cancer,Trastuzumab,,528 529 1122,11248153 15911866 16236737,0,0,pending
+MP302,302,ERBB2 Amplification,0060079,HER2 Positive Breast Cancer,Trastuzumab Emtansine,,1159 1160 1432 1764,21172893 23020162 23382472 24793816,0,0,pending
+MP302,302,ERBB2 Amplification,3908,Lung Non-small Cell Carcinoma,Trastuzumab,,1041 1042,14679114 14967075,0,0,pending
+MP103,307,PIK3CA Mutation,0060079,HER2 Positive Breast Cancer,Trastuzumab,,1384 2098,17936563 21594665,0,1,pending
+MP103,33,EGFR L858R,3908,Lung Non-small Cell Carcinoma,Erlotinib,,885 2994,22285168 24868098,0,1,pending
+MP103,33,EGFR L858R,3908,Lung Non-small Cell Carcinoma,Gefitinib,,1665 2621,18509184 20038723,0,1,pending
+MP103,33,EGFR L858R,3908,Lung Non-small Cell Carcinoma,"Gefitinib,Erlotinib",Substitutes,229 275,24457318 24736073,0,1,pending
+MP103,33,EGFR L858R,3910,Lung Adenocarcinoma,Afatinib,,879 883 982,22452895 23816960 24439929,0,1,pending
+MP103,33,EGFR L858R,3910,Lung Adenocarcinoma,Gefitinib,,2634 6183,22370314 27022112,0,1,pending
+MP103,332,KRAS Mutation,3908,Lung Non-small Cell Carcinoma,Erlotinib,,2242 3895,21969500 22025157,0,1,pending
+MP103,332,KRAS Mutation,3908,Lung Non-small Cell Carcinoma,"Selumetinib,Docetaxel",Combination,999 2998,23200175 28492898,1,1,pending
+MP103,332,KRAS Mutation,3908,Lung Non-small Cell Carcinoma,Trametinib,,1220 4867,22805291 25722381,1,1,pending
+MP34,34,EGFR T790M,3908,Lung Non-small Cell Carcinoma,Gefitinib,,239 2159,15728811 17020982,0,0,pending
+MP34,34,EGFR T790M,3908,Lung Non-small Cell Carcinoma,Osimertinib,,965 966 1592 1867,25923549 26720284 26729184 27959700,0,0,pending
+MP358,358,AR AR-V7,10283,Prostate Cancer,"Abiraterone,Enzalutamide",Substitutes,9547 12463 12464,27262168 29955787 30865549,0,0,pending
+MP1,4373,BCR::ABL1 Fusion AND ABL1 T315I,8552,Chronic Myeloid Leukemia,Dasatinib,,4365 4368,19779040 27485109,0,0,pending
+MP1,4373,BCR::ABL1 Fusion AND ABL1 T315I,8552,Chronic Myeloid Leukemia,Ponatinib,,639 1390,23190221 25349473,0,0,pending
+MP1,4376,BCR::ABL1 Fusion AND ABL1 F317L,8552,Chronic Myeloid Leukemia,Dasatinib,,637 6309,18818391 19779040,0,0,pending
+MP103,438,EGFR Mutation,3908,Lung Non-small Cell Carcinoma,Afatinib,,1728 2153,22452896 27083334,0,1,pending
+MP103,438,EGFR Mutation,3908,Lung Non-small Cell Carcinoma,Erlotinib,,3794 7024,15329413 21783417,0,1,pending
+MP103,438,EGFR Mutation,3908,Lung Non-small Cell Carcinoma,Gefitinib,,1937 2148 2559 3016,15329413 19692680 20022809 20038723,0,1,pending
+MP4685,4685,FGFR2::v Fusion OR FGFR2::? Fusion,4947,Cholangiocarcinoma,Infigratinib,,5908 11230,29182496 34358484,0,0,pending
+MP103,495,v::ALK Fusion,0050905,Inflammatory Myofibroblastic Tumor,Crizotinib,,1243 7362 11122,23598171 28787259 29352732,0,1,pending
+MP103,495,v::ALK Fusion,3908,Lung Non-small Cell Carcinoma,Alectinib,,1272 1279 1282 7284 8657 12012,23639470 25153538 26708155 28501140 28586279 38598794,0,1,pending
+MP103,495,v::ALK Fusion,3908,Lung Non-small Cell Carcinoma,Brigatinib,,4835 11121,28475456 32780660,0,1,pending
+MP103,495,v::ALK Fusion,3908,Lung Non-small Cell Carcinoma,Ceritinib,,1175 7285,26973324 28602779,0,1,pending
+MP103,495,v::ALK Fusion,3908,Lung Non-small Cell Carcinoma,Crizotinib,,1187 1198 1199 1200 1201 1419 1577,20979469 21933749 23724913 24478318 25470694 26466010 27022118,0,1,pending
+MP2520,505,KIT Exon 9 Mutation,9253,Gastrointestinal Stromal Tumor,Imatinib,,1221 2466 2477,14645423 16624552 18955451,1,0,pending
+MP2520,505,KIT Exon 9 Mutation,9253,Gastrointestinal Stromal Tumor,Regorafenib Anhydrous,,4139 4628,22614970 23177515,1,0,pending
+MP2520,505,KIT Exon 9 Mutation,9253,Gastrointestinal Stromal Tumor,Sunitinib,,1223 1424,18955458 22439647,0,0,pending
+MP5117,5117,TMB High,3908,Lung Non-small Cell Carcinoma,Durvalumab/Tremelimumab Regimen,,12760 12822,32271377 33355200,0,0,pending
+MP5117,5117,TMB High,3908,Lung Non-small Cell Carcinoma,Ipilimumab/Nivolumab Regimen,,12588 13103,29657128 30785829,0,0,pending
+MP5117,5118,MSI High,9256,Colorectal Cancer,Ipilimumab/Nivolumab Regimen,,12561 12562,39602630 39874977,0,0,pending
+MP549,549,CDK4 Amplification,3382,Liposarcoma,Palbociclib,,1366 4841,23569312 27124835,0,0,pending
+MP29,55,FLT3 ITD,9119,Acute Myeloid Leukemia,Sorafenib,,298 1040,18230792 22368270,0,0,pending
+MP103,559,BRAF V600K,1909,Melanoma,"Trametinib,Dabrafenib",Combination,6179 6939 6941 6965,23020132 25265492 25265494 28891408,0,1,pending
+MP103,559,BRAF V600K,1909,Melanoma,Vemurafenib,,1399 4180,24508103 25524477,0,1,pending
+MP570,570,FIP1L1::PDGFRA Fusion,0080164,"Myeloid And Lymphoid Neoplasms With Eosinophilia And Abnormalities Of PDGFRA, PDGFRB, And FGFR1",Imatinib,,1441 1445,12660384 14504092,0,0,pending
+MP2520,66,KIT Exon 11 Mutation,9253,Gastrointestinal Stromal Tumor,Imatinib,,654 2471,14645423 18955451,0,0,pending
+MP2520,66,KIT Exon 11 Mutation,9253,Gastrointestinal Stromal Tumor,Regorafenib Anhydrous,,4599 4629 6377,22614970 23177515 27371698,0,0,pending
+MP75,75,KRAS Exon 2 Mutation,9256,Colorectal Cancer,Cetuximab,,250 993,16618717 18946061,0,0,pending
+MP103,81,KRAS G13D,9256,Colorectal Cancer,Cetuximab,,306 806 1180 1181 3881 3882,20619739 20978259 25666295 26371285 26623049 26812186,1,1,pending
+MP29,86,NPM1 EXON 11 MUTATION,9119,Acute Myeloid Leukemia,Tretinoin,,137 146,19059939 19965647,1,0,pending
+MP99,99,PDGFRA D842V,9253,Gastrointestinal Stromal Tumor,Imatinib,,15 16 738,15928335 16954519 26130666,0,0,pending

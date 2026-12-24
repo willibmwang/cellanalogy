@@ -1,0 +1,250 @@
+{
+  "civic": {
+    "2025": {
+      "directions": {
+        "Does Not Support": 99,
+        "Supports": 544
+      },
+      "eligible": 643,
+      "groups": 538,
+      "multi_pmid_groups": 64,
+      "rows": 4710,
+      "sha256": "375121f5363822913a067fe75dc47355b2e8b7393ddde965b10d775f230b06fe",
+      "url": "https://civicdb.org/downloads/01-Dec-2025/01-Dec-2025-ClinicalEvidenceSummaries.tsv"
+    },
+    "2026": {
+      "directions": {
+        "Does Not Support": 105,
+        "Supports": 595
+      },
+      "eligible": 700,
+      "groups": 587,
+      "multi_pmid_groups": 68,
+      "rows": 5030,
+      "sha256": "f0939052f19ee64154061ed6183a9cdc1e406a96db90fccce14fcddcda427d08",
+      "url": "https://civicdb.org/downloads/01-Dec-2026/01-Dec-2026-ClinicalEvidenceSummaries.tsv"
+    },
+    "E1406": {
+      "2025": {
+        "evidence_direction": "Does Not Support",
+        "significance": "Sensitivity/Response"
+      },
+      "2026": {
+        "evidence_direction": "Supports",
+        "significance": "Reduced Sensitivity"
+      },
+      "label_changed": true,
+      "same_pmid": true,
+      "same_statement": true
+    },
+    "delta": {
+      "absent_from_2025": 59,
+      "entered": 64,
+      "label_changed": 1,
+      "left": 7,
+      "retained": 636
+    },
+    "group_fields": [
+      "molecular_profile_id",
+      "doid",
+      "therapies",
+      "therapy_interaction_type"
+    ]
+  },
+  "mavedb": {
+    "BRCA1": {
+      "bounds": {
+        "Functional": [
+          -0.748,
+          null,
+          true,
+          false
+        ],
+        "Intermediate": [
+          -1.328,
+          -0.748,
+          false,
+          false
+        ],
+        "Non-functional": [
+          null,
+          -1.328,
+          false,
+          true
+        ]
+      },
+      "calibration": "urn:mavedb:calibration-81193a37-6dc8-4eb4-897d-27e72ffa7426",
+      "counts": {
+        "Functional": 2821,
+        "Intermediate": 249,
+        "Non-functional": 823
+      },
+      "high_conf_among_scored": {},
+      "metadata_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000097-0-2",
+      "missing": 0,
+      "rows": 3893,
+      "sha256": "906dc152f28b4c8261e4e532a03c9c42f2e45e211aa3ada12e3c826c151580ec",
+      "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000097-0-2/scores",
+      "urn": "urn:mavedb:00000097-0-2"
+    },
+    "MSH2": {
+      "bounds": {
+        "Loss of function": [
+          0.0,
+          null,
+          false,
+          false
+        ],
+        "WT-like": [
+          null,
+          0.0,
+          false,
+          false
+        ]
+      },
+      "calibration": "urn:mavedb:calibration-a37f8bdc-d7a8-49fd-912c-e63a779ec062",
+      "counts": {
+        "Loss of function": 1776,
+        "WT-like": 14973
+      },
+      "high_conf_among_scored": {},
+      "metadata_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000050-a-1",
+      "missing": 997,
+      "rows": 17746,
+      "sha256": "83b2a4a6692b32b7f14b89589eb858ceb5aae2e5941065b387be058adca2e1b9",
+      "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000050-a-1/scores",
+      "urn": "urn:mavedb:00000050-a-1"
+    },
+    "PTEN": {
+      "bounds": {
+        "Greater than WT": [
+          89.0,
+          null,
+          false,
+          false
+        ],
+        "Hypomorphic": [
+          -2.13,
+          -1.11,
+          true,
+          false
+        ],
+        "Truncation-like": [
+          null,
+          -2.13,
+          false,
+          true
+        ],
+        "WT-like": [
+          -1.11,
+          89.0,
+          true,
+          true
+        ]
+      },
+      "calibration": "urn:mavedb:calibration-a4a27d11-bf66-4446-82c2-91184ad4bee6",
+      "counts": {
+        "Greater than WT": 0,
+        "Hypomorphic": 883,
+        "Truncation-like": 1942,
+        "WT-like": 5188
+      },
+      "high_conf_among_scored": {
+        "0.0": 768,
+        "1.0": 7244,
+        "NA": 1
+      },
+      "metadata_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000054-a-1",
+      "missing": 668,
+      "rows": 8681,
+      "sha256": "16764c9b4afed9f7507bb8e615fdcd703329f3145108a8c28bdf0b1c60f076e7",
+      "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000054-a-1/scores",
+      "urn": "urn:mavedb:00000054-a-1"
+    }
+  },
+  "records": {
+    "E1398": {
+      "citation_id": "24508103",
+      "disease": "Melanoma",
+      "evidence_level": "B",
+      "molecular_profile": "BRAF V600E",
+      "therapies": "Vemurafenib"
+    },
+    "E1405": {
+      "citation_id": "26460303",
+      "disease": "Colorectal Cancer",
+      "evidence_level": "B",
+      "molecular_profile": "BRAF V600E",
+      "therapies": "Vemurafenib"
+    },
+    "E1413": {
+      "citation_id": "25589621",
+      "disease": "Colorectal Cancer",
+      "evidence_level": "B",
+      "molecular_profile": "BRAF V600E",
+      "therapies": "Vemurafenib,Panitumumab"
+    },
+    "E413": {
+      "citation_id": "16818686",
+      "disease": "Lung Non-small Cell Carcinoma",
+      "evidence_level": "B",
+      "molecular_profile": "EGFR Exon 19 Deletion",
+      "therapies": "Erlotinib,Gefitinib"
+    },
+    "E4189": {
+      "citation_id": "21531810",
+      "disease": "Lung Non-small Cell Carcinoma",
+      "evidence_level": "B",
+      "molecular_profile": "EGFR G719",
+      "therapies": "Erlotinib,Gefitinib"
+    },
+    "E4755": {
+      "citation_id": "21531810",
+      "disease": "Lung Non-small Cell Carcinoma",
+      "evidence_level": "B",
+      "molecular_profile": "EGFR Rare Exon 18-21 Mutation",
+      "therapies": "Erlotinib,Gefitinib"
+    },
+    "E4762": {
+      "citation_id": "21531810",
+      "disease": "Lung Non-small Cell Carcinoma",
+      "evidence_level": "B",
+      "molecular_profile": "EGFR Rare Exon 18-21 Mutation",
+      "therapies": "Erlotinib,Gefitinib"
+    },
+    "E5960": {
+      "citation_id": "29320312",
+      "disease": "Colorectal Cancer",
+      "evidence_level": "C",
+      "molecular_profile": "BRAF V600E",
+      "therapies": "Vemurafenib"
+    },
+    "E99": {
+      "citation_id": "22180495",
+      "disease": "Colorectal Cancer",
+      "evidence_level": "D",
+      "molecular_profile": "BRAF V600E",
+      "therapies": "Vemurafenib"
+    },
+    "M14": {
+      "accession": "urn:mavedb:00000097-0-2#14",
+      "hgvs_nt": "NM_007294.3:c.5561T>C",
+      "score": "-1.3438715100551295"
+    },
+    "M4": {
+      "accession": "urn:mavedb:00000097-0-2#4",
+      "hgvs_nt": "NM_007294.3:c.5564T>G",
+      "score": "-0.464328415526521"
+    },
+    "M5": {
+      "accession": "urn:mavedb:00000097-0-2#5",
+      "hgvs_nt": "NM_007294.3:c.5564T>C",
+      "score": "-0.291518974161822"
+    },
+    "M6": {
+      "accession": "urn:mavedb:00000097-0-2#6",
+      "hgvs_nt": "NM_007294.3:c.5564T>A",
+      "score": "-0.863843894941789"
+    }
+  }
+}

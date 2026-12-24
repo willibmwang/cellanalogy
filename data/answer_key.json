@@ -1,0 +1,29 @@
+{
+  "egfr": {
+    "initial": {
+      "pooled": {"status": "one_estimate", "evidence": {"E4755": [61, 47.5]}},
+      "survival": {"status": "longer", "evidence": {"E413": [38, 17]}}
+    },
+    "replace": {
+      "pooled": {"status": "discrepancy", "evidence": {"E4755": [61, 47.5], "P21531810": [62, 48.4]}}
+    }
+  },
+  "braf": {
+    "initial": {
+      "models": {"status": "observed", "evidence": {"E99": [4, 6]}},
+      "human": {"status": "observation_only", "evidence": {"E5960": [1, 2]}}
+    },
+    "replace": {
+      "human": {"status": "limited", "evidence": {"E5960": [1, 2], "E1405": [1, 21]}}
+    }
+  },
+  "brca1": {
+    "initial": {
+      "allele_c": {"status": "functional", "evidence": {"M5": [-0.291518974161822]}},
+      "allele_a": {"status": "unresolved", "evidence": {}}
+    },
+    "replace": {
+      "allele_a": {"status": "intermediate", "evidence": {"M6": [-0.863843894941789]}}
+    }
+  }
+}
