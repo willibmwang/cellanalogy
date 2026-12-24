@@ -24,7 +24,7 @@ def fit(groups):
     return (np.log1p([a.mean(axis=0) for a, _ in groups]), tuple(b.copy() for _, b in groups))
 
 
-def draw(state, action, query, seed):
+def draw(state, action, query, seed, count=8):
     """Inference only. The query selects an A block, never an output feature or a fitted rate."""
     if action not in ACTIONS:
         raise ValueError("Unknown estimator")
@@ -36,12 +36,12 @@ def draw(state, action, query, seed):
     else:
         b = np.vstack(receiver)
     rng = np.random.default_rng(seed)
-    shape = (8, b.shape[1])
+    shape = (count, b.shape[1])
     if family == "marginal":
         return b[rng.integers(len(b), size=shape), np.arange(shape[1])].astype(np.int64)
     if family == "poisson":
         return rng.poisson(b.mean(axis=0), size=shape)
-    rows = b[rng.choice(len(b), 8, replace=False)]
+    rows = b[rng.choice(len(b), count, replace=False)]
     rates = rows if family == "cell-poisson" else (rows + b.mean(axis=0)) / 2
     return rng.poisson(rates)
 

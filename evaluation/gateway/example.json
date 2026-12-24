@@ -1,0 +1,15 @@
+{
+  "stage": "direct_pilot",
+  "approval_ref": "",
+  "data_release_approved": false,
+  "spending_approved": false,
+  "pilot_reviewed": false,
+  "usd_cap": 0,
+  "calls_per_family": {"predict": 101, "decide": 0},
+  "output_limits": {"predict": 4096, "decide": 512},
+  "models": {
+    "openai":    {"model": "", "input_bound": 0, "extra_output_bound": 0, "input_rate": 0, "output_rate": 0},
+    "anthropic": {"model": "", "input_bound": 0, "extra_output_bound": 0, "input_rate": 0, "output_rate": 0},
+    "google":    {"model": "", "input_bound": 0, "extra_output_bound": 0, "input_rate": 0, "output_rate": 0}
+  }
+}

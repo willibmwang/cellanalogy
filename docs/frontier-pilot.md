@@ -1,0 +1,88 @@
+# Frontier pilot
+
+**Offline by default.** No model, price, credential, data release or spending authority ships with this repository. From the repository root, print counts without contacting a provider.
+
+```sh
+.venv/bin/python -m evaluation.gateway
+```
+
+The command checks the local episode file against the combined release manifest and uses the runner’s sample assignments. Use `--root PATH` if the combined release lives outside `../datasets/combined`.
+
+Run `.venv/bin/python -m evaluation.gateway --check-packets` to validate both pilot interfaces against measured cells locally. It checks the release, constructs direct inputs and replays the smaller three-arm rehearsal with a scripted policy. Only aggregate counts and maximum serialized packet sizes are returned for these checks. With `--config`, it also checks provider request sizes against the supplied input bounds. No credentials or model calls are involved.
+
+## What each comparison measures
+
+A frozen direct model receives A/B and C in one stateless request. It returns an 8 × 64 matrix of nonnegative integer counts. The host scores generated D against measured D later. There is no weight update, retrieval or added example. A public atlas may have appeared in pretraining, so call this zero-shot **for the withheld receiver type in that episode**. This experiment cannot establish pretraining exclusion.
+
+A rehearsal model sees only A/B, instructions and its own arm’s history. It selects among eight rules in four probes and commits before C. The host applies the chosen rule to C. Compare blind, distribution and specificity feedback on identical supports and seeds. Equal decision counts and generation limits control the opportunity to improve. Report actual tokens, cost and elapsed time too. This tests feedback-guided selection within one episode. No policy training occurs.
+
+| Alpha-003 scenario | Supports per family | Calls per family | All three families |
+|---|---:|---:|---:|
+| Direct pilot, 24 directions | 101 | 101 | 303 |
+| Separate rehearsal pilot, 8 animal-to-human directions | 29 | 435 | 1,305 |
+| Balanced direct, up to eight templates per direction | 738 | 738 | 2,214 |
+| Animal-to-human direct | 8,764 | 8,764 | 26,292 |
+| Full direct | 24,190 | 24,190 | 72,570 |
+
+Each row is an independent scenario. Suites overlap. Rehearsal counts assume three arms, four probes plus one commitment, one seed and no paired diagnostic tasks. Failures can terminate a trajectory early. Re-run the offline quote when the release changes.
+
+## Prepare a private quote
+
+```sh
+umask 077
+mkdir -p sealed/direct-pilot
+cp -n evaluation/gateway/example.json sealed/direct-pilot/approval.json
+```
+
+Fill the private copy with explicit versioned model IDs for `openai`, `anthropic` and `google`. Use bare IDs, including for Google. Record a positive proposed `usd_cap` for the **entire stage across all three families**. Keep both approval flags false for quotes. No credentials belong in this file, the command line or the logs.
+
+* `input_rate` and `output_rate` are conservative USD prices per million tokens. Cover every applicable tier, including cache or reasoning charges. The adapter uses provider sampling defaults, one completion, text output and no tools.
+* Set `input_bound` to a verified maximum number of billable input tokens for that model, including provider overhead. The adapter also rejects request bodies whose byte count exceeds that number. This check alone cannot establish token usage.
+* `output_limits` sets the per-request generation limit for each phase. If the provider can bill additional output outside that limit, include its verified maximum in `extra_output_bound`. Use zero only when the request limit covers all output. If the cost cannot be bounded, leave live access disabled.
+
+```sh
+.venv/bin/python -m evaluation.gateway --config sealed/direct-pilot/approval.json
+```
+
+`upper_usd` assumes every call uses the reviewed maximum. `within_fresh_cap` evaluates each row against a fresh cap with those prices. It grants no permission. Once all families have logged attempts for the phase, the same command also estimates the scenario using each family’s mean logged charge or reservation. Check completion rates and reconcile the provider bill before relying on that projection. A local ledger cannot enforce provider billing terms or account for unrelated projects.
+
+## Authorization and collection
+
+Before any transfer, obtain explicit approval for the selected release and fields, endpoints, retention terms, stage and maximum expenditure. Keep a private approval reference in `approval_ref` and set `data_release_approved` and `spending_approved` to true only for that approved stage. Keep the stage directory owner-only (`0700`). Use one unchanged config, adapter version and ledger per stage across providers. The organizer must run only the approved suite. The adapter receives no episode identifiers with which to authorize specific rows.
+
+| Stage | `calls_per_family.predict` | `calls_per_family.decide` | Additional condition |
+|---|---:|---:|---|
+| `direct_pilot` | 101 | 0 | At most 101 direct calls |
+| `rehearsal_pilot` | 0 | 435 | Multiples of 15, up to 1,515 decisions |
+| `scale` | explicit limit | explicit limit | Fresh approval and `pilot_reviewed` set to true |
+
+A trusted host supplies just the chosen provider’s environment variable. API contracts are [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create) with `OPENAI_API_KEY`, [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create) with `ANTHROPIC_API_KEY` and [API version](https://platform.claude.com/docs/en/api/versioning) `2026-10-21` and [Google generateContent](https://ai.google.dev/api/generate-content) with `GEMINI_API_KEY`. The adapter sends one HTTPS POST to the corresponding fixed endpoint. It follows no redirects and performs no retries.
+
+**The next two examples can transmit data and incur charges.** Use each only after its own approval. Repeat sequentially with `family` set to each provider. Keep `--adapter` last. The runner supplies `--phase predict` or `--phase decide` in a fresh working directory.
+
+```sh
+family=openai
+py="$PWD/.venv/bin/python"
+gateway="$PWD/evaluation/gateway/adapter.py"
+cfg="$PWD/sealed/direct-pilot/approval.json"
+model=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["models"][sys.argv[2]]["model"])' "$cfg" "$family")
+"$py" -m evaluation run "runs/direct-$family" --frozen --suite pilot \
+  --name "$family-$model" --timeout 75 \
+  --adapter "$py" -I "$gateway" --config "$cfg" --provider "$family" --live
+```
+
+For the smaller matched rehearsal, prepare the separately approved `sealed/rehearsal-pilot/approval.json` using the rehearsal row above. Keep the same family, model and paths to Python and the adapter.
+
+```sh
+cfg="$PWD/sealed/rehearsal-pilot/approval.json"
+"$py" -m evaluation.rehearsal.v2 collect "runs/rehearsal-$family" \
+  --animal-to-human-only --per-direction 1 --seeds 20261224 --no-pairs --timeout 75 \
+  --adapter "$py" -I "$gateway" --config "$cfg" --provider "$family" --live
+```
+
+## Decide whether to scale
+
+1. Check `ledger.sqlite3` next to the config with the offline quote. Every request first reserves its upper price atomically. Each row records time, requested and returned versions, provider, phase, request and configuration hashes, elapsed milliseconds, usage and microdollars. Preserve the matching private config and code. The ledger excludes raw prompts, responses, credentials and reasoning.
+2. Reconcile attempts, errors and recorded versions against the runner logs. Invalid output consumes the call and reported usage. A timeout or unknown usage holds the full reservation. An outstanding reservation, unknown outcome, token overrun or changed config blocks further requests. Stop collection and review discrepancies before any fresh approval. Keep failure records and avoid selectively rerunning failures.
+3. Lock all outputs before grading. Use `python -m evaluation score runs/direct-FAMILY` or `python -m evaluation.rehearsal.v2 score runs/rehearsal-FAMILY` with the relevant folder. Review valid response rates, matched-arm completion, latency, version stability and measured costs before choosing scope. Keep development results separate from held-out generalization.
+4. If additional spend and data release are explicitly approved, use a new stage directory with the reviewed limits and fresh run paths. Prioritize animal-to-human coverage under a tight cap. Never reset a ledger to bypass a limit. A pilot cannot authorize another stage.

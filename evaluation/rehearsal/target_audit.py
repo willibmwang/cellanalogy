@@ -11,10 +11,18 @@ import pandas as pd
 from alpha.episodes import SEED
 from alpha.export import Reader
 from ..protocol import digest, direction, Case, Episode
-from ..targets import eligible_pairs, target_score
+from ..targets import eligible_pairs
+from ..metrics import energy
+from ..scoring import win
 from ..runner import snapshot
 from .environment import fit, blocks, draw
 from .study import play
+
+
+def target_score(x, y, a, b):
+    """Keep the original energy control reproducible after the main metric change."""
+    gain = ((energy(x, b) - energy(x, a)) + (energy(y, a) - energy(y, b))) / 2
+    return dict(target_win=win(gain), tied=float(win(gain) == 0.5))
 
 
 def paired_sample(reader):

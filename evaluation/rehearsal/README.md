@@ -1,4 +1,8 @@
-# Can agents improve by rehearsing on A/B?
+# A/B rehearsal experiments
+
+See the [four-probe MMD² study](V2.md) for the current protocol, matched feedback controls and results.
+
+## Historical energy pilot
 
 **Recommendation. Keep four practice rounds as a development experiment.** The current feedback is too weak to justify a multi-turn leaderboard. The best A/B rehearsal score keeps improving while performance on the hidden query can get worse. A model can also score well by ignoring the requested cell type. Keep the existing [one-request and fit-then-predict tracks](../README.md) as controls.
 
