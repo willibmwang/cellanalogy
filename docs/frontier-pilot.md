@@ -1,6 +1,6 @@
 # Frontier pilot
 
-See the [50-model candidate panel](model-panel.md) for study groups, endpoint checks, retention alternatives and cost scenarios. Live execution remains limited to the approved configuration.
+The [active direct pilot](#openai-and-anthropic-pilot-estimates) compares three OpenAI and three Anthropic models on 101 tasks each. The [50-model candidate panel](model-panel.md) remains a historical planning catalog. Live execution remains limited to the approved configuration.
 
 **Offline by default.** The repository contains candidate models and dated price estimates. Credentials, actual approvals and private results stay on the organizer host. From the repository root, print counts without contacting a provider.
 
@@ -47,33 +47,33 @@ A frozen direct model receives A/B and C in one stateless request. It returns an
 
 A rehearsal model sees only A/B, instructions and its own arm’s history. It selects among eight rules in four probes and commits before C. The host applies the chosen rule to C. Compare blind, distribution and specificity feedback on identical supports and seeds. Equal decision counts and generation limits control the opportunity to improve. Report actual tokens, cost and elapsed time too. This tests feedback-guided selection within one episode. No policy training occurs.
 
-| Alpha-003 scenario | Supports per family | Calls per family | All three families |
-|---|---:|---:|---:|
-| Direct pilot, 24 directions | 101 | 101 | 303 |
-| Separate rehearsal pilot, 8 animal-to-human directions | 29 | 435 | 1,305 |
-| Balanced direct, up to eight templates per direction | 738 | 738 | 2,214 |
-| Animal-to-human direct | 8,764 | 8,764 | 26,292 |
-| Full direct | 24,190 | 24,190 | 72,570 |
+| Alpha-003 scenario | Supports per model | Calls per model | Three-model gateway quote | Six-model comparison |
+|---|---:|---:|---:|---:|
+| Direct pilot, 24 directions | 101 | 101 | 303 | **606** |
+| Separate rehearsal pilot, 8 animal-to-human directions | 29 | 435 | 1,305 | 2,610 |
+| Balanced direct, up to eight templates per direction | 738 | 738 | 2,214 | 4,428 |
+| Animal-to-human direct | 8,764 | 8,764 | 26,292 | 52,584 |
+| Full direct | 24,190 | 24,190 | 72,570 | 145,140 |
 
-Each row is an independent scenario. Suites overlap. Rehearsal counts assume three arms, four probes plus one commitment, one seed and no paired diagnostic tasks. Failures can terminate a trajectory early. Re-run the offline quote when the release changes.
+Only the direct pilot is active. The synchronous gateway quotes one model per provider, including Google. The six-model column covers OpenAI and Anthropic. Suites overlap. Rehearsal counts assume three arms, four probes plus one commitment, one seed and no paired diagnostic tasks. Failures can terminate a trajectory early. Re-run the offline quote when the release changes.
 
 ## OpenAI and Anthropic pilot estimates
 
-For **Alpha-003** on December 24, 2026, the first comparison pairs GPT-6.3 Astra with Claude Opus 5.6 on the same 101 direct generation tasks in 24 transfer directions. Those 202 requests are part of the 808-request comparison across all eight native models. The estimates exclude Gemini, scoring and additional seeds. All amounts are USD. No live inference contributed to these figures.
+**Alpha-003 · December 24, 2026**. The active comparison covers **606 assignments** across 24 transfer directions. The 202 Astra and Opus assignments are included. These USD estimates exclude Gemini, scoring and additional seeds.
+
+**Change after launch.** We submitted 808 requests across eight models. After reviewing early completion and validity counts, we narrowed the pilot to six models, excluding the two lightweight models GPT-6 Luna and Claude Haiku 5.5. Preserve their attempts and any charges in the original submission records only. Report this change alongside the six-model results. The estimates below use the planning assumptions, independent of observed usage.
 
 | Model and throughput source | Tokens/s | Standard at 1,100 | Standard at 4,096 | Batch at 4,096 | Serial time at 4,096 |
 |---|---:|---:|---:|---:|---:|
 | [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 52 | $14.17 | $26.27 | $13.13 | 2 h 13 min |
 | [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 66 | $3.54 | $6.57 | $3.28 | 1 h 44 min |
 | [GPT-6.1 Terra](https://artificialanalysis.ai/models/gpt-6-1-terra) | 61 | $1.77 | $3.28 | $1.64 | 1 h 53 min |
-| [GPT-6 Luna](https://artificialanalysis.ai/models/gpt-6-luna) | 128 | $0.18 | $0.33 | $0.16 | 54 min |
-| **OpenAI subtotal** | — | $19.65 | $36.45 | $18.22 | 6 h 44 min |
+| **OpenAI subtotal** | — | $19.48 | $36.12 | $18.06 | 5 h 50 min |
 | [Claude Opus 5.6](https://artificialanalysis.ai/models/claude-opus-5-6) | 123 | $7.08 | $13.13 | $6.57 | 56 min |
 | [Claude Fable 5.2](https://artificialanalysis.ai/models/claude-fable-5-2) | 108 | $14.17 | $26.27 | $13.13 | 1 h 04 min |
 | [Claude Sonnet 5.6](https://artificialanalysis.ai/models/claude-sonnet-5-6) | 154 | $3.54 | $6.57 | $3.28 | 45 min |
-| [Claude Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) | 228 | $0.18 | $0.33 | $0.16 | 30 min |
-| **Anthropic subtotal** | — | $24.97 | $46.30 | $23.15 | 3 h 15 min |
-| **All eight** | — | $44.62 | $82.75 | $41.37 | 9 h 59 min |
+| **Anthropic subtotal** | — | $24.79 | $45.97 | $22.99 | 2 h 45 min |
+| **All six** | — | $44.27 | $82.09 | $41.05 | 8 h 35 min |
 | **Astra and Opus only** | — | $21.25 | $39.40 | $19.70 | 3 h 09 min |
 
 **Cost.** The two scenarios count billed output tokens per request, including reasoning. The smaller one leaves little room for reasoning since a compact 8 × 64 array alone took 1,025–1,033 tokens in local baseline predictions. The larger one uses the [example configuration](../evaluation/gateway/example.json) allowance in full. Neither scenario predicts how often the model returns a complete array.
@@ -90,15 +90,15 @@ serial minutes = 101 × output tokens / (60 × tokens per second)
 
 **Batch.** The direct pilot has a [separate batch path](../evaluation/gateway/batch_pilot.py). [OpenAI](https://developers.openai.com/api/docs/guides/batch) has a 24-hour processing window. [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing) reports most batches finish within an hour and unfinished requests expire after 24 hours. Check queue limits and data retention before choosing this route.
 
-**Separate multi-turn pilot.** At 435 decisions per model and 512 billed output tokens per decision, the animal-to-human rehearsal adds an estimated $66.92 and 1 h 42 min for Astra and Opus, or $140.53 and 5 h 22 min for all eight, serially. This uses 4,463,132 input tokens per model from local scripted trajectories. Each decision depends on earlier feedback. The simple throughput estimate is less reliable for these short responses.
+**Separate multi-turn pilot.** At 435 decisions per model and 512 billed output tokens per decision, the animal-to-human rehearsal adds an estimated $66.92 and 1 h 42 min for Astra and Opus, or $139.42 and 4 h 37 min for all six, serially. This uses 4,463,132 input tokens per model from local scripted trajectories. Each decision depends on earlier feedback. The simple throughput estimate is less reliable for these short responses.
 
-## Eight-model direct Batch pilot
+## Six-model direct Batch pilot
 
 This path fixes the 101 alpha-003 requests by digest and uses one batch per model. Each record contains the frozen system and user messages, request settings and an opaque join key. There are no shared threads, tools, donor codes, reference cells or model substitutions. OpenAI uses Responses with `store=false`, [explicit caching without breakpoints](https://developers.openai.com/api/docs/guides/prompt-caching) and file expiration set to two days for inputs and seven days for outputs. Anthropic uses Message Batches. Both services retain batch data. Use only approved inputs.
 
-For a fresh study, `python -m evaluation.gateway.batch_pilot prepare sealed/NEW_STAGE` checks the release, rebuilds the packets and writes a private plan with approval off. The full reservation uses 22,000 input tokens and 4,096 output tokens per call at the listed Batch rates ($54.06 total). The input allowance exceeds the largest serialized request body in bytes. It is a planning bound, not a provider billing control. Review the plan and obtain explicit release and spending approval before setting the approval fields, reference and cap. The submission command is `python -m evaluation.gateway.batch_pilot submit sealed/NEW_STAGE --provider PROVIDER --live` with one selected provider's environment key. It can spend money. Each model has an exclusive receipt before any POST. A repeated command skips existing receipts in that stage. Never recreate a stage or remove receipts to retry an uncertain submission.
+For a fresh study, `python -m evaluation.gateway.batch_pilot prepare sealed/NEW_STAGE` checks the release, rebuilds the packets and writes a private plan with approval off. New plans reserve $53.631 for 606 requests at the listed Batch rates, allowing 22,000 input tokens and 4,096 output tokens per call. The input allowance exceeds the largest serialized request body in bytes. Providers bill actual usage separately. Review the plan and obtain explicit release and spending approval before setting the approval fields, reference and cap. The submission command is `python -m evaluation.gateway.batch_pilot submit sealed/NEW_STAGE --provider PROVIDER --live` with one selected provider's environment key. It can spend money. Each model has an exclusive receipt before any POST. A repeated command skips existing receipts in that stage. Never recreate a stage or remove receipts to retry an uncertain submission.
 
-For an **existing** stage, use only these read-only provider operations with the Mac Keychain launcher. Collection also writes local files. Replace the example directory with the original stage.
+For the **original eight-model stage**, preserve the approved plan and receipts. The Mac Keychain launcher supports read-only provider status checks and collection into local files. Use the original stage directory.
 
 ```sh
 stage=sealed/alpha003-direct-eight
@@ -109,7 +109,7 @@ do
 done
 ```
 
-Collect terminal jobs before the files expire. The [importer](../evaluation/gateway/batch_results.py) restores assignment order, checks model identity and records malformed or missing predictions as failures. Provider completion counts alone do not establish valid output. Preserve usage records and reconcile them with provider billing. After all outputs are locked, grade each model directory with `python -m evaluation score "$stage/MODEL_ID"`. Measure elapsed time at the batch level. Per-request generation latency is unknown.
+Collect terminal jobs before the files expire. The [importer](../evaluation/gateway/batch_results.py) restores assignment order, checks model identity and records malformed or missing predictions as failures. Provider completion counts alone do not establish valid output. Preserve usage records and reconcile them with provider billing. After locking all six active outputs, run `python -m evaluation score "$stage/MODEL_ID"` for each model in the six-model table. Avoid grading every directory in the original stage by wildcard. Measure elapsed time at the batch level. Per-request generation latency is unknown.
 
 ## Prepare a private quote for synchronous calls
 

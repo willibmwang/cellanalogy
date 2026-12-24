@@ -1,4 +1,4 @@
-"""Single-attempt native Batch pilot for the eight reviewed alpha-003 models."""
+"""Single-attempt native Batch pilot for the six active alpha-003 models."""
 
 import argparse
 from collections import Counter
@@ -16,7 +16,7 @@ from .batch_api import Client, IDENTIFIER, ProviderError
 PACKETS = "a7efa8499a9cf97aa5adc86c89e5cf8636ed32a92dc015a9c81ef2c93732c864"
 N, INPUT, OUTPUT = 101, 22_000, 4096
 # USD per million tokens on native global Batch routes, 2026-12-24.
-PRICES = {
+ORIGINAL_PRICES = {
     "openai": {
         "gpt-6.3-astra": (4, 20), "gpt-6.2-sol": (1, 5),
         "gpt-6.1-terra": (0.5, 2.5), "gpt-6-luna": (0.05, 0.25),
@@ -26,6 +26,14 @@ PRICES = {
         "claude-sonnet-5-6": (1, 5), "claude-haiku-5-5": (0.05, 0.25),
     },
 }
+# Preserve the signed-off request hashes and costs of the original submission.
+# The analysis set was narrowed after launch. Excluded models cannot be submitted again.
+EXCLUDED = frozenset({"gpt-6-luna", "claude-haiku-5-5"})
+PRICES = {
+    provider: {name: rates for name, rates in group.items() if name not in EXCLUDED}
+    for provider, group in ORIGINAL_PRICES.items()
+}
+ACTIVE_MODELS = tuple(name for group in PRICES.values() for name in group)
 
 
 def stamp():
@@ -33,12 +41,12 @@ def stamp():
 
 
 def spec(provider, model):
-    a, b = PRICES[provider][model]
+    a, b = ORIGINAL_PRICES[provider][model]
     return dict(input_rate=a, output_rate=b)
 
 
 def payload(provider, model, raw, ids):
-    check(model in PRICES[provider] and sha256(raw).hexdigest() == PACKETS)
+    check(model in ORIGINAL_PRICES[provider] and sha256(raw).hexdigest() == PACKETS)
     check(len(ids) == N and len(set(ids)) == N and all(
         re.fullmatch("[a-f0-9]{32}", v) for v in ids
     ))
@@ -58,9 +66,9 @@ def payload(provider, model, raw, ids):
     return encode({"requests": records})
 
 
-def plan(raw, ids):
+def plan(raw, ids, *, historical=False):
     models = {}
-    for provider, group in PRICES.items():
+    for provider, group in (ORIGINAL_PRICES if historical else PRICES).items():
         for model in group:
             body = payload(provider, model, raw, ids)
             rates = spec(provider, model)
@@ -106,8 +114,9 @@ def reviewed(folder):
     check(not folder.is_symlink() and folder.stat().st_mode & 0o077 == 0)
     raw = (folder / "requests.jsonl").read_bytes()
     ids = json.loads((folder / "ids.json").read_bytes())
-    manifest = plan(raw, ids)
-    check(manifest == json.loads((folder / "plan.json").read_bytes()))
+    saved = json.loads((folder / "plan.json").read_bytes())
+    manifest = plan(raw, ids, historical=bool(EXCLUDED.intersection(saved["models"])))
+    check(manifest == saved)
     approval = json.loads((folder / "approval.json").read_bytes())
     check(approval["plan_sha256"] == sha256(encode(manifest)).hexdigest())
     check(approval["spending_approved"] is True and approval["data_release_approved"] is True)
@@ -133,6 +142,7 @@ def update(receipt, info):
 
 
 def submit_once(path, client, model, body, budget):
+    check(model in PRICES[client.provider])
     r = dict(provider=client.provider, model=model, started=stamp(), status="reserved",
              reserved_micro=budget, body_sha256=sha256(body).hexdigest(), requests=N)
     # A durable exclusive reservation before either POST. Interrupted jobs require reconciliation.
@@ -173,6 +183,8 @@ def collect(folder, client, info, ids, receipt):
 def run(folder, action, provider, client):
     check(client.provider == provider and action in ("submit", "check", "status", "collect"))
     raw, ids, manifest = reviewed(folder)
+    if action == "submit":
+        check(set(manifest["models"]) == set(ACTIVE_MODELS))
     for model in PRICES[provider]:
         path = folder / (model + ".json")
         budget = manifest["models"][model]["reserved_micro"]

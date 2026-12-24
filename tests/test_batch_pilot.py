@@ -37,7 +37,12 @@ class PilotTest(unittest.TestCase):
         batch.write(self.folder / "approval.json", self.approval)
 
     def test_batch_bindings_and_cost(self):
-        self.assertEqual(self.plan["reserved_micro"], 54_060_048)
+        self.assertEqual(self.plan["reserved_micro"], 53_631_000)
+        self.assertEqual(sum(r["calls"] for r in self.plan["models"].values()), 606)
+        self.assertEqual(set(self.plan["models"]), {
+            "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra",
+            "claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6",
+        })
         for provider, models in batch.PRICES.items():
             for name in models:
                 body = batch.payload(provider, name, self.raw, self.ids)
@@ -56,7 +61,7 @@ class PilotTest(unittest.TestCase):
 
     def test_approval_digest_and_cap(self):
         for field, value in (("data_release_approved", False), ("spending_approved", False),
-                             ("usd_cap", 54), ("plan_sha256", "changed")):
+                             ("usd_cap", 53.63), ("plan_sha256", "changed")):
             batch.write(self.folder / "approval.json", dict(self.approval, **{field: value}))
             with self.assertRaises(ValueError):
                 batch.reviewed(self.folder)
@@ -73,8 +78,38 @@ class PilotTest(unittest.TestCase):
                 client.create.return_value = dict(id="batch_test", status="validating")
                 batch.run(self.folder, "submit", provider, client)
                 batch.run(self.folder, "submit", provider, client)
-                self.assertEqual(client.create.call_count, 4)
-                self.assertEqual(client.upload.call_count, 4 if provider == "openai" else 0)
+                self.assertEqual(client.create.call_count, 3)
+                self.assertEqual(client.upload.call_count, 3 if provider == "openai" else 0)
+
+    def test_historical_stage_preserves_receipts_but_cannot_submit(self):
+        old = batch.plan(self.raw, self.ids, historical=True)
+        self.assertEqual(old["reserved_micro"], 54_060_048)
+        self.assertEqual(set(old["models"]) - set(self.plan["models"]),
+                         {"gpt-6-luna", "claude-haiku-5-5"})
+        batch.write(self.folder / "plan.json", old)
+        batch.write(self.folder / "approval.json", dict(
+            self.approval, plan_sha256=sha256(encode(old)).hexdigest()
+        ))
+        self.assertEqual(batch.reviewed(self.folder)[2], old)
+        for model, job in old["models"].items():
+            if model in batch.ACTIVE_MODELS:
+                self.assertEqual(job, self.plan["models"][model])
+            batch.write(self.folder / (model + ".json"), dict(
+                id="batch_" + model.replace(".", "_"), body_sha256=job["body_sha256"]
+            ))
+        for provider, excluded in [("openai", "gpt-6-luna"), ("anthropic", "claude-haiku-5-5")]:
+            client = Mock(provider=provider)
+            client.status.side_effect = lambda key: dict(id=key, status="in_progress")
+            with self.assertRaises(ValueError):
+                batch.run(self.folder, "submit", provider, client)
+            with self.assertRaises(ValueError):
+                batch.submit_once(self.folder / "extra.json", client, excluded, b"", 1)
+            client.create.assert_not_called()
+            client.upload.assert_not_called()
+            with contextlib.redirect_stdout(io.StringIO()):
+                batch.run(self.folder, "collect", provider, client)
+            self.assertEqual(client.status.call_count, 3)
+            self.assertNotIn(excluded.replace(".", "_"), str(client.status.call_args_list))
 
     def test_uncertain_outcome_blocks_duplicate(self):
         client = Mock(provider="anthropic")
