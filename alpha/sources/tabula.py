@@ -66,8 +66,8 @@ def checksum(path):
     return h.hexdigest()
 
 
-def retrieve(spec, offline):
-    path = SOURCE / f"{spec['name']}.h5ad"
+def retrieve(spec, offline, *, directory=None):
+    path = (SOURCE if directory is None else directory) / f"{spec['name']}.h5ad"
     url = f"https://datasets.cellxgene.cziscience.com/{spec['version']}.h5ad"
     candidate = path if path.exists() else path.with_suffix(".downloading")
     if not path.exists():

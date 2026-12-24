@@ -177,6 +177,9 @@ def build(root, version, names, limit=512):
     paths = {name: root / "staging" / (name + ".h5ad") for name in sorted(names)}
     sources = {n: read_source(p) for n, p in paths.items()}
     obs = pd.concat([a.obs for a, _ in sources.values()])
+    if (current / "confirmation").exists():
+        from .confirmation import guard_development
+        guard_development(current, obs)
     pools = split(obs)
     tasks = list(plan(sources, pools, limit))
     if not tasks:

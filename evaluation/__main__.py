@@ -30,8 +30,20 @@ def main():
     score.add_argument("path", type=Path)
     targets = sub.add_parser("targets", help="test response to C after grading a suite")
     targets.add_argument("path", type=Path)
+    for operation in (run, score, targets):
+        operation.add_argument(
+            "--confirmation", action="store_true", help="Use sealed spleen for final evaluation only"
+        )
     args = vars(parser.parse_args())
     command = args.pop("command")
+    if args.pop("confirmation"):
+        from alpha import ROOT
+        from alpha.confirmation import verify_lock
+
+        if command == "run" and args["suite"] not in ("human", "full"):
+            parser.error("Use the complete human or full suite on confirmation")
+        verify_lock(ROOT)
+        args["root"] = ROOT / "combined/confirmation"
     if command == "targets":
         from .targets import score_targets
 

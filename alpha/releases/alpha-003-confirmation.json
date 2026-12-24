@@ -1,0 +1,60 @@
+{
+  "version": "alpha-003",
+  "status": "sealed",
+  "seed": 20261224,
+  "model_features": 64,
+  "max_templates_per_pair": 512,
+  "sources": {
+    "tabula_spleen_human": {
+      "staged_sha256": "64691d426ecf640a341a946a37d31670bdb85af84bc43ebacf47c5aa8fa48478",
+      "staged_cells": 1407,
+      "cells": 1407,
+      "donors": 3,
+      "types": 5,
+      "species": "Human",
+      "tissue": "spleen",
+      "assay": "10x 3' v3",
+      "rna_features": 60606,
+      "extra_features": {}
+    },
+    "tabula_spleen_mouse": {
+      "staged_sha256": "f802424f90ed4d2fa58abbcd4780cda520c37cdc66a0e023d6102f38eaa01adc",
+      "staged_cells": 1022,
+      "cells": 1022,
+      "donors": 3,
+      "types": 5,
+      "species": "Mouse",
+      "tissue": "spleen",
+      "assay": "10x 3' v2",
+      "rna_features": 17943,
+      "extra_features": {}
+    }
+  },
+  "cells": 2429,
+  "reserved_cells": 224,
+  "files": {
+    "omnigenobench_alpha.h5ad": "db2f11680e7ef1ec649394441d1f984e354584941cbb547b78830f61fd77e774",
+    "episodes.jsonl": "18b2016f7dcbea551379416d51479ef506bac519a5ef8ec4489a0f1ab6d6609b"
+  },
+  "episodes": 72,
+  "directions": {
+    "tabula_spleen_human/rna -> tabula_spleen_mouse/rna": {
+      "episodes": 36,
+      "target_types": 3,
+      "receiver_donor_targets": 9,
+      "templates": 12,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_spleen_mouse/rna -> tabula_spleen_human/rna": {
+      "episodes": 36,
+      "target_types": 3,
+      "receiver_donor_targets": 9,
+      "templates": 12,
+      "minimum_donors_per_side": 3
+    }
+  },
+  "receiver_source_donor_targets": 18,
+  "partition": "confirmation",
+  "development_sha256": "dadf6ea053520d065699868bc72c0f820ba4aefc55f02593b2780eb597ff64f4",
+  "screen_sha256": "1699607408123d721c6b894e1635e7d8a21da6702cb3a3c2208fbcc8329cb6bf"
+}
