@@ -13,6 +13,8 @@ from unittest.mock import patch
 MAC = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/connect-mac.command"))
 OPENAI = "sk-proj-" + "a" * 220
 CLAUDE = "sk-ant-" + "b" * 210
+GEMINI = "AQ." + "cZ-4_" * 38
+STANDARD = "AIza" + "a1_-B" * 7
 
 
 class MacKeysTests(unittest.TestCase):
@@ -23,9 +25,10 @@ class MacKeysTests(unittest.TestCase):
             self.assertEqual(argv[0], "/usr/bin/security")
             self.assertNotIn(OPENAI, str(argv))
             self.assertNotIn(CLAUDE, str(argv))
+            self.assertNotIn(GEMINI, str(argv))
             if argv[1] == "-i":
                 command = kwargs["input"].decode().split()
-                self.assertEqual(command[0], "add-generic-password")
+                self.assertEqual(command[:4], ["add-generic-password", "-a", "CellAnalogy", "-s"])
                 self.assertEqual(command[-3:-1], ["-U", "-X"])
                 records[command[4]] = bytes.fromhex(command[-1])
                 return SimpleNamespace(returncode=0)
@@ -37,15 +40,35 @@ class MacKeysTests(unittest.TestCase):
         output = StringIO()
         with patch("sys.platform", "darwin"), patch("sys.stdin.isatty", return_value=True), \
                 patch("subprocess.run", side_effect=keychain), redirect_stdout(output), \
-                patch("getpass.getpass", side_effect=[CLAUDE, OPENAI, CLAUDE]):
+                patch("getpass.getpass", side_effect=[CLAUDE, OPENAI, CLAUDE, OPENAI, GEMINI]):
             MAC["main"]([])
             MAC["main"](["status"])
         self.assertEqual(records, {
             "CellAnalogy.openai": OPENAI.encode(),
             "CellAnalogy.anthropic": CLAUDE.encode(),
+            "CellAnalogy.google": GEMINI.encode(),
         })
-        self.assertEqual(output.getvalue().count("entry found"), 2)
+        self.assertEqual(output.getvalue().count("entry found"), 3)
         self.assertNotIn("sk-", output.getvalue())
+        self.assertNotIn(GEMINI, output.getvalue())
+
+    def test_google_understands_only_gemini_key_formats(self):
+        matches = MAC["matches_provider"]
+        for key in (GEMINI, STANDARD):
+            self.assertTrue(matches("google", key))
+            self.assertFalse(matches("openai", key))
+            self.assertFalse(matches("anthropic", key))
+        for key in (CLAUDE, OPENAI, "ya29." + "a" * 50, STANDARD[:-1], GEMINI[:20],
+                    "AQx" + "a" * 140, GEMINI + "\n", GEMINI + " !", GEMINI + "a" * 1024):
+            self.assertFalse(matches("google", key))
+
+    def test_wrong_keychain_value_cannot_reach_google(self):
+        result = SimpleNamespace(returncode=0, stdout=OPENAI.encode())
+        with patch("subprocess.run", return_value=result), patch("os.execve") as execute:
+            with self.assertRaises(SystemExit) as exc:
+                MAC["launch"]("google", ["--live"])
+            self.assertNotIn(OPENAI, str(exc.exception))
+            execute.assert_not_called()
 
     def test_truncation_fails_readback(self):
         truncated = SimpleNamespace(returncode=0, stdout=OPENAI[:128].encode())
@@ -53,13 +76,22 @@ class MacKeysTests(unittest.TestCase):
             self.assertFalse(MAC["save_key"]("openai", OPENAI.encode()))
 
     def test_only_selected_key_reaches_trusted_adapter(self):
-        env = dict(OPENAI_API_KEY="other", ANTHROPIC_API_KEY="other", GEMINI_API_KEY="other")
-        result = SimpleNamespace(returncode=0, stdout=CLAUDE.encode() + b"\n")
-        with patch.dict(os.environ, env, clear=True), patch("os.execve") as execute, \
-                patch("subprocess.run", return_value=result):
-            MAC["launch"]("anthropic", ["--live", "--phase", "predict"])
-        _, argv, child = execute.call_args.args
-        self.assertEqual(child, {"ANTHROPIC_API_KEY": CLAUDE})
-        self.assertNotIn(CLAUDE, str(argv))
-        self.assertTrue(argv[2].endswith("/evaluation/gateway/adapter.py"))
-        self.assertEqual(argv[-2:], ["--provider", "anthropic"])
+        env = dict(OPENAI_API_KEY="other", ANTHROPIC_API_KEY="other", GEMINI_API_KEY="other",
+                   GOOGLE_API_KEY="other")
+        for provider, name, key in (
+            ("openai", "OPENAI_API_KEY", OPENAI),
+            ("anthropic", "ANTHROPIC_API_KEY", CLAUDE),
+            ("google", "GEMINI_API_KEY", GEMINI),
+            ("google", "GEMINI_API_KEY", STANDARD),
+        ):
+            result = SimpleNamespace(returncode=0, stdout=key.encode() + b"\n")
+            with self.subTest(provider=provider), patch.dict(os.environ, env, clear=True), \
+                    patch("os.execve") as execute, patch("sys.platform", "darwin"), \
+                    patch("subprocess.run", return_value=result) as security:
+                MAC["main"](["adapter", provider, "--live", "--phase", "predict"])
+                self.assertEqual(security.call_args.args[0][5], "CellAnalogy." + provider)
+                _, argv, child = execute.call_args.args
+                self.assertEqual(child, {name: key})
+                self.assertNotIn(key, str(argv))
+                self.assertTrue(argv[2].endswith("/evaluation/gateway/adapter.py"))
+                self.assertEqual(argv[-2:], ["--provider", provider])

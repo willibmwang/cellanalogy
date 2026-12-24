@@ -4,13 +4,18 @@
 import getpass
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import warnings
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROVIDERS = {"openai": "OpenAI", "anthropic": "Anthropic (Claude Console)"}
+PROVIDERS = {
+    "openai": ("OpenAI", "OPENAI_API_KEY"),
+    "anthropic": ("Anthropic (Claude Console)", "ANTHROPIC_API_KEY"),
+    "google": ("Google (Gemini Developer API)", "GEMINI_API_KEY"),
+}
 SECURITY = "/usr/bin/security"
 
 
@@ -37,25 +42,33 @@ def save_key(provider, key):
     return result.returncode == 0 and read_key(provider) == key
 
 
+def matches_provider(provider, value):
+    """Guard against sending a credential to the wrong service. Authentication is separate."""
+    if not 20 <= len(value) <= 1024 or not value.isascii() or not value.isprintable() or " " in value:
+        return False
+    if provider == "google":
+        return re.fullmatch(r"AIza[A-Za-z0-9_-]{35}|AQ\.[A-Za-z0-9_-]{40,}", value) is not None
+    return (
+        provider in ("openai", "anthropic")
+        and value.startswith("sk-")
+        and not value.startswith(("sk-admin-", "sk-ant-admin"))
+        and value.startswith("sk-ant-") == (provider == "anthropic")
+    )
+
+
 def setup():
     if not sys.stdin.isatty():
         sys.exit("Open this file in Terminal to enter keys privately.")
     warnings.simplefilter("error", getpass.GetPassWarning)
     print("CellAnalogy  •  Save or replace keys in macOS Keychain")
     print("Paste one key at a time. Input is hidden. Return with no key skips that provider.")
-    for provider, name in PROVIDERS.items():
+    for provider, (name, _) in PROVIDERS.items():
         while True:
             value = getpass.getpass(name + " API key > ").strip()
             if not value:
                 print(name, "skipped.")
                 break
-            if (
-                not 20 <= len(value) <= 1024
-                or not value.isascii() or not value.isprintable() or " " in value
-                or not value.startswith("sk-")
-                or value.startswith(("sk-admin-", "sk-ant-admin"))
-                or value.startswith("sk-ant-") != (provider == "anthropic")
-            ):
+            if not matches_provider(provider, value):
                 print("Check the provider and paste the entire API key, or press Return to skip.")
                 continue
             if not save_key(provider, value.encode("ascii")):
@@ -69,10 +82,14 @@ def launch(provider, args):
     key = read_key(provider)
     if not key:
         sys.exit("No readable Keychain entry. Run connect-mac.command first.")
+    value = key.decode("ascii")
+    if not matches_provider(provider, value):
+        sys.exit("The stored key does not match this provider. Run connect-mac.command again.")
     env = os.environ.copy()
-    for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"):
+    env.pop("GOOGLE_API_KEY", None)
+    for _, name in PROVIDERS.values():
         env.pop(name, None)
-    env[provider.upper() + "_API_KEY"] = key.decode("ascii")
+    env[PROVIDERS[provider][1]] = value
     python = str(ROOT / ".venv/bin/python")
     adapter = str(ROOT / "evaluation/gateway/adapter.py")
     os.execve(python, [python, "-I", adapter, *args, "--provider", provider], env)
@@ -84,7 +101,7 @@ def main(args):
     if not args:
         setup()
     elif args == ["status"]:
-        for provider, name in PROVIDERS.items():
+        for provider, (name, _) in PROVIDERS.items():
             result = subprocess.run(
                 [SECURITY, "find-generic-password", *item(provider)],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -93,7 +110,7 @@ def main(args):
     elif len(args) >= 2 and args[0] == "adapter" and args[1] in PROVIDERS:
         launch(args[1], args[2:])
     else:
-        sys.exit("Usage: connect-mac.command [status | adapter {openai,anthropic} ADAPTER_OPTIONS]")
+        sys.exit("Usage: connect-mac.command [status | adapter {openai,anthropic,google} ADAPTER_OPTIONS]")
 
 
 if __name__ == "__main__":

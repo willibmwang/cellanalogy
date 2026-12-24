@@ -18,10 +18,13 @@ Double-click [tools/connect-mac.command](../tools/connect-mac.command) in Finder
 
 1. In [OpenAI Platform](https://platform.openai.com/api-keys), create a project key with permission to call the Responses API.
 2. In [Claude Console](https://platform.claude.com/keys/api-keys), create a **Developer API key** scoped to one workspace. If prompted, choose **Somewhere else**. [Organization-wide Claude keys](https://platform.claude.com/docs/en/get-api-key) require an extra workspace header that this adapter does not send.
+3. In [Google AI Studio](https://aistudio.google.com/apikey), select the CellAnalogy Google Cloud project and create a Gemini Developer API key. Restrict it to the Gemini API (`generativelanguage.googleapis.com`). The helper recognizes [Google authorization keys and standard key formats](https://ai.google.dev/gemini-api/docs/api-key). Google enforces restrictions.
 
-Each nonblank entry replaces the corresponding `CellAnalogy.openai` or `CellAnalogy.anthropic` item in the default macOS Keychain. The helper checks the saved value locally. Run `./tools/connect-mac.command status` to check for entries without printing or retrieving either secret. Neither step tests provider authentication, model access or billing. Keep keys out of chat, shell commands, approval files and Git. To remove a key, delete its item in Keychain Access and revoke it in the provider console.
+If your organization requires an application restriction, use [Cloud Console credentials](https://console.cloud.google.com/apis/credentials) to allow the runner’s exact public egress IP. Update the restriction if the address changes. A Mac-only address will exclude remote runners. Check [batch quotas](https://ai.google.dev/gemini-api/docs/rate-limits#batch-api) and [billing](https://ai.google.dev/gemini-api/docs/billing) separately before planning a batch run. The current adapter uses synchronous generation.
 
-The helper leaves your shell environment unchanged. For an approved run using Keychain, keep the runner and approval settings below and replace the final `--adapter` line in either collection example with this line. Set `family` to `openai` or `anthropic`.
+Each nonblank entry replaces the corresponding `CellAnalogy.openai`, `CellAnalogy.anthropic` or `CellAnalogy.google` item in the default macOS Keychain. The helper checks the saved value locally. Run `./tools/connect-mac.command status` to check for entries without printing or retrieving any secret. Neither step tests provider authentication, model access or billing. Keep keys out of chat, shell commands, approval files and Git. To remove a key, delete its item in Keychain Access and revoke it in the provider console.
+
+The helper leaves your shell environment unchanged. For an approved run using Keychain, keep the runner and approval settings below and replace the final `--adapter` line in either collection example with this line. Set `family` to `openai`, `anthropic` or `google`. The Google adapter reads `GEMINI_API_KEY`.
 
 ```sh
   --adapter "$PWD/tools/connect-mac.command" adapter "$family" --config "$cfg" --live
