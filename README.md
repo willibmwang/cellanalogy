@@ -2,7 +2,9 @@
 
 **Can a model generate the missing cell population of a particular human donor from a few examples across species?**
 
-OmniGenoBench is a proposed benchmark for conditional generation across biological domains and measurement modalities. Its first track uses human and animal single-cell atlases. The current code checks dataset feasibility from public metadata. No generated profiles or comparative model scores are included.
+OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **37,666 cells and nuclei** across lung, cortex and bone marrow. It provides **19,754 tasks in 16 directions**. The same 403 source, receiver donor and target-type groups recur in many tasks. No model scores are included.
+
+[Try a real A/B/C input](alpha/examples/mouse-to-lemur.json) · [Example attribution](alpha/README.md#sources-and-attribution) · [Coverage by cell type](alpha/releases/alpha-002-types.csv) · [Release manifest](alpha/releases/alpha-002.json)
 
 [Design variables and experiments](docs/design-space.md) · [Dataset audit](cross_species/README.md) · [Modality audit](cross_modality/README.md) · [Capacity by tissue](cross_species/capacity.csv) · [Donor eligibility code](cross_species/audit.py)
 
@@ -15,13 +17,17 @@ OmniGenoBench is a proposed benchmark for conditional generation across biologic
 
 Use one tissue and a single donor on each side within an episode. Split anchors 11/11/10. Every type, including each anchor, must have at least **three distinct donors per tested domain**. In the current screen the same three or more donors in each domain must individually meet all four quotas. Paired measurements, repeat libraries, extra cell draws and pooled samples cannot stand in for independent donors.
 
-## Choose the giver and receiver
+## Which designs are feasible in the larger studies?
+
+The following counts use study metadata before the [alpha selection and quality filters](alpha/README.md). They describe candidates for future sampling. Only the measured release is ready to feed to models.
+
+### Choose the giver and receiver
 
 The [five-primate core](cross_species/five_primate_core.csv) supports all 20 directed transfers between human, chimpanzee, gorilla, rhesus macaque and marmoset. Each of 33 consensus cell types has at least 16 nuclei in every one of 20 donors. That gives **163,680 templates per direction** before sampling donors or cells. Hold the receiver, hidden target and anchor identities fixed while changing only the giver species.
 
 [Compare directions](cross_species/directions.csv) · [Cohort and counting details](cross_species/README.md#a-balanced-panel-for-all-20-primate-directions)
 
-## A matched lung comparison
+### A matched lung comparison in the metadata
 
 Hold the human cells and anchor allocation fixed. Change the source from mouse to mouse lemur. The mouse lemur is a primate. This example uses matching Cell Ontology labels across all three atlases.
 
@@ -32,7 +38,7 @@ Hold the human cells and anchor allocation fixed. Change the source from mouse t
 | Pulmonary alveolar type 2 cell | 10 | 10 |
 | CD8-positive alpha-beta T cell | 16 | 8 generated, at least 64 in the hidden reference pool |
 
-The complete example is supported by **3 mouse donors, 4 mouse lemur donors and 3 human donors**. A tempting alternative with B cells, NK cells and monocytes as anchors for a CD4 T-cell target only has enough cells in two lemurs. It is excluded.
+After excluding potentially contaminated and mixed lemur cells, the alpha has no matched three-species lung template. It keeps the three pairwise comparisons separate. In the original metadata the complete example is supported by **3 mouse donors, 4 mouse lemur donors and 3 human donors**. A tempting alternative with B cells, NK cells and monocytes as anchors for a CD4 T-cell target only has enough cells in two lemurs. It is excluded.
 
 ## How to interpret the scale
 

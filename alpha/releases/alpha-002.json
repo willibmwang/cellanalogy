@@ -1,0 +1,232 @@
+{
+  "version": "alpha-002",
+  "status": "development",
+  "seed": 20261224,
+  "model_features": 64,
+  "max_templates_per_pair": 512,
+  "sources": {
+    "bmmc_cite": {
+      "staged_sha256": "e3185f60d4986a418def63320ddda3bf15b3e928f960ac9ff6b81b9e18265a4a",
+      "staged_cells": 2219,
+      "cells": 1499,
+      "donors": 3,
+      "types": 10,
+      "species": "Human",
+      "tissue": "bone marrow",
+      "assay": "CITE-seq",
+      "rna_features": 13953,
+      "extra_features": {
+        "protein": 134
+      }
+    },
+    "bmmc_multiome": {
+      "staged_sha256": "2723ef5c5842603d01decfeac829975a7292699476ff3b9422d8f79d7a24fa59",
+      "staged_cells": 1462,
+      "cells": 1073,
+      "donors": 3,
+      "types": 7,
+      "species": "Human",
+      "tissue": "bone marrow",
+      "assay": "10x Multiome",
+      "rna_features": 13431,
+      "extra_features": {
+        "atac": 116490
+      }
+    },
+    "mtg_human": {
+      "staged_sha256": "0edd82d91d739f697db23d7456d31b4f9a981a2cc388c39bc10a971e770f9098",
+      "staged_cells": 5891,
+      "cells": 5649,
+      "donors": 3,
+      "types": 36,
+      "species": "Human",
+      "tissue": "middle temporal gyrus",
+      "assay": "10x 3' v3",
+      "rna_features": 29752,
+      "extra_features": {}
+    },
+    "mtg_marmoset": {
+      "staged_sha256": "d005af241a9e17e1f673754d829528bade7bc1541136eb6cd9706b93b1146861",
+      "staged_cells": 4991,
+      "cells": 4771,
+      "donors": 3,
+      "types": 36,
+      "species": "Marmoset",
+      "tissue": "middle temporal gyrus",
+      "assay": "10x 3' v3",
+      "rna_features": 12897,
+      "extra_features": {}
+    },
+    "mtg_rhesus": {
+      "staged_sha256": "047510e69cb8d723c3bdedf407eeb75923bb7d0fe899be35e4cfe505b4c2f054",
+      "staged_cells": 7330,
+      "cells": 6985,
+      "donors": 3,
+      "types": 36,
+      "species": "Rhesus macaque",
+      "tissue": "middle temporal gyrus",
+      "assay": "10x 3' v3",
+      "rna_features": 19784,
+      "extra_features": {}
+    },
+    "tabula_human": {
+      "staged_sha256": "9e8e417f496fbb8c9f26ef18ec3fddaab329af732aaeee04478ce1e196ca8408",
+      "staged_cells": 8397,
+      "cells": 5270,
+      "donors": 4,
+      "types": 17,
+      "species": "Human",
+      "tissue": "lung",
+      "assay": "10x 3' v3",
+      "rna_features": 60606,
+      "extra_features": {}
+    },
+    "tabula_lemur": {
+      "staged_sha256": "a6b1c443ae846e673cb64074523348aa7f8757125be991a581b4af239c939f24",
+      "staged_cells": 4632,
+      "cells": 3141,
+      "donors": 4,
+      "types": 12,
+      "species": "Mouse lemur",
+      "tissue": "lung",
+      "assay": "10x 3' v2",
+      "rna_features": 16400,
+      "extra_features": {}
+    },
+    "tabula_mouse": {
+      "staged_sha256": "32cd1b9710c819fdf751d5d05403fa9a853968388e2c314e2ebf32f955cb00e9",
+      "staged_cells": 10692,
+      "cells": 9278,
+      "donors": 14,
+      "types": 17,
+      "species": "Mouse",
+      "tissue": "lung",
+      "assay": "10x 3' v2",
+      "rna_features": 17943,
+      "extra_features": {}
+    }
+  },
+  "cells": 37666,
+  "reserved_cells": 4072,
+  "files": {
+    "omnigenobench_alpha.h5ad": "0811d2e8afaf140eb9e45218dbc956d81c826b7dde81874616df0247984b7066",
+    "episodes.jsonl": "911b3dd7e6c6c44032e49b7d8dd24e39515408720e6c59450b9d086f83cc77c6",
+    "model_inputs/inputs.jsonl.gz": "8a2d657ea66d0b70c842a5610b12babb4ccfbe331107bc0ea93e85bb9cd2c11b"
+  },
+  "episodes": 19754,
+  "directions": {
+    "bmmc_cite/protein -> bmmc_cite/rna": {
+      "episodes": 1260,
+      "target_types": 5,
+      "receiver_donor_targets": 15,
+      "templates": 420,
+      "minimum_donors_per_side": 3
+    },
+    "bmmc_cite/rna -> bmmc_cite/protein": {
+      "episodes": 1260,
+      "target_types": 5,
+      "receiver_donor_targets": 15,
+      "templates": 420,
+      "minimum_donors_per_side": 3
+    },
+    "bmmc_multiome/atac -> bmmc_multiome/rna": {
+      "episodes": 240,
+      "target_types": 4,
+      "receiver_donor_targets": 12,
+      "templates": 80,
+      "minimum_donors_per_side": 3
+    },
+    "bmmc_multiome/rna -> bmmc_multiome/atac": {
+      "episodes": 240,
+      "target_types": 4,
+      "receiver_donor_targets": 12,
+      "templates": 80,
+      "minimum_donors_per_side": 3
+    },
+    "mtg_human/rna -> mtg_marmoset/rna": {
+      "episodes": 1536,
+      "target_types": 16,
+      "receiver_donor_targets": 48,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "mtg_human/rna -> mtg_rhesus/rna": {
+      "episodes": 1536,
+      "target_types": 21,
+      "receiver_donor_targets": 63,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "mtg_marmoset/rna -> mtg_human/rna": {
+      "episodes": 1536,
+      "target_types": 16,
+      "receiver_donor_targets": 48,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "mtg_marmoset/rna -> mtg_rhesus/rna": {
+      "episodes": 1536,
+      "target_types": 16,
+      "receiver_donor_targets": 48,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "mtg_rhesus/rna -> mtg_human/rna": {
+      "episodes": 1536,
+      "target_types": 21,
+      "receiver_donor_targets": 63,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "mtg_rhesus/rna -> mtg_marmoset/rna": {
+      "episodes": 1536,
+      "target_types": 16,
+      "receiver_donor_targets": 48,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_human/rna -> tabula_lemur/rna": {
+      "episodes": 700,
+      "target_types": 7,
+      "receiver_donor_targets": 25,
+      "templates": 180,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_human/rna -> tabula_mouse/rna": {
+      "episodes": 2774,
+      "target_types": 9,
+      "receiver_donor_targets": 79,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_lemur/rna -> tabula_human/rna": {
+      "episodes": 700,
+      "target_types": 7,
+      "receiver_donor_targets": 27,
+      "templates": 180,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_lemur/rna -> tabula_mouse/rna": {
+      "episodes": 295,
+      "target_types": 5,
+      "receiver_donor_targets": 37,
+      "templates": 67,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_mouse/rna -> tabula_human/rna": {
+      "episodes": 2774,
+      "target_types": 9,
+      "receiver_donor_targets": 34,
+      "templates": 512,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_mouse/rna -> tabula_lemur/rna": {
+      "episodes": 295,
+      "target_types": 5,
+      "receiver_donor_targets": 17,
+      "templates": 67,
+      "minimum_donors_per_side": 3
+    }
+  },
+  "receiver_source_donor_targets": 403
+}

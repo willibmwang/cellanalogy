@@ -223,14 +223,38 @@ def build(root, version, names, limit=512):
     return card
 
 
+def extend(root, version, additions, limit=None):
+    """Keep existing inputs pinned when adding new domains to the current release."""
+    previous = json.loads((root / "combined" / "manifest.json").read_text())
+    names = list(previous["sources"])
+    for n, info in previous["sources"].items():
+        if checksum(root / "staging" / (n + ".h5ad")) != info["staged_sha256"]:
+            raise ValueError(f"{n} changed. Audit the replacement and rebuild explicitly.")
+    return build(
+        root,
+        version,
+        names + list(additions),
+        previous["max_templates_per_pair"] if limit is None else limit,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--limit", type=int, default=512, help="Template cap per unordered pair")
+    parser.add_argument("--limit", type=int, help="Template cap per unordered pair (default 512)")
+    parser.add_argument(
+        "--extend", action="store_true", help="Keep all current inputs and add these sources"
+    )
     parser.add_argument("sources", nargs="+", help="Staged names without .h5ad")
     args = parser.parse_args()
-    print(json.dumps(build(args.root, args.version, args.sources, args.limit), indent=2))
+    if args.extend:
+        card = extend(args.root, args.version, args.sources, args.limit)
+    else:
+        card = build(
+            args.root, args.version, args.sources, args.limit if args.limit is not None else 512
+        )
+    print(json.dumps(card, indent=2))
 
 
 if __name__ == "__main__":

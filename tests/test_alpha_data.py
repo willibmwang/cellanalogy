@@ -83,6 +83,8 @@ class DataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(self.root, "alpha-002", self.names[:1])
         self.assertEqual((self.root / "combined").resolve().name, "alpha-001")
-        after = build(self.root, "alpha-002", self.names)
+        from alpha.build import extend
+
+        after = extend(self.root, "alpha-002", self.names[2:])
         self.assertGreater(after["cells"], before["cells"])
         self.assertEqual((self.root / "combined").resolve().name, "alpha-002")

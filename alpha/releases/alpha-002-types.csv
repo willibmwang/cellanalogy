@@ -1,0 +1,172 @@
+source,species,tissue,cell_type,label,cells,donors,receiver_target_donors,receiver_target_episodes,anchor_episodes
+bmmc_cite,Human,bone marrow,CD4+ T activated,CD4+ T activated,216,3,3,504,672
+bmmc_cite,Human,bone marrow,CD4+ T activated integrinB7+,CD4+ T activated integrinB7+,56,3,0,0,840
+bmmc_cite,Human,bone marrow,CD4+ T naive,CD4+ T naive,228,3,3,504,672
+bmmc_cite,Human,bone marrow,CD8+ T naive,CD8+ T naive,143,3,0,0,840
+bmmc_cite,Human,bone marrow,CD14+ Mono,CD14+ Mono,234,3,3,504,672
+bmmc_cite,Human,bone marrow,NK,NK,120,3,0,0,840
+bmmc_cite,Human,bone marrow,Naive CD20+ B IGKC+,Naive CD20+ B IGKC+,124,3,3,504,672
+bmmc_cite,Human,bone marrow,Naive CD20+ B IGKC-,Naive CD20+ B IGKC-,87,3,0,0,840
+bmmc_cite,Human,bone marrow,Reticulocyte,Reticulocyte,227,3,3,504,672
+bmmc_cite,Human,bone marrow,Transitional B,Transitional B,64,3,0,0,840
+bmmc_multiome,Human,bone marrow,CD4+ T activated,CD4+ T activated,157,3,3,120,180
+bmmc_multiome,Human,bone marrow,CD4+ T naive,CD4+ T naive,205,3,3,120,180
+bmmc_multiome,Human,bone marrow,CD8+ T,CD8+ T,244,3,3,120,180
+bmmc_multiome,Human,bone marrow,CD14+ Mono,CD14+ Mono,133,3,0,0,240
+bmmc_multiome,Human,bone marrow,ILC,ILC,57,3,0,0,240
+bmmc_multiome,Human,bone marrow,NK,NK,221,3,3,120,180
+bmmc_multiome,Human,bone marrow,Naive CD20+ B,Naive CD20+ B,56,3,0,0,240
+mtg_human,Human,middle temporal gyrus,Astro_1,Astro_1,220,3,3,96,312
+mtg_human,Human,middle temporal gyrus,Chandelier_1,Chandelier_1,82,3,0,0,180
+mtg_human,Human,middle temporal gyrus,L2/3 IT_1,L2/3 IT_1,288,3,3,171,168
+mtg_human,Human,middle temporal gyrus,L2/3 IT_2,L2/3 IT_2,70,3,0,0,492
+mtg_human,Human,middle temporal gyrus,L2/3 IT_3,L2/3 IT_3,269,3,3,171,516
+mtg_human,Human,middle temporal gyrus,L4 IT_1,L4 IT_1,274,3,3,75,492
+mtg_human,Human,middle temporal gyrus,L4 IT_2,L4 IT_2,64,3,0,0,390
+mtg_human,Human,middle temporal gyrus,L5 IT_1,L5 IT_1,61,3,0,0,174
+mtg_human,Human,middle temporal gyrus,L5 IT_2,L5 IT_2,281,3,3,171,492
+mtg_human,Human,middle temporal gyrus,L6 IT Car3_2,L6 IT Car3_2,61,3,0,0,168
+mtg_human,Human,middle temporal gyrus,L6 IT_1,L6 IT_1,137,3,3,75,516
+mtg_human,Human,middle temporal gyrus,Lamp5_1,Lamp5_1,243,3,3,171,516
+mtg_human,Human,middle temporal gyrus,Lamp5_2,Lamp5_2,110,3,3,75,330
+mtg_human,Human,middle temporal gyrus,Lamp5_Lhx6_1,Lamp5_Lhx6_1,181,3,3,171,822
+mtg_human,Human,middle temporal gyrus,Micro-PVM_1,Micro-PVM_1,65,3,0,0,342
+mtg_human,Human,middle temporal gyrus,OPC_2,OPC_2,136,3,3,168,504
+mtg_human,Human,middle temporal gyrus,Oligo_1,Oligo_1,288,3,3,168,348
+mtg_human,Human,middle temporal gyrus,Pax6_1,Pax6_1,71,3,0,0,216
+mtg_human,Human,middle temporal gyrus,Pvalb_2,Pvalb_2,80,3,0,0,516
+mtg_human,Human,middle temporal gyrus,Pvalb_4,Pvalb_4,288,3,3,168,156
+mtg_human,Human,middle temporal gyrus,Sncg_2,Sncg_2,86,3,0,0,996
+mtg_human,Human,middle temporal gyrus,Sncg_3,Sncg_3,55,3,0,0,534
+mtg_human,Human,middle temporal gyrus,Sst_2,Sst_2,38,3,0,0,666
+mtg_human,Human,middle temporal gyrus,Sst_3,Sst_3,131,3,3,168,198
+mtg_human,Human,middle temporal gyrus,Sst_4,Sst_4,185,3,3,168,840
+mtg_human,Human,middle temporal gyrus,Sst_5,Sst_5,288,3,3,168,486
+mtg_human,Human,middle temporal gyrus,Sst_6,Sst_6,105,3,0,0,1182
+mtg_human,Human,middle temporal gyrus,Sst_7,Sst_7,288,3,3,168,162
+mtg_human,Human,middle temporal gyrus,Sst_8,Sst_8,92,3,3,72,846
+mtg_human,Human,middle temporal gyrus,Sst_9,Sst_9,60,3,0,0,642
+mtg_human,Human,middle temporal gyrus,Vip_1,Vip_1,262,3,3,72,498
+mtg_human,Human,middle temporal gyrus,Vip_2,Vip_2,178,3,3,168,792
+mtg_human,Human,middle temporal gyrus,Vip_3,Vip_3,164,3,3,168,630
+mtg_human,Human,middle temporal gyrus,Vip_5,Vip_5,143,3,0,0,192
+mtg_human,Human,middle temporal gyrus,Vip_7,Vip_7,119,3,3,72,678
+mtg_human,Human,middle temporal gyrus,Vip_8,Vip_8,186,3,3,168,1440
+mtg_marmoset,Marmoset,middle temporal gyrus,Astro_1,Astro_1,220,3,3,96,174
+mtg_marmoset,Marmoset,middle temporal gyrus,Chandelier_1,Chandelier_1,184,3,3,96,168
+mtg_marmoset,Marmoset,middle temporal gyrus,L2/3 IT_1,L2/3 IT_1,146,3,3,192,168
+mtg_marmoset,Marmoset,middle temporal gyrus,L2/3 IT_2,L2/3 IT_2,127,3,0,0,540
+mtg_marmoset,Marmoset,middle temporal gyrus,L2/3 IT_3,L2/3 IT_3,288,3,3,192,552
+mtg_marmoset,Marmoset,middle temporal gyrus,L4 IT_1,L4 IT_1,91,3,0,0,564
+mtg_marmoset,Marmoset,middle temporal gyrus,L4 IT_2,L4 IT_2,62,3,0,0,378
+mtg_marmoset,Marmoset,middle temporal gyrus,L5 IT_1,L5 IT_1,62,3,0,0,180
+mtg_marmoset,Marmoset,middle temporal gyrus,L5 IT_2,L5 IT_2,162,3,3,192,552
+mtg_marmoset,Marmoset,middle temporal gyrus,L6 IT Car3_2,L6 IT Car3_2,66,3,0,0,192
+mtg_marmoset,Marmoset,middle temporal gyrus,L6 IT_1,L6 IT_1,76,3,0,0,552
+mtg_marmoset,Marmoset,middle temporal gyrus,Lamp5_1,Lamp5_1,177,3,3,192,540
+mtg_marmoset,Marmoset,middle temporal gyrus,Lamp5_2,Lamp5_2,70,3,0,0,186
+mtg_marmoset,Marmoset,middle temporal gyrus,Lamp5_Lhx6_1,Lamp5_Lhx6_1,125,3,3,192,912
+mtg_marmoset,Marmoset,middle temporal gyrus,Micro-PVM_1,Micro-PVM_1,147,3,0,0,192
+mtg_marmoset,Marmoset,middle temporal gyrus,OPC_2,OPC_2,151,3,3,192,552
+mtg_marmoset,Marmoset,middle temporal gyrus,Oligo_1,Oligo_1,238,3,3,192,354
+mtg_marmoset,Marmoset,middle temporal gyrus,Pax6_1,Pax6_1,67,3,0,0,192
+mtg_marmoset,Marmoset,middle temporal gyrus,Pvalb_2,Pvalb_2,51,3,0,0,564
+mtg_marmoset,Marmoset,middle temporal gyrus,Pvalb_4,Pvalb_4,288,3,3,192,168
+mtg_marmoset,Marmoset,middle temporal gyrus,Sncg_2,Sncg_2,84,3,0,0,936
+mtg_marmoset,Marmoset,middle temporal gyrus,Sncg_3,Sncg_3,52,3,0,0,750
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_2,Sst_2,51,3,0,0,564
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_3,Sst_3,139,3,3,192,180
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_4,Sst_4,198,3,3,192,1110
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_5,Sst_5,269,3,3,192,540
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_6,Sst_6,70,3,0,0,1308
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_7,Sst_7,241,3,3,192,180
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_8,Sst_8,83,3,0,0,924
+mtg_marmoset,Marmoset,middle temporal gyrus,Sst_9,Sst_9,66,3,0,0,564
+mtg_marmoset,Marmoset,middle temporal gyrus,Vip_1,Vip_1,122,3,0,0,552
+mtg_marmoset,Marmoset,middle temporal gyrus,Vip_2,Vip_2,228,3,3,192,552
+mtg_marmoset,Marmoset,middle temporal gyrus,Vip_3,Vip_3,107,3,3,192,540
+mtg_marmoset,Marmoset,middle temporal gyrus,Vip_5,Vip_5,84,3,0,0,192
+mtg_marmoset,Marmoset,middle temporal gyrus,Vip_7,Vip_7,70,3,0,0,564
+mtg_marmoset,Marmoset,middle temporal gyrus,Vip_8,Vip_8,109,3,3,192,1296
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Astro_1,Astro_1,80,3,0,0,318
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Chandelier_1,Chandelier_1,133,3,3,96,180
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L2/3 IT_1,L2/3 IT_1,288,3,3,171,168
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L2/3 IT_2,L2/3 IT_2,48,3,0,0,492
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L2/3 IT_3,L2/3 IT_3,242,3,3,171,516
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L4 IT_1,L4 IT_1,288,3,3,75,492
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L4 IT_2,L4 IT_2,143,3,0,0,204
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L5 IT_1,L5 IT_1,137,3,0,0,174
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L5 IT_2,L5 IT_2,288,3,3,171,492
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L6 IT Car3_2,L6 IT Car3_2,49,3,0,0,168
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,L6 IT_1,L6 IT_1,201,3,3,75,516
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Lamp5_1,Lamp5_1,288,3,3,171,516
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Lamp5_2,Lamp5_2,288,3,3,75,324
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Lamp5_Lhx6_1,Lamp5_Lhx6_1,288,3,3,171,822
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Micro-PVM_1,Micro-PVM_1,126,3,0,0,342
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,OPC_2,OPC_2,197,3,3,168,504
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Oligo_1,Oligo_1,288,3,3,168,162
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Pax6_1,Pax6_1,198,3,0,0,216
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Pvalb_2,Pvalb_2,48,3,0,0,516
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Pvalb_4,Pvalb_4,288,3,3,168,156
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sncg_2,Sncg_2,288,3,0,0,996
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sncg_3,Sncg_3,49,3,0,0,720
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_2,Sst_2,59,3,0,0,666
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_3,Sst_3,99,3,3,168,198
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_4,Sst_4,286,3,3,168,1026
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_5,Sst_5,288,3,3,168,486
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_6,Sst_6,71,3,0,0,1182
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_7,Sst_7,286,3,3,168,162
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_8,Sst_8,102,3,3,72,846
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Sst_9,Sst_9,69,3,0,0,642
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Vip_1,Vip_1,288,3,3,72,498
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Vip_2,Vip_2,288,3,3,168,792
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Vip_3,Vip_3,284,3,3,168,630
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Vip_5,Vip_5,77,3,0,0,192
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Vip_7,Vip_7,257,3,3,72,678
+mtg_rhesus,Rhesus macaque,middle temporal gyrus,Vip_8,Vip_8,288,3,3,168,1440
+tabula_human,Human,lung,CL:0000235,macrophage,384,4,4,120,560
+tabula_human,Human,lung,CL:0000236,B cell,298,4,3,328,1030
+tabula_human,Human,lung,CL:0000576,monocyte,244,4,3,100,576
+tabula_human,Human,lung,CL:0000623,natural killer cell,315,4,4,396,2274
+tabula_human,Human,lung,CL:0000624,"CD4-positive, alpha-beta T cell",384,4,4,330,2196
+tabula_human,Human,lung,CL:0000625,"CD8-positive, alpha-beta T cell",313,4,4,344,1756
+tabula_human,Human,lung,CL:0000767,basophil,358,4,0,0,358
+tabula_human,Human,lung,CL:0000814,mature NK T cell,160,3,3,192,1174
+tabula_human,Human,lung,CL:0000860,classical monocyte,384,4,4,396,1628
+tabula_human,Human,lung,CL:0000875,non-classical monocyte,193,4,0,0,1374
+tabula_human,Human,lung,CL:0002062,pulmonary alveolar type 1 cell,327,4,4,80,592
+tabula_human,Human,lung,CL:0002063,pulmonary alveolar type 2 cell,384,4,4,80,1184
+tabula_human,Human,lung,CL:0002144,capillary endothelial cell,384,4,4,120,560
+tabula_human,Human,lung,CL:0002393,intermediate monocyte,384,4,4,289,1166
+tabula_human,Human,lung,CL:0002503,adventitial cell,229,4,0,0,1384
+tabula_human,Human,lung,CL:0002543,vein endothelial cell,342,4,4,309,1722
+tabula_human,Human,lung,CL:0002598,bronchial smooth muscle cell,187,4,4,390,1310
+tabula_lemur,Mouse lemur,lung,CL:0000084,T cell,129,3,0,0,198
+tabula_lemur,Mouse lemur,lung,CL:0000235,macrophage,330,4,4,120,560
+tabula_lemur,Mouse lemur,lung,CL:0000576,monocyte,381,4,4,100,576
+tabula_lemur,Mouse lemur,lung,CL:0000583,alveolar macrophage,311,4,3,91,256
+tabula_lemur,Mouse lemur,lung,CL:0000624,"CD4-positive, alpha-beta T cell",288,3,3,102,512
+tabula_lemur,Mouse lemur,lung,CL:0000625,"CD8-positive, alpha-beta T cell",241,4,4,233,792
+tabula_lemur,Mouse lemur,lung,CL:0000775,neutrophil,384,4,4,22,304
+tabula_lemur,Mouse lemur,lung,CL:0002062,pulmonary alveolar type 1 cell,166,4,3,80,592
+tabula_lemur,Mouse lemur,lung,CL:0002063,pulmonary alveolar type 2 cell,261,4,3,80,772
+tabula_lemur,Mouse lemur,lung,CL:0002144,capillary endothelial cell,295,4,4,120,560
+tabula_lemur,Mouse lemur,lung,CL:0002543,vein endothelial cell,115,3,0,0,570
+tabula_lemur,Mouse lemur,lung,CL:0002553,fibroblast of lung,240,4,3,47,278
+tabula_mouse,Mouse,lung,CL:0000084,T cell,222,9,0,0,198
+tabula_mouse,Mouse,lung,CL:0000236,B cell,1075,13,12,328,1030
+tabula_mouse,Mouse,lung,CL:0000583,alveolar macrophage,687,11,10,91,256
+tabula_mouse,Mouse,lung,CL:0000623,natural killer cell,757,13,12,396,2274
+tabula_mouse,Mouse,lung,CL:0000624,"CD4-positive, alpha-beta T cell",525,11,7,272,1948
+tabula_mouse,Mouse,lung,CL:0000625,"CD8-positive, alpha-beta T cell",716,12,9,337,1428
+tabula_mouse,Mouse,lung,CL:0000767,basophil,85,4,0,0,358
+tabula_mouse,Mouse,lung,CL:0000775,neutrophil,316,8,3,22,304
+tabula_mouse,Mouse,lung,CL:0000814,mature NK T cell,358,10,4,192,1174
+tabula_mouse,Mouse,lung,CL:0000860,classical monocyte,1172,14,14,396,1628
+tabula_mouse,Mouse,lung,CL:0000875,non-classical monocyte,885,13,0,0,1374
+tabula_mouse,Mouse,lung,CL:0002063,pulmonary alveolar type 2 cell,41,3,0,0,772
+tabula_mouse,Mouse,lung,CL:0002393,intermediate monocyte,471,11,7,289,1166
+tabula_mouse,Mouse,lung,CL:0002503,adventitial cell,127,7,0,0,1384
+tabula_mouse,Mouse,lung,CL:0002543,vein endothelial cell,295,10,7,309,1532
+tabula_mouse,Mouse,lung,CL:0002553,fibroblast of lung,387,9,8,47,278
+tabula_mouse,Mouse,lung,CL:0002598,bronchial smooth muscle cell,1159,14,12,390,1310
