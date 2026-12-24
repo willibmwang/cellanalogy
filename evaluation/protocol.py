@@ -44,15 +44,38 @@ def assignments(tasks, reader, suite):
     elif suite == "full":
         for t in tasks:
             yield Case(t, t)
-    elif suite == "pilot":
+    elif suite == "human":
+        for t in tasks:
+            if t["track"] == "species" and reader.sources[t["receiver"]]["species"] == "Human":
+                yield Case(t, t)
+    elif suite == "paired":
+        from .targets import eligible_pairs
+
+        ids = {
+            t["id"]
+            for _, pairs in eligible_pairs(tasks, reader.data.obs.donor.tolist())
+            for pair in pairs
+            for t in pair
+        }
+        for t in tasks:
+            if t["id"] in ids:
+                yield Case(t, t)
+    elif suite.startswith(("test-", "dev-")):
+        from .splits import partition
+
+        phase, name = suite.split("-", 1)
+        for t in partition(reader, tasks, name)[phase]:
+            yield Case(t, t)
+    elif suite in {"pilot", "balanced"}:
         # One complete template per direction, preserving all donor rotations.
         selected = defaultdict(dict)
         for t in tasks:
             key = digest([SEED, direction(t), t["anchors"], t["target"]])
             selected[direction(t)].setdefault(key, []).append(t)
         for name, groups in sorted(selected.items()):
-            for task in groups[min(groups)]:
-                yield Case(task, task)
+            for key in sorted(groups)[: 1 if suite == "pilot" else 8]:
+                for task in groups[key]:
+                    yield Case(task, task)
     else:
         raise ValueError("Unknown suite")
 

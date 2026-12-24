@@ -11,8 +11,9 @@ import pandas as pd
 from alpha.build import checksum
 from alpha.episodes import MIN_DONORS
 from alpha.export import Reader
-from .protocol import Case, Episode, direction
-from .metrics import energy, validate
+from .protocol import Case, Episode, digest, direction
+from .metrics import validate
+from .mmd import bandwidth, mmd2
 from .runner import snapshot
 from .scoring import win
 
@@ -32,16 +33,18 @@ def eligible_pairs(tasks, donors):
             yield family, pairs
 
 
-def target_score(x, y, a, b):
+def target_score(x, y, a, b, sigma=1.0):
     if x is None or y is None:
         return dict(valid=0, target_win=0.0, target_gain=np.nan, tied=np.nan)
-    gain = ((energy(x, b) - energy(x, a)) + (energy(y, a) - energy(y, b))) / 2
+    gain = ((mmd2(x, b, sigma) - mmd2(x, a, sigma)) + (mmd2(y, a, sigma) - mmd2(y, b, sigma))) / 2
     return dict(valid=1, target_win=win(gain), target_gain=gain, tied=float(win(gain) == 0.5))
 
 
 def target_rows(reader, manifest, path):
     config = manifest["config"]
-    tasks = list(reader.tasks())
+    from .protocol import assignments
+
+    tasks = [x.matched for x in assignments(list(reader.tasks()), reader, config["suite"])]
     donors = reader.data.obs.donor.tolist()
     families = list(eligible_pairs(tasks, donors))
     needed = {t["id"] for _, pairs in families for pair in pairs for t in pair}
@@ -72,6 +75,9 @@ def target_rows(reader, manifest, path):
             ep = Episode(
                 reader, Case(first, first), config["visibility"], config["context"], config["c_cells"]
             )
+            if h1 != digest(ep.support()):
+                raise ValueError("Target pair support changed")
+            sigma = bandwidth(ep.support()["B"])
             a = ep.reference()
             b = ep.y[second["D"]][:, ep.dest_cols].toarray()
             for method in manifest["models"]:
@@ -82,7 +88,7 @@ def target_rows(reader, manifest, path):
                     donor=donors[first["B"][0]],
                     target1=target1,
                     target2=target2,
-                    **target_score(p1[method], p2[method], a, b)
+                    **target_score(p1[method], p2[method], a, b, sigma)
                 )
 
 
@@ -90,8 +96,8 @@ def score_targets(path, root=None):
     manifest = json.loads((path / "run.json").read_text())
     grading = json.loads((path / "grading.json").read_text())
     predictions = path / "predictions.jsonl.gz"
-    if manifest["config"]["suite"] != "full":
-        raise ValueError("Score the full suite before running the paired target diagnostic")
+    if manifest["config"]["suite"] == "donor":
+        raise ValueError("Donor swaps use a different panel and cannot test C")
     if not (
         grading["config"] == manifest["config"]
         and grading["predictions_sha256"] == manifest["predictions_sha256"] == checksum(predictions)

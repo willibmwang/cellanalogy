@@ -12,7 +12,9 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="collect predictions without grading")
     run.add_argument("path", type=Path)
-    run.add_argument("--suite", choices=["pilot", "full", "donor"], default="pilot")
+    run.add_argument(
+        "--suite", help="pilot, balanced, human, full, paired, donor or dev-/test-FOLD", default="pilot"
+    )
     run.add_argument("--visibility", choices=["named", "masked"], default="named")
     run.add_argument("--context", choices=["ab", "b"], default="ab")
     run.add_argument("--c-cells", type=int, choices=[1, 4, 8, 16], default=16)
@@ -26,7 +28,7 @@ def main():
     run.add_argument("--adapter", nargs=argparse.REMAINDER, help="trusted adapter command, place last")
     score = sub.add_parser("score", help="check and score a sealed prediction log")
     score.add_argument("path", type=Path)
-    targets = sub.add_parser("targets", help="test response to C after grading the full suite")
+    targets = sub.add_parser("targets", help="test response to C after grading a suite")
     targets.add_argument("path", type=Path)
     args = vars(parser.parse_args())
     command = args.pop("command")

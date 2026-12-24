@@ -82,24 +82,39 @@ python -m evaluation score runs/mock-fitted
 
 **1. Fidelity of the generated population.** Validate exactly eight rows, 64 columns and nonnegative JSON integers up to 2³¹ − 1. Reject booleans, floats, out-of-range counts, wrappers and malformed responses. Timeouts and invalid answers lose the baseline comparisons and stay in the assigned denominator. Show validity beside raw losses on valid outputs. The grader never clips or repairs predictions.
 
-The primary distance is empirical energy discrepancy. Let X be the eight predicted profiles and Y the eight real ones. Use Euclidean distance between log(1 + count) vectors divided by the square root of the feature count. Compute
+The primary score is raw **MMD²** between the generated set X and measured D. Both sets use the same 64 receiver features and the same log(1 + count) transform. Let h be the median positive pairwise Euclidean distance in transformed B, or 1 when all B rows coincide. Average Gaussian kernels exp(−‖x−y‖² / (2s²)) for s = h/2, h, 2h. Freeze the bandwidth before evaluating the prediction. Lower is better.
 
 ```text
-loss(X,Y) = 2 mean d(X,Y) − mean d(X,X) − mean d(Y,Y)
+MMD² = mean k(X,X) + mean k(D,D) − 2 mean k(X,D)
 ```
 
-Each mean includes all 64 row pairs, including within-set diagonal zeros. Lower is better and permuting cells has no effect. There is no known one-to-one pairing of generated and real cells, even when A and B were paired. [scPerturb](https://pmc.ncbi.nlm.nih.gov/articles/PMC12220817/) motivates energy statistics on single-cell populations. Our transform and empirical estimator are specific to this pilot. The [multimodal challenge](https://proceedings.mlr.press/v176/lance22a/lance22a.pdf#page=5) illustrates the risk of trivial predictions on sparse accessibility measurements.
+All 64 pairs enter each mean, including within-set diagonals. No cell matching or reference normalization is used. The scorer records ascending midranks on **every** task with a valid output. Invalid answers have no raw score or rank. It also reports the signed off-diagonal U estimate, energy distance, feature mean, detection, spread and depth errors, diversity, zeros and B copies. Exact B matches are a diagnostic because sparse counts can coincide. The legacy energy comparison still uses a single extra real draw.
 
-Also report RMSE of log-transformed feature means, detection-rate absolute error, within-set spread error, panel-depth error, unique and zero-row fractions and exact B-row matches. Flag copying for review. Sparse, quantized measurements can coincide naturally. Eight-cell empirical distances contain sampling noise. Where possible, compare another eight real cells of the same source, unit, donor and type with Y, using spare rows absent from every A/B/C/D. Compare `real_energy` with `energy_on_real_subset` on those same valid cases. This calibration is neither a ceiling nor an independent technical replicate.
+**Separate 10% test.** Find cells of the same source, unit, donor and target excluded from A/B/C/D across the entire release. Require ≥8 spare cells and recheck joint three-donor eligibility in both domains for each direction, anchor triple and target. Use up to 100 distinct sets of eight real cells without replacement inside each set. Compare each set against the same D with the same bandwidth. The comparison statistic is generated MMD² minus 1.10 times mean real MMD² on identical tasks. Draws can overlap with each other. They quantify sampling variability and never add donors. A donor swap intervention fixes a single giver, so this comparison is omitted there.
 
 **2. Does C identify the target?** Keep the exact support rows, panels and donors fixed. Use two different query types, yielding predictions P₁ and P₂ with real references D₁ and D₂. The paired gain is the average loss under exchanged references minus the average loss under correct references. Positive is better. A constant prediction ties. Each direction, anchor triple and target pair requires at least three jointly supporting donors per side. This diagnostic is conditional on the subset with two feasible targets.
 
 **3. Does B identify the receiver?** Use the [matched controls](../alpha/metadata/README.md#what-two-real-data-checks-found) to fix A, C and both panels. Against a fixed D, subtract the loss with the right B from the loss with another eligible donor's B. Positive is better. Report valid pairs separately. Compare with B-only controls because lab, preparation and depth can produce a donor signal even when a model ignores C.
 
-**Reporting.** For baseline and target comparisons, a win is 1, a tie within 10⁻¹² is ½ and a loss or invalid output is 0. Donor-swap scores use complete pairs with pair coverage shown. Average episodes inside each receiver donor and target, then targets within each donor, then donors within each direction. The target diagnostic uses target pairs instead of single targets. Show results by direction. Only dimensionless wins are averaged equally over directions in the summary. Never pool raw distances across assays. Do not award a single pass for producing the right shape.
+**Reporting.** For baseline and target comparisons, a win is 1, a tie within 10⁻¹² is ½ and a loss or invalid output is 0. Donor-swap scores use complete pairs with pair coverage shown. Average episodes inside each receiver donor and target, then targets within each donor, then donors within each direction. The target diagnostic uses target pairs instead of single targets. Show results by direction. Report equally weighted directions within each transfer family. Also inspect every assay separately. An overall macro average describes this task mix only. Do not award a single pass for producing the right shape.
 
 Before making generalization claims, freeze the interface and grading rules, hold out entire donors across roles and assays, repeat stochastic runs and estimate paired differences with donor-level resampling. With three donors show individual results. Keep fresh study data for confirmation. There is no blind frontier-model ranking in this development release.
 
 ## Design sources
 
 The supplied *Agent Benchmark Design and Environment Generation* guide (pp. 11, 18 and 22) informed the separation of roles, scripted checks and replay. [DrugDiscoveryBench](https://github.com/scaleapi/DrugDiscoveryBench) (sections 3–4) informed the stable task interface and separate answer collection. Here the evaluator compares predictions directly with measured counts. No language-model judge or web retrieval is required.
+
+
+## Retrospective generalization splits
+
+```bash
+python -m evaluation.splits runs/folds
+python -m evaluation run runs/lung-test --suite test-lung
+python -m evaluation score runs/lung-test
+python -m evaluation run runs/paired --suite paired
+python -m evaluation score runs/paired
+python -m evaluation targets runs/paired
+python -m evaluation.ablations runs/ablations
+```
+
+Use `pilot` for one complete template per direction, `balanced` for up to eight, `human` for every animal-to-human task, `full` for every direction, `paired` for C comparisons, and `donor` for the B intervention. Prefix a fold name in `runs/folds/folds.csv` with `dev-` or `test-` for either side. Assignment hashes include the release manifest. All roles and both bone marrow assays share donor exclusions. The lung cohort folds reserve half the mice and one entire human cohort. Their study and chemistry effects remain confounded. Each fold rechecks all joint quotas. Existing development results have been seen, so retrospective fold summaries do not establish prospective validity.
