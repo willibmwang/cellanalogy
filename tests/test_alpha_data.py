@@ -88,3 +88,33 @@ class DataTests(unittest.TestCase):
         after = extend(self.root, "alpha-002", self.names[2:])
         self.assertGreater(after["cells"], before["cells"])
         self.assertEqual((self.root / "combined").resolve().name, "alpha-002")
+
+    def test_lung_control_reuses_animal_rows_and_checks_assay(self):
+        from alpha.build import build
+        from alpha.export import Reader
+
+        names = ["tabula_mouse", "tabula_lemur", "travaglini_human"]
+        for i, name in enumerate(names):
+            obj = ad.read_h5ad(self.root / "staging" / (self.names[i % 2] + ".h5ad"))
+            obj.obs["species"] = ["Mouse", "Mouse lemur", "Human"][i]
+            obj.obs["assay"] = "10x 3' v2"
+            obj.obs["tissue"] = "lung"
+            obj.obs["cell_type"] = obj.obs.cell_type.map(
+                {k: f"CL:{n:07}" for n, k in enumerate("abcd", 1)}
+            )
+            obj.write_h5ad(self.root / "staging" / (name + ".h5ad"))
+        card = build(self.root, "alpha-001", names)
+        self.assertEqual(len(card["directions"]), 6)
+        self.assertEqual(card["cells"], 3 * 168)
+        reader = Reader(self.root / "combined")
+        refs = {
+            name: {
+                tuple(t["D"]) for t in reader.tasks() if t["giver"] == name and t["receiver"] == names[2]
+            }
+            for name in names[:2]
+        }
+        self.assertEqual(refs[names[0]], refs[names[1]])
+        obj.obs["assay"] = "10x 3' v3"
+        obj.write_h5ad(self.root / "staging" / (names[-1] + ".h5ad"))
+        with self.assertRaisesRegex(ValueError, "chemistry"):
+            build(self.root, "alpha-002", names)

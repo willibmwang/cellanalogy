@@ -95,6 +95,23 @@ def plan(sources, pools, limit):
             if sources[a][0].obs.species.iloc[0] != sources[b][0].obs.species.iloc[0]:
                 yield from make_tasks(pools, [a, b], None, limit)
 
+    # Reuse the existing animal profiles and their reference partition exactly once.
+    # Only this reviewed pair of lung studies shares the CL label and kit criteria here.
+    human = "travaglini_human"
+    for animal in ("tabula_mouse", "tabula_lemur"):
+        if animal not in sources or human not in sources:
+            continue
+        for name in (animal, human):
+            dataset, paired = sources[name]
+            if (
+                paired
+                or not dataset.obs.tissue.eq("lung").all()
+                or not dataset.obs.assay.eq("10x 3' v2").all()
+                or not dataset.obs.cell_type.str.fullmatch("CL:[0-9]{7}").all()
+            ):
+                raise ValueError(f"Invalid lung tissue, chemistry or labels for {name}")
+        yield from make_tasks(pools, [human, animal], None, limit)
+
 
 def combine(sources, obs, pools, tasks):
     # Retain only donor/type groups used by accepted templates.
