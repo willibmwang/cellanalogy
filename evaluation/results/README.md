@@ -1,4 +1,6 @@
-# Development results · alpha-003
+# Historical energy results · alpha-003
+
+Use the [current MMD² report](mmd/README.md) for all new evaluations. This archived scorecard uses the original energy discrepancy and preserves the previous analysis.
 
 **Copying the receiver anchors is a strong shortcut.** On 24,190 episodes a simple rule using all three inputs beat copying B on population fidelity in just 23.2% of weighted comparisons. Yet that rule could respond to changes in the requested type when copying could only tie. A useful system needs both fidelity and sensitivity to the query.
 

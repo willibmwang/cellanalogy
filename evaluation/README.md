@@ -2,15 +2,15 @@
 
 **Can a model predict which population belongs to C in this particular receiver?** We test three questions separately. How close are the predicted cells to the real population? If only C changes, do predictions move toward the new target? If only B changes, do predictions move toward the corresponding donor?
 
-[Development results](results/README.md) · [Input contract](protocol.py) · [Controller](runner.py) · [Metrics](metrics.py) · [Target comparisons](targets.py) · [Donor controls](../alpha/donor_controls.py)
+[Development results](results/mmd/README.md) · [Input contract](protocol.py) · [Controller](runner.py) · [MMD²](mmd.py) · [Diagnostics](metrics.py) · [Target comparisons](targets.py) · [Donor controls](../alpha/donor_controls.py)
 
-The [multi-turn development experiment](rehearsal/README.md) adds an optional sequence of A/B-only trials before commitment. It reports practice gains, private target performance and failures of the feedback signal separately.
+The [multi-turn development experiment](rehearsal/V2.md) adds an optional sequence of A/B-only trials before commitment. It reports practice gains, private target performance and failures of the feedback signal separately.
 
 ## What counts as few-shot?
 
 The model receives three examples of correspondence between **populations**. In cross-species episodes the rows in A and B are unpaired. They are grouped 11, 11 and 10 by matching anchor type. In the modality track the 32 anchors are measured in both assays and rows align. The 16 giver cells in C belong to a fourth type. The model sees **zero examples of that type in the receiver**. It returns eight new count profiles, each with 64 receiver features. The organizer holds back eight different real cells from that donor and type.
 
-Use the term *few-shot transfer with a held-out receiver cell type*. A frozen pretrained model can learn from the prompt [without weight updates](https://arxiv.org/abs/2005.14165). No public-atlas benchmark can establish that an opaque model has never seen the underlying records. Report model version, pretraining disclosures, evaluation-time access and any uncertainty. For a stronger contamination test, use embargoed or newly collected donors after locking the protocol.
+Use the term *few-shot transfer with a held-out receiver cell type*. A frozen pretrained model can learn from the prompt [without weight updates](https://arxiv.org/abs/2005.14165). No public-atlas benchmark can establish that an opaque model has never seen the underlying records. Report model version, pretraining disclosures, evaluation-time access and any uncertainty. The [same-study spleen holdout](../docs/spleen.md) isolates development donors. Pretraining exposure remains unknown.
 
 ### Two separate tracks
 
@@ -98,7 +98,7 @@ All 64 pairs enter each mean, including within-set diagonals. No cell matching o
 
 **Reporting.** For baseline and target comparisons, a win is 1, a tie within 10⁻¹² is ½ and a loss or invalid output is 0. Donor-swap scores use complete pairs with pair coverage shown. Average episodes inside each receiver donor and target, then targets within each donor, then donors within each direction. The target diagnostic uses target pairs instead of single targets. Show results by direction. Report equally weighted directions within each transfer family. Also inspect every assay separately. An overall macro average describes this task mix only. Do not award a single pass for producing the right shape.
 
-Before making generalization claims, freeze the interface and grading rules, hold out entire donors across roles and assays, repeat stochastic runs and estimate paired differences with donor-level resampling. With three donors show individual results. Keep fresh study data for confirmation. There is no blind frontier-model ranking in this development release.
+Before making generalization claims, freeze the interface and grading rules, hold out entire donors across roles and assays, repeat stochastic runs and estimate paired differences with donor-level resampling. With three donors show individual results. Keep the same-study spleen partition out of all development work. There is no blind frontier-model ranking in this development release.
 
 ## Design sources
 
@@ -118,3 +118,36 @@ python -m evaluation.ablations runs/ablations
 ```
 
 Use `pilot` for one complete template per direction, `balanced` for up to eight, `human` for every animal-to-human task, `full` for every direction, `paired` for C comparisons, and `donor` for the B intervention. Prefix a fold name in `runs/folds/folds.csv` with `dev-` or `test-` for either side. Assignment hashes include the release manifest. All roles and both bone marrow assays share donor exclusions. The lung cohort folds reserve half the mice and one entire human cohort. Their study and chemistry effects remain confounded. Each fold rechecks all joint quotas. Existing development results have been seen, so retrospective fold summaries do not establish prospective validity.
+
+## Ranking and statistical decisions
+
+Run `python -m evaluation.analysis runs/comparison runs/mmd-full` after scoring. Append additional graded run directories to compare systems or pool repeats. The join requires matching release, suite, visible context, C budget, feature visibility and task IDs. Keep distinct checkpoints and evaluation tracks under distinct model names. The comparison writes a private `task_ranks.csv.gz` plus aggregate tables.
+
+1. Average valid repeats within each task. Rank generated versus hidden D by raw empirical MMD² with tied ranks averaged. Invalid outputs remain in coverage and have no distance or task rank. A method qualifies for an aggregate rank only with at least 95% validity in every contributing direction. The complete-case sensitivity uses tasks with all repeats valid across all systems. The worst-case sensitivity assigns invalid outputs the kernel bound of two.
+2. For each direction, average tasks within receiver donor and target, then targets within donor and finally donors. Average directions equally for summaries. Report the animal-to-human family first, assay directions separately and other species directions for context. A macro score describes this choice of directions. Always inspect transfer-specific results.
+3. For the real-cell comparison, average redraws per task, then take the paired difference generated − 1.10 × real. Use complete predictions on the eligible subset, recheck both donor quotas after missingness and mark incomplete comparisons. Apply the same averaging hierarchy to the differences. The margin is a prespecified research tolerance with no established clinical meaning.
+4. Report leave-one-receiver-donor-out ranges. With three to five donors show descriptive results only. With six or more, bootstrap receiver-donor means 10,000 times within direction, sharing resample indices across comparable systems. Use the one-sided upper 95% percentile bound, with the tail probability divided by the number of testable system–direction comparisons in the joint analysis. Require the adjusted upper bound to be strictly negative. An interval crossing zero is inconclusive. Always analyze the complete planned group of models together. Receiver-only resampling conditions on the observed givers, studies and panels. Sparse donor groups and repeated hidden cells limit inference.
+
+The 95% completion gate, six-donor inference minimum, kernel scales, redraw cap and multiplicity correction are implementation choices for this pilot. Review and freeze them before the first external evaluation. Signed U estimates and energy provide estimator sensitivity. Eight-sample distances are noisy and may reward low diversity. Inspect copying, detection, spread, target changes and donor swaps independently. An isolated low MMD² does not establish biological translation.
+
+## Reproduce the development report
+
+Use a fresh checkout or unused run names. The collection commands refuse to overwrite predictions. These are local operations on the existing data.
+
+```bash
+python -m alpha.check
+python -m evaluation run runs/mmd-full --suite full
+python -m evaluation score runs/mmd-full
+python -m evaluation targets runs/mmd-full
+python -m evaluation run runs/mmd-donor --suite donor
+python -m evaluation score runs/mmd-donor
+python -m evaluation.ablations runs/ablations
+python -m evaluation.study
+python -m evaluation.rehearsal.v2 collect runs/rehearsal-v2
+python -m evaluation.rehearsal.v2 score runs/rehearsal-v2
+python -m evaluation.figure --practice runs/rehearsal-v2 --out runs/figures
+python -m evaluation.gateway --check-packets
+python -m unittest discover -s tests -q
+```
+
+Rendering uses Matplotlib 3.8 or later in addition to `alpha/requirements.txt`. All direct results here reuse the original unmodified alpha-003 prediction logs. The grader replays the visible packet hashes before inspecting hidden counts. Run hashes include timings and gzip metadata, so fresh collection reproduces statistical outputs while file checksums identify specific ledgers. The [external comparison](../docs/frontier-pilot.md) requires independent spending and data-sharing approval.

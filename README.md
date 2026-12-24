@@ -1,10 +1,14 @@
 # OmniGenoBench
 
-**Can a model generate the missing cell population of a particular human donor from a few examples across species?**
+**Can a model use a few anchor populations to generate the missing cells of a particular donor across species and assays?**
 
-OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. [Five local baselines](evaluation/results/README.md) have been scored. Frontier models have yet to be evaluated.
+[Measured MMD² results](evaluation/results/mmd/README.md) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md) · [Spleen confirmation](docs/spleen.md) · [Feedback experiment](evaluation/rehearsal/V2.md) · [Frontier pilot](docs/frontier-pilot.md)
 
-The [benchmark assessment](alpha/metadata/README.md) reports **62 study donors and 79 cell-type labels**, including **54 targets**. For cross-species transfers into humans, 26 people supply 216 donor and target groups. The strongest candidate for a donor holdout is adipose tissue with 13 people and six mice.
+The strongest of five local baselines by raw MMD² ignored the requested cell type. Resampling the receiver anchors scored 0.3406 on the **7,894 animal-to-human episodes** eligible for a paired real-cell comparison. Another eight real cells scored 0.0658. No baseline established the 10% margin. Changing the query while holding both anchors constant reveals whether a model actually follows the requested type.
+
+OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. [Five local baselines](evaluation/results/mmd/README.md) have been scored. Frontier models have yet to be evaluated.
+
+The [benchmark assessment](alpha/metadata/README.md) reports **62 study donors and 79 cell-type labels**, including **54 targets**. For cross-species transfers into humans, 26 people supply 216 donor and target groups. The organizer has reserved another **2,429 spleen cells from three humans and three mice** from the same atlas studies, disjoint from development. Those 72 episodes remain unscored.
 
 [Try a real A/B/C input](alpha/examples/mouse-to-lemur.json) · [Example attribution](alpha/README.md#sources-and-attribution) · [By source](alpha/metadata/sources.csv) · [By cell type](alpha/metadata/cell_types.csv) · [By donor](alpha/metadata/donors.csv) · [Release manifest](alpha/releases/alpha-003.json)
 
@@ -21,7 +25,7 @@ Use one tissue and a single donor on each side within an episode. Split anchors 
 
 ## How do we test few-shot transfer?
 
-Use [the evaluation environment](evaluation/README.md) to give a frozen model three anchor correspondences and a query from a new cell type. A separate track lets a method fit on A and B before the organizer reveals C. Both tracks keep D private. The [scorecard](evaluation/results/README.md) tests population fidelity, responses to changes in C, and responses to a different donor in B.
+Use [the evaluation environment](evaluation/README.md) to give a frozen model three anchor correspondences and a query from a new cell type. A separate track lets a method fit on A and B before the organizer reveals C. Both tracks keep D private. The [scorecard](evaluation/results/mmd/README.md) tests population fidelity, responses to changes in C, and responses to a different donor in B.
 
 ```bash
 # Requires the local measured alpha and alpha/requirements.txt
@@ -29,7 +33,7 @@ python -m evaluation run runs/pilot
 python -m evaluation score runs/pilot
 ```
 
-[Multi-turn pilot](evaluation/rehearsal/README.md) · An agent can try transfer rules on A/B before C is revealed. We measured whether practice gains carried over to hidden cells in 738 development episodes.
+[Multi-turn pilot](evaluation/rehearsal/V2.md) · An agent probes four of eight rules on A/B and commits before seeing C. In 738 development episodes across three seeds, lower practice loss did not reliably translate into lower hidden loss. Donor-specific generation is relevant to future personalized medicine research. This benchmark cannot establish patient benefit or treatment response.
 
 ## Which designs are feasible in the larger studies?
 

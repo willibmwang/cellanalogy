@@ -1,10 +1,13 @@
 """Paired local controls using nested query sizes, label masking and B-only context."""
 
 import argparse
+import json
+from alpha.build import checksum
+from alpha.export import Reader
 from pathlib import Path
 import pandas as pd
 from alpha.episodes import SEED
-from .runner import collect
+from .runner import collect, snapshot
 from .scoring import score_run
 
 SEEDS = [SEED, 20311224, 20361224, 20411224, 20461224]
@@ -20,6 +23,8 @@ CONDITIONS = {
 
 def run(path, suite):
     records = []
+    release = snapshot(Reader())
+    hashes = {}
     for seed in SEEDS:
         for label, params in CONDITIONS.items():
             folder = path / f"{seed}-{label}"
@@ -27,6 +32,18 @@ def run(path, suite):
                 collect(folder, suite=suite, seed=seed, **{"method": "poisson-abc", **params})
             if not (folder / "grading.json").exists():
                 score_run(folder)
+            card = json.loads((folder / "grading.json").read_text())
+            expected = dict(suite=suite, seed=seed, visibility="named", context="ab", c_cells=16)
+            expected.update({k: v for k, v in params.items() if k != "method"})
+            if (
+                card["config"] != expected
+                or card["models"] != [params.get("method", "poisson-abc")]
+                or card.get("protocol") != "mmd-v1"
+                or card["manifest_sha256"] != release["manifest_sha256"]
+                or checksum(folder / "scores.csv.gz") != card["scores_sha256"]
+            ):
+                raise ValueError("Cached release, configuration or score mismatch")
+            hashes[folder.name] = card["scores_sha256"]
             table = pd.read_csv(folder / "scores.csv.gz")
             if not table.valid.eq(1).all():
                 raise ValueError("Invalid local comparator")
@@ -61,6 +78,20 @@ def run(path, suite):
         )
     )
     grouped.to_csv(path / "controls.csv", float_format="%.9g")
+    (path / "ablation.json").write_text(
+        json.dumps(
+            dict(
+                **release,
+                suite=suite,
+                seeds=SEEDS,
+                score_hashes=hashes,
+                controls_sha256=checksum(path / "controls.csv"),
+                seed_table_sha256=checksum(path / "by_seed.csv"),
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
     print(grouped)
 
 

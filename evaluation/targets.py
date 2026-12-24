@@ -99,7 +99,9 @@ def score_targets(path, root=None):
     if manifest["config"]["suite"] == "donor":
         raise ValueError("Donor swaps use a different panel and cannot test C")
     if not (
-        grading["config"] == manifest["config"]
+        grading.get("protocol") == "mmd-v1"
+        and grading["models"] == manifest["models"]
+        and grading["config"] == manifest["config"]
         and grading["predictions_sha256"] == manifest["predictions_sha256"] == checksum(predictions)
     ):
         raise ValueError("Predictions or configuration changed after grading")
@@ -127,6 +129,12 @@ def score_targets(path, root=None):
     )
     report = sizes.join(averages).reset_index()
     report.to_csv(path / "by_target_pair.csv", index=False, float_format="%.9g")
+    audit = dict(
+        protocol="mmd-v1",
+        predictions=manifest["predictions_sha256"],
+        table=checksum(path / "by_target_pair.csv"),
+    )
+    (path / "target_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
     print(
         report.groupby("model").agg(
             comparisons=("comparisons", "sum"), target_win=("target_win", "mean"), tied=("tied", "mean")

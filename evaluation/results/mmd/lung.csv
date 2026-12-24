@@ -1,0 +1,11 @@
+model,receiver,pairs,donors,travaglini_v2,tabula_v3,difference
+mean-b,tabula_lemur,41,4,0.692722895,0.692722895,0
+mean-b,tabula_mouse,216,13,0.656654449,0.656654449,0
+poisson-abc,tabula_lemur,41,4,0.528912777,0.561845243,-0.0329324656
+poisson-abc,tabula_mouse,216,13,0.482421365,0.444598884,0.0378224811
+poisson-b,tabula_lemur,41,4,0.603745682,0.603745682,0
+poisson-b,tabula_mouse,216,13,0.553269931,0.553269931,0
+resample-b,tabula_lemur,41,4,0.360688959,0.360688959,0
+resample-b,tabula_mouse,216,13,0.356496276,0.356496276,0
+zero,tabula_lemur,41,4,0.969068986,0.969068986,0
+zero,tabula_mouse,216,13,1.32844669,1.32844669,0

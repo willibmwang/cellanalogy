@@ -1,5 +1,7 @@
 # Measured development alpha · alpha-003
 
+The [spleen confirmation partition](../docs/spleen.md) adds 2,429 cells and 72 tasks under the same local combined folder. It is excluded from all development counts and the default model stream.
+
 The [release manifest](releases/alpha-003.json) covers 49,837 measured cells and nuclei from 13 input tables. It includes 6,298 directed templates and 24,190 donor configurations, or episodes. The [type inventory](metadata/cell_types.csv) lists support separately for each source. A zero in `receiver_target_donors` means that type appears only as an anchor in that source.
 
 The alpha includes **62 study donors, 79 cell-type labels and 54 target labels**. See [benchmark comparisons and real-cell checks](metadata/README.md), [species totals](metadata/species.csv), [source totals](metadata/sources.csv), [donor counts](metadata/donors.csv) and [human receiver templates](metadata/human_receiver_templates.csv).

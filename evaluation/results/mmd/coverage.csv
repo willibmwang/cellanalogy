@@ -1,0 +1,7 @@
+family,stage,episodes,templates,receiver_donors,reference_sets,target_labels,receiver_source_donor_targets
+all,raw,24190,6298,62,554,54,554
+all,spares,22188,6298,62,519,54,519
+all,joint,20336,5303,62,490,52,490
+animal-human,raw,8764,2070,26,216,44,216
+animal-human,spares,8261,2070,26,207,44,207
+animal-human,joint,7894,1919,26,198,42,198

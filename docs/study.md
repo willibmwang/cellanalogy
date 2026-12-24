@@ -1,4 +1,6 @@
-# Study proposal · OmniGenoBench
+# Historical evidence-revision proposal
+
+The active study is [cross-domain population generation](translation-study.md). The timeline and proposed experiments here apply only to the earlier evidence-revision concept.
 
 **Working paper title**
 
