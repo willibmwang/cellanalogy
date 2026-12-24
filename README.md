@@ -4,7 +4,9 @@
 
 OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. No model scores are included.
 
-[Try a real A/B/C input](alpha/examples/mouse-to-lemur.json) · [Example attribution](alpha/README.md#sources-and-attribution) · [Coverage by cell type](alpha/releases/alpha-003-types.csv) · [Release manifest](alpha/releases/alpha-003.json)
+The [benchmark assessment](alpha/metadata/README.md) reports **62 study donors and 79 cell-type labels**, including **54 targets**. For cross-species transfers into humans, 26 people supply 216 donor and target groups. The strongest candidate for a donor holdout is adipose tissue with 13 people and six mice.
+
+[Try a real A/B/C input](alpha/examples/mouse-to-lemur.json) · [Example attribution](alpha/README.md#sources-and-attribution) · [By source](alpha/metadata/sources.csv) · [By cell type](alpha/metadata/cell_types.csv) · [By donor](alpha/metadata/donors.csv) · [Release manifest](alpha/releases/alpha-003.json)
 
 [Matched studies and exclusions](docs/matched-studies.md) · [Design variables and experiments](docs/design-space.md) · [Dataset audit](cross_species/README.md) · [Modality audit](cross_modality/README.md) · [Capacity by tissue](cross_species/capacity.csv) · [Donor eligibility code](cross_species/audit.py)
 

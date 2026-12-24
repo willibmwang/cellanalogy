@@ -1,6 +1,8 @@
 # Measured development alpha · alpha-003
 
-The [release manifest](releases/alpha-003.json) covers 49,837 measured cells and nuclei from 13 input tables. It includes 6,298 directed templates and 24,190 donor configurations, or episodes. The [type inventory](releases/alpha-003-types.csv) lists support separately for each source. A zero in `receiver_target_donors` means that type appears only as an anchor.
+The [release manifest](releases/alpha-003.json) covers 49,837 measured cells and nuclei from 13 input tables. It includes 6,298 directed templates and 24,190 donor configurations, or episodes. The [type inventory](metadata/cell_types.csv) lists support separately for each source. A zero in `receiver_target_donors` means that type appears only as an anchor in that source.
+
+The alpha includes **62 study donors, 79 cell-type labels and 54 target labels**. See [benchmark comparisons and real-cell checks](metadata/README.md), [species totals](metadata/species.csv), [source totals](metadata/sources.csv), [donor counts](metadata/donors.csv) and [human receiver templates](metadata/human_receiver_templates.csv).
 
 | Tissue | Comparison in both directions | Retained rows | Directions | Episodes |
 |---|---|---:|---:|---:|
@@ -83,6 +85,8 @@ python -m alpha.sources.adipose
 python -m alpha.sources.prostate
 python -m alpha.build --version alpha-003 travaglini_human adipose_human adipose_mouse prostate_human prostate_mouse tabula_human tabula_mouse tabula_lemur mtg_human mtg_marmoset mtg_rhesus bmmc_cite bmmc_multiome
 python -m alpha.check
+python -m alpha.coverage
+python -m alpha.reliability  # Development data only
 python -m alpha.inventory
 python -m alpha.controls
 python -m unittest discover -s tests -q
@@ -104,7 +108,7 @@ The sampler keeps at most 96 observations per donor and type, additionally strat
 * **Adipose** uses subcutaneous human and inguinal mouse 10x nuclei from [Emont et al.](https://doi.org/10.1038/s41586-022-04518-2). We excluded Drop-seq and high-fat-diet mice.
 * **Prostate** uses normal tissue from [Joseph et al.](https://doi.org/10.1002/path.5751), with a 48-cell cap per donor and type. Repeated regions count once. Digestion and enrichment differ between the two species.
 * **Cortex** uses author consensus labels and annotation-guided sampling windows. Chimpanzee and gorilla metadata help define the candidate panel. This alpha includes expression from the other three primates only. Shared annotations can encode information from the original joint analysis.
-* **Bone marrow** uses one seeded window per site 1 donor and assay, 768 cells for CITE-seq and 512 for Multiome before capping. Windowed sampling can preserve original ordering effects. Avoid inferring natural population proportions. Check donor overlap before defining study splits.
+* **Bone marrow** uses one seeded window per site 1 donor and assay, 768 cells for CITE-seq and 512 for Multiome before capping. Windowed sampling can preserve original ordering effects. Avoid inferring natural population proportions. Keep each of the three shared donors in the same split across both assays.
 
 ## Sources and attribution
 
