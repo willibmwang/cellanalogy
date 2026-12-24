@@ -1,6 +1,6 @@
-# A 50-model panel for CellAnalogy
+# Original 50-model candidate panel for CellAnalogy
 
-**Recommendation for the January study** · Start with GPT-6.3 Astra, Claude Opus 5.6 and Gemini Carbon. They exercise the three existing API adapters. Then give 50 models the same 101 direct tasks and reserve deeper testing for 12 prespecified models, one per developer. The panel includes flagship reasoning systems and smaller models to test whether higher cost helps transfer. These are candidates, with no live benchmark results yet.
+The [active direct pilot](frontier-pilot.md#openai-and-anthropic-pilot-estimates) covers six models across OpenAI and Anthropic. The catalog below preserves the original proposal, including the two efficiency candidates dropped after launch. Slot numbers and costs refer to that proposal.
 
 [50 exact model IDs and endpoints](model-panel.csv) · [Four retention alternatives](model-alternates.csv) · [Gateway and approval process](frontier-pilot.md) · [Scoring protocol](../evaluation/README.md)
 
