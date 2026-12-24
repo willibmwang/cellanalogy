@@ -7,6 +7,8 @@ from pathlib import Path
 
 import anndata as ad
 
+from .storage import version_of
+
 from . import ROOT
 from .episodes import MIN_DONORS
 
@@ -44,7 +46,7 @@ def export(path):
         data.file.close()
     if not rows:
         raise ValueError("No donor-supported matched controls")
-    out = Path(__file__).parent / "releases" / (path.name + "-lung-controls.csv")
+    out = Path(__file__).parent / "releases" / (version_of(path) + "-lung-controls.csv")
     with out.open("w") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()

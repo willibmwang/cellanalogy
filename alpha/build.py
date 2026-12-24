@@ -15,6 +15,7 @@ import pandas as pd
 from scipy import sparse
 
 from . import ROOT
+from .storage import current_dir, publish, version_of
 from .episodes import SEED, split, make_tasks
 from .verify import verify
 from .export import package
@@ -168,12 +169,10 @@ def build(root, version, names, limit=512):
         raise ValueError("Pass unique staged source stems")
     if limit <= 0:
         raise ValueError("Expected a positive template cap")
-    releases = root / "releases"
-    releases.mkdir(parents=True, exist_ok=True)
-    final = releases / version
-    current = root / "combined"
-    if final.exists() or (current.exists() and not current.is_symlink()):
-        raise FileExistsError("Refusing to overwrite a release or a user folder")
+    root.mkdir(parents=True, exist_ok=True)
+    current = current_dir(root)
+    if (root / "releases" / version).exists() or (current.exists() and version_of(current) == version):
+        raise FileExistsError("Use a new dataset version for the updated combined files")
     paths = {name: root / "staging" / (name + ".h5ad") for name in sorted(names)}
     sources = {n: read_source(p) for n, p in paths.items()}
     obs = pd.concat([a.obs for a, _ in sources.values()])
@@ -201,7 +200,7 @@ def build(root, version, names, limit=512):
             rna_features=source.n_vars,
             extra_features={mod: source.obsm[mod].shape[1]} if mod else {},
         )
-    with tempfile.TemporaryDirectory(dir=releases) as tmp:
+    with tempfile.TemporaryDirectory(dir=root, prefix=".building-") as tmp:
         work = Path(tmp) / version
         work.mkdir()
         atlas, index = work / "omnigenobench_alpha.h5ad", work / "episodes.jsonl"
@@ -233,10 +232,7 @@ def build(root, version, names, limit=512):
             **summary,
         )
         (work / "manifest.json").write_text(json.dumps(card, indent=2) + "\n")
-        work.rename(final)
-        link = Path(tmp) / "current"
-        link.symlink_to(Path("releases") / version, target_is_directory=True)
-        link.replace(current)
+        publish(work, current)
     return card
 
 

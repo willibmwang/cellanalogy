@@ -15,7 +15,9 @@ from .verify import verify, require
 
 
 def check(root, version=None):
-    path = root / "releases" / version if version else root / "combined"
+    path = root / "combined"
+    if version and version_of(path) != version:
+        path = root / "releases" / version
     path = path.resolve()
     card = json.loads((path / "manifest.json").read_text())
     for filename, expected in card["files"].items():

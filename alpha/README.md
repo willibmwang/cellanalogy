@@ -51,13 +51,13 @@ assert list(reference.shape) == payload["output_shape"]
 
 ## Local data layout
 
-The data folder is a sibling of the repository. `datasets/combined` points to the latest completed release. Pin a specific release directory and task ID for reproducible runs.
+The data folder is a sibling of the repository. `datasets/combined` is one persistent directory. Record the manifest version and task ID for reproducible runs. The builder stages changes temporarily, then replaces generated files in this directory. Avoid running evaluations during an update.
 
 | Relative to `datasets/` | Contents |
 |---|---|
 | `sources/<family>/` | Public inputs or cached ranges, checksums and provenance.json |
 | `staging/*.h5ad` | Thirteen sampled tables with 63,064 rows before task eligibility |
-| `releases/alpha-003/` | Versioned combined data and task files |
+| `combined/metadata/` | Counts by source, cell type and donor, plus the benchmark coverage summary |
 | `combined/omnigenobench_alpha.h5ad` | Organizer data with all eligible donor and type groups |
 | `combined/episodes.jsonl` | Trusted task definitions with zero-based A/B/C/D row indices |
 | `combined/model_inputs/inputs.jsonl.gz` | All worker payloads in task order |
@@ -94,7 +94,7 @@ For an existing alpha-003 release, skip retrieval and building. Run `python -m a
 
 To add another domain, create a validated staged H5AD following [the source contract](build.py). Use one species, tissue and assay per file. Give each study family a distinct prefix before the first underscore. The default comparison requires compatible labels, the same family and the same tissue. The explicitly reviewed exception connects Travaglini human lung to the two 10x v2 Tabula animal lungs. The paired loader currently accepts one protein panel and one ATAC panel. Additional panels require feature alignment first.
 
-With a newly staged and reviewed source named `mtg_newspecies.h5ad`, the command would be `python -m alpha.build --extend --version alpha-004 mtg_newspecies`. It verifies the previous input checksums, retains existing sources and refuses to overwrite a release. A replacement input requires an explicit rebuild with the full list. After updates, rerun the check and inventory. The builder updates the relative `combined` link only after writing and checking the new index and exporting every model input. Never join row numbers between versions.
+With a newly staged and reviewed source named `mtg_newspecies.h5ad`, the command would be `python -m alpha.build --extend --version alpha-004 mtg_newspecies`. It verifies previous input checksums and retains existing sources. Use a new version in the manifest for each update. A replacement input requires an explicit rebuild with the full list. After updates, rerun the check and inventory. The builder checks the new index and exports all model inputs before publishing in place. It creates no numbered aliases or additional release folders. Never join row numbers between versions.
 
 ## Sampling and interpretation
 

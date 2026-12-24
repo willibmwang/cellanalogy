@@ -6,6 +6,7 @@ from itertools import chain
 from pathlib import Path
 
 from .export import Reader
+from .storage import version_of
 
 
 def inventory(reader):
@@ -39,7 +40,7 @@ def inventory(reader):
 
 if __name__ == "__main__":
     reader = Reader()
-    path = Path(__file__).parent / "releases" / (reader.path.name + "-types.csv")
+    path = Path(__file__).parent / "releases" / (version_of(reader.path) + "-types.csv")
     rows = inventory(reader)
     first = next(rows)
     with path.open("w") as f:

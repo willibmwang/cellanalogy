@@ -78,16 +78,24 @@ class DataTests(unittest.TestCase):
         from alpha.build import build
 
         before = build(self.root, "alpha-001", self.names[:2])
+        combined = self.root / "combined"
+        self.assertFalse(combined.is_symlink())
+        marker = combined.stat().st_ino
+        (combined / "notes.txt").write_text("Keep")
         with self.assertRaises(FileExistsError):
             build(self.root, "alpha-001", self.names)
         with self.assertRaises(ValueError):
             build(self.root, "alpha-002", self.names[:1])
-        self.assertEqual((self.root / "combined").resolve().name, "alpha-001")
+        self.assertEqual(json.loads((combined / "manifest.json").read_text())["version"], "alpha-001")
         from alpha.build import extend
 
         after = extend(self.root, "alpha-002", self.names[2:])
         self.assertGreater(after["cells"], before["cells"])
-        self.assertEqual((self.root / "combined").resolve().name, "alpha-002")
+        self.assertEqual(combined.stat().st_ino, marker)
+        self.assertEqual((combined / "notes.txt").read_text(), "Keep")
+        self.assertEqual(list(self.root.glob("combined*")), [combined])
+        self.assertFalse((self.root / "releases").exists())
+        self.assertEqual(json.loads((combined / "manifest.json").read_text())["version"], "alpha-002")
 
     def test_lung_control_reuses_animal_rows_and_checks_assay(self):
         from alpha.build import build
