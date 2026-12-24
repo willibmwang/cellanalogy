@@ -48,6 +48,41 @@ A rehearsal model sees only A/B, instructions and its own arm’s history. It se
 
 Each row is an independent scenario. Suites overlap. Rehearsal counts assume three arms, four probes plus one commitment, one seed and no paired diagnostic tasks. Failures can terminate a trajectory early. Re-run the offline quote when the release changes.
 
+## OpenAI and Anthropic pilot estimates
+
+For **Alpha-003** on December 24, 2026, the first comparison pairs GPT-6.3 Astra with Claude Opus 5.6 on the same 101 direct generation tasks in 24 transfer directions. Those 202 requests are part of the 808-request comparison across all eight native models. The estimates exclude Gemini, scoring and additional seeds. All amounts are USD. No live inference contributed to these figures.
+
+| Model and throughput source | Tokens/s | Standard at 1,100 | Standard at 4,096 | Batch at 4,096 | Serial time at 4,096 |
+|---|---:|---:|---:|---:|---:|
+| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 52 | $14.17 | $26.27 | $13.13 | 2 h 13 min |
+| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 66 | $3.54 | $6.57 | $3.28 | 1 h 44 min |
+| [GPT-6.1 Terra](https://artificialanalysis.ai/models/gpt-6-1-terra) | 61 | $1.77 | $3.28 | $1.64 | 1 h 53 min |
+| [GPT-6 Luna](https://artificialanalysis.ai/models/gpt-6-luna) | 128 | $0.18 | $0.33 | $0.16 | 54 min |
+| **OpenAI subtotal** | — | $19.65 | $36.45 | $18.22 | 6 h 44 min |
+| [Claude Opus 5.6](https://artificialanalysis.ai/models/claude-opus-5-6) | 123 | $7.08 | $13.13 | $6.57 | 56 min |
+| [Claude Fable 5.2](https://artificialanalysis.ai/models/claude-fable-5-2) | 108 | $14.17 | $26.27 | $13.13 | 1 h 04 min |
+| [Claude Sonnet 5.6](https://artificialanalysis.ai/models/claude-sonnet-5-6) | 154 | $3.54 | $6.57 | $3.28 | 45 min |
+| [Claude Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) | 228 | $0.18 | $0.33 | $0.16 | 30 min |
+| **Anthropic subtotal** | — | $24.97 | $46.30 | $23.15 | 3 h 15 min |
+| **All eight** | — | $44.62 | $82.75 | $41.37 | 9 h 59 min |
+| **Astra and Opus only** | — | $21.25 | $39.40 | $19.70 | 3 h 09 min |
+
+**Cost.** The two scenarios count billed output tokens per request, including reasoning. The smaller one leaves little room for reasoning since a compact 8 × 64 array alone took 1,025–1,033 tokens in local baseline predictions. The larger one uses the [example configuration](../evaluation/gateway/example.json) allowance in full. Neither scenario predicts how often the model returns a complete array.
+
+We counted the system and user strings after the gateway serialized the support packet, using `o200k_base` as a common local proxy. The 101 inputs totaled 1,215,162 tokens (mean 12,031). The earlier [panel estimate](model-panel.md) counted the support fields before sorting. Native tokenization, message overhead, caching, retries and premium processing can change the invoice. These estimates use the short-context global rates from [OpenAI](https://developers.openai.com/api/docs/pricing) and [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing). Totals use unrounded values.
+
+```text
+standard USD = (1,215,162 × input rate + 101 × output tokens × output rate) / 1,000,000
+batch USD = standard USD / 2
+serial minutes = 101 × output tokens / (60 × tokens per second)
+```
+
+**Timing.** Each model link gives the Artificial Analysis medium-effort end-to-end rate, including reasoning and initial latency, for other workloads. These projections assume no throttling and sufficient timeouts. The adapter uses provider defaults, including [high effort for Fable](https://platform.claude.com/docs/en/models/fable-5-2/overview). Check for truncation and record actual elapsed times before expanding. At 4,096 output tokens, Astra, Sol and Terra project to 62–79 seconds per request. The [adapter](../evaluation/gateway/adapter.py) uses a 45-second socket timeout and the [runner](../evaluation/runner.py) defaults to 60 seconds. Both need review before live collection.
+
+**Batch.** The current runner sends synchronous requests. A separate submission and results path would be needed for the discounted prices. [OpenAI](https://developers.openai.com/api/docs/guides/batch) has a 24-hour processing window. [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing) reports most batches finish within an hour and unfinished requests expire after 24 hours. Check queue limits and data retention before choosing this route.
+
+**Separate multi-turn pilot.** At 435 decisions per model and 512 billed output tokens per decision, the animal-to-human rehearsal adds an estimated $66.92 and 1 h 42 min for Astra and Opus, or $140.53 and 5 h 22 min for all eight, serially. This uses 4,463,132 input tokens per model from local scripted trajectories. Each decision depends on earlier feedback. The simple throughput estimate is less reliable for these short responses.
+
 ## Prepare a private quote
 
 ```sh
