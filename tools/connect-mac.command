@@ -78,7 +78,10 @@ def setup():
     print("Finished. No provider contacted. Account access has not been tested.")
 
 
-def launch(provider, args):
+def launch(provider, args, *, batch=False):
+    if batch and (provider not in ("openai", "anthropic") or len(args) != 2
+                  or args[0] not in ("status", "collect")):
+        sys.exit("Expected a pilot status or collection command and a stage directory.")
     key = read_key(provider)
     if not key:
         sys.exit("No readable Keychain entry. Run connect-mac.command first.")
@@ -91,6 +94,13 @@ def launch(provider, args):
         env.pop(name, None)
     env[PROVIDERS[provider][1]] = value
     python = str(ROOT / ".venv/bin/python")
+    if batch:
+        # Run only the repository's importer and permit read-only provider operations.
+        entry = ("import sys; sys.path.insert(0, sys.argv.pop(1)); "
+                 "from evaluation.gateway.batch_pilot import main; main()")
+        os.execve(python, [python, "-I", "-c", entry, str(ROOT), args[0],
+                           str(Path(args[1]).resolve()), "--provider", provider, "--live"], env)
+        return
     adapter = str(ROOT / "evaluation/gateway/adapter.py")
     os.execve(python, [python, "-I", adapter, *args, "--provider", provider], env)
 
@@ -109,8 +119,11 @@ def main(args):
             print(name, "entry found" if result.returncode == 0 else "missing or inaccessible")
     elif len(args) >= 2 and args[0] == "adapter" and args[1] in PROVIDERS:
         launch(args[1], args[2:])
+    elif len(args) == 4 and args[0] == "batch":
+        launch(args[1], args[2:], batch=True)
     else:
-        sys.exit("Usage: connect-mac.command [status | adapter {openai,anthropic,google} ADAPTER_OPTIONS]")
+        sys.exit("Usage: connect-mac.command [status | adapter PROVIDER ADAPTER_OPTIONS | "
+                 "batch {openai,anthropic} {status,collect} FOLDER]")
 
 
 if __name__ == "__main__":

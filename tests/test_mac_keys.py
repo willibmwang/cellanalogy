@@ -18,6 +18,21 @@ STANDARD = "AIza" + "a1_-B" * 7
 
 
 class MacKeysTests(unittest.TestCase):
+    def test_batch_helper_only_reads_provider_jobs(self):
+        key = SimpleNamespace(returncode=0, stdout=OPENAI.encode())
+        with patch("sys.platform", "darwin"), patch("os.execve") as execute, \
+                patch("subprocess.run", return_value=key) as keychain:
+            for provider, action in [("google", "status"), ("openai", "submit")]:
+                with self.assertRaises(SystemExit):
+                    MAC["main"](["batch", provider, action, "sealed/test"])
+            keychain.assert_not_called()
+            MAC["main"](["batch", "openai", "collect", "sealed/test"])
+            _, argv, child = execute.call_args.args
+            self.assertIn("collect", argv)
+            self.assertEqual(argv[-3:], ["--provider", "openai", "--live"])
+            self.assertNotIn(OPENAI, str(argv))
+            self.assertEqual(child["OPENAI_API_KEY"], OPENAI)
+
     def test_hidden_setup_and_status(self):
         records = {}
 

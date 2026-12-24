@@ -2,7 +2,7 @@
 
 See the [50-model candidate panel](model-panel.md) for study groups, endpoint checks, retention alternatives and cost scenarios. Live execution remains limited to the approved configuration.
 
-**Offline by default.** No model, price, credential, data release or spending authority ships with this repository. From the repository root, print counts without contacting a provider.
+**Offline by default.** The repository contains candidate models and dated price estimates. Credentials, actual approvals and private results stay on the organizer host. From the repository root, print counts without contacting a provider.
 
 ```sh
 .venv/bin/python -m evaluation.gateway
@@ -88,11 +88,30 @@ serial minutes = 101 × output tokens / (60 × tokens per second)
 
 **Timing.** Each model link gives the Artificial Analysis medium-effort end-to-end rate, including reasoning and initial latency, for other workloads. These projections assume no throttling and sufficient timeouts. The adapter uses provider defaults, including [high effort for Fable](https://platform.claude.com/docs/en/models/fable-5-2/overview). Check for truncation and record actual elapsed times before expanding. At 4,096 output tokens, Astra, Sol and Terra project to 62–79 seconds per request. The [adapter](../evaluation/gateway/adapter.py) uses a 45-second socket timeout and the [runner](../evaluation/runner.py) defaults to 60 seconds. Both need review before live collection.
 
-**Batch.** The current runner sends synchronous requests. A separate submission and results path would be needed for the discounted prices. [OpenAI](https://developers.openai.com/api/docs/guides/batch) has a 24-hour processing window. [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing) reports most batches finish within an hour and unfinished requests expire after 24 hours. Check queue limits and data retention before choosing this route.
+**Batch.** The direct pilot has a [separate batch path](../evaluation/gateway/batch_pilot.py). [OpenAI](https://developers.openai.com/api/docs/guides/batch) has a 24-hour processing window. [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing) reports most batches finish within an hour and unfinished requests expire after 24 hours. Check queue limits and data retention before choosing this route.
 
 **Separate multi-turn pilot.** At 435 decisions per model and 512 billed output tokens per decision, the animal-to-human rehearsal adds an estimated $66.92 and 1 h 42 min for Astra and Opus, or $140.53 and 5 h 22 min for all eight, serially. This uses 4,463,132 input tokens per model from local scripted trajectories. Each decision depends on earlier feedback. The simple throughput estimate is less reliable for these short responses.
 
-## Prepare a private quote
+## Eight-model direct Batch pilot
+
+This path fixes the 101 alpha-003 requests by digest and uses one batch per model. Each record contains the frozen system and user messages, request settings and an opaque join key. There are no shared threads, tools, donor codes, reference cells or model substitutions. OpenAI uses Responses with `store=false`, [explicit caching without breakpoints](https://developers.openai.com/api/docs/guides/prompt-caching) and file expiration set to two days for inputs and seven days for outputs. Anthropic uses Message Batches. Both services retain batch data. Use only approved inputs.
+
+For a fresh study, `python -m evaluation.gateway.batch_pilot prepare sealed/NEW_STAGE` checks the release, rebuilds the packets and writes a private plan with approval off. The full reservation uses 22,000 input tokens and 4,096 output tokens per call at the listed Batch rates ($54.06 total). The input allowance exceeds the largest serialized request body in bytes. It is a planning bound, not a provider billing control. Review the plan and obtain explicit release and spending approval before setting the approval fields, reference and cap. The submission command is `python -m evaluation.gateway.batch_pilot submit sealed/NEW_STAGE --provider PROVIDER --live` with one selected provider's environment key. It can spend money. Each model has an exclusive receipt before any POST. A repeated command skips existing receipts in that stage. Never recreate a stage or remove receipts to retry an uncertain submission.
+
+For an **existing** stage, use only these read-only provider operations with the Mac Keychain launcher. Collection also writes local files. Replace the example directory with the original stage.
+
+```sh
+stage=sealed/alpha003-direct-eight
+for provider in openai anthropic
+do
+  ./tools/connect-mac.command batch "$provider" status "$stage"
+  ./tools/connect-mac.command batch "$provider" collect "$stage"
+done
+```
+
+Collect terminal jobs before the files expire. The [importer](../evaluation/gateway/batch_results.py) restores assignment order, checks model identity and records malformed or missing predictions as failures. Provider completion counts alone do not establish valid output. Preserve usage records and reconcile them with provider billing. After all outputs are locked, grade each model directory with `python -m evaluation score "$stage/MODEL_ID"`. Measure elapsed time at the batch level. Per-request generation latency is unknown.
+
+## Prepare a private quote for synchronous calls
 
 ```sh
 umask 077
