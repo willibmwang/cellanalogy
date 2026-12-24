@@ -163,6 +163,26 @@ class GatewayTests(unittest.TestCase):
             episode.reference.assert_not_called()
             self.assertFalse(self.db.exists())
 
+    def test_macos_tls_fallback_preserves_configured_trust(self):
+        with (
+            patch.object(adapter.sys, "platform", "darwin"),
+            patch.dict(adapter.os.environ, {}, clear=True),
+            patch.object(adapter.ssl, "get_default_verify_paths") as paths,
+            patch.object(Path, "is_file", return_value=True),
+            patch.object(adapter.ssl, "create_default_context") as context,
+        ):
+            paths.return_value = Mock(cafile=None, capath=None)
+            adapter.tls_context()
+            context.assert_called_once_with(cafile="/etc/ssl/cert.pem")
+            paths.return_value = Mock(cafile="/custom-ca.pem", capath=None)
+            adapter.tls_context()
+            context.assert_called_with()
+            paths.return_value = Mock(cafile=None, capath=None)
+            for variable in ("SSL_CERT_DIR", "SSL_CERT_FILE"):
+                with patch.dict(adapter.os.environ, {variable: "/custom"}):
+                    adapter.tls_context()
+                    context.assert_called_with()
+
     def test_three_provider_contracts_usage_and_quotes(self):
         for family, host in [
             ("openai", "api.openai.com"),

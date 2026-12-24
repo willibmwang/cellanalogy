@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import ssl
 import sys
 from time import monotonic
 
@@ -224,9 +225,19 @@ def request(provider, model, maximum, system, user, key):
     )
 
 
+def tls_context():
+    """Use the system CA bundle on macOS when Python has no trust store of its own."""
+    if sys.platform == "darwin" and not {"SSL_CERT_FILE", "SSL_CERT_DIR"}.intersection(os.environ):
+        paths = ssl.get_default_verify_paths()
+        bundle = Path("/etc/ssl/cert.pem")
+        if not paths.cafile and not paths.capath and bundle.is_file():
+            return ssl.create_default_context(cafile=str(bundle))
+    return ssl.create_default_context()
+
+
 def post(host, path, headers, body):
     """Single attempt. Never forward credentials through redirects or print HTTP errors."""
-    with closing(HTTPSConnection(host, timeout=45)) as connection:
+    with closing(HTTPSConnection(host, timeout=45, context=tls_context())) as connection:
         connection.request("POST", path, encode(body), {**headers, "Content-Type": "application/json"})
         response = connection.getresponse()
         check(response.status == 200)
