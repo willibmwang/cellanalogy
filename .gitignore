@@ -15,3 +15,11 @@ sealed/
 *.fq*
 .audit.tmp
 .queue.tmp
+
+# Measured matrices and organizer-only benchmark artifacts
+*.h5ad
+*.h5mu
+*.h5ad.part
+*.npz
+episodes.jsonl
+datasets/

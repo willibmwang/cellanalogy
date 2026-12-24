@@ -1,0 +1,56 @@
+{
+  "version": "alpha-001",
+  "status": "development",
+  "seed": 20261224,
+  "max_templates_per_pair": 512,
+  "sources": {
+    "tabula_lemur": {
+      "staged_sha256": "a6b1c443ae846e673cb64074523348aa7f8757125be991a581b4af239c939f24",
+      "staged_cells": 4632,
+      "cells": 1969,
+      "donors": 4,
+      "types": 8,
+      "species": "Mouse lemur",
+      "tissue": "lung",
+      "assay": "10x 3' v2",
+      "rna_features": 16400,
+      "extra_features": {}
+    },
+    "tabula_mouse": {
+      "staged_sha256": "32cd1b9710c819fdf751d5d05403fa9a853968388e2c314e2ebf32f955cb00e9",
+      "staged_cells": 10692,
+      "cells": 3130,
+      "donors": 11,
+      "types": 8,
+      "species": "Mouse",
+      "tissue": "lung",
+      "assay": "10x 3' v2",
+      "rna_features": 17943,
+      "extra_features": {}
+    }
+  },
+  "cells": 5099,
+  "reserved_cells": 560,
+  "files": {
+    "omnigenobench_alpha.h5ad": "20603b7e12f4447c2ca98dd6609daa2d202dd4030b394cd6ba6525aa44aab192",
+    "episodes.jsonl": "ab02d44a747e861ebe29b900a39f422de50a446716ab9f3b8a07cf42d9f563f2"
+  },
+  "episodes": 590,
+  "directions": {
+    "tabula_lemur/rna -> tabula_mouse/rna": {
+      "episodes": 295,
+      "target_types": 5,
+      "receiver_donor_targets": 37,
+      "templates": 67,
+      "minimum_donors_per_side": 3
+    },
+    "tabula_mouse/rna -> tabula_lemur/rna": {
+      "episodes": 295,
+      "target_types": 5,
+      "receiver_donor_targets": 17,
+      "templates": 67,
+      "minimum_donors_per_side": 3
+    }
+  },
+  "receiver_source_donor_targets": 54
+}
