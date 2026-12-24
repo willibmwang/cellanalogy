@@ -1,13 +1,14 @@
 """Check public CELLxGENE metadata and Smart-seq2 lung coverage before staging."""
 
 import json
-from alpha.build import checksum
-import requests
+
 import anndata as ad
-import pandas as pd
 import h5py
+import pandas as pd
+import requests
 
 from alpha import ROOT
+from alpha.build import checksum
 from alpha.episodes import split, support, templates
 
 COLLECTIONS = {

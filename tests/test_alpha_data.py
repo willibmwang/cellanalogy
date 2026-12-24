@@ -118,3 +118,28 @@ class DataTests(unittest.TestCase):
         obj.write_h5ad(self.root / "staging" / (names[-1] + ".h5ad"))
         with self.assertRaisesRegex(ValueError, "chemistry"):
             build(self.root, "alpha-002", names)
+
+    def test_matched_controls_require_replication_in_both_human_cohorts(self):
+        from alpha.controls import matched, V2, V3
+
+        tasks = []
+        donors = []
+        for i in range(3):
+            donors.extend([f"mouse{i}", f"v2-{i}", f"v3-{i}"])
+            for col, human in enumerate([V2, V3], 1):
+                tasks.append(
+                    dict(
+                        giver=human,
+                        receiver="tabula_mouse",
+                        A=[3 * i + col],
+                        B=[3 * i],
+                        D=[30 + i],
+                        anchors=["x", "y", "z"],
+                        target="target",
+                        id=f"{human}-{i}",
+                    )
+                )
+        self.assertEqual(len(list(matched(tasks, donors))), 3)
+        self.assertEqual(len(list(matched(tasks, donors[:-1] + [donors[2]]))), 0)
+        tasks[-1]["D"] = [999]
+        self.assertEqual(len(list(matched(tasks, donors))), 0)
