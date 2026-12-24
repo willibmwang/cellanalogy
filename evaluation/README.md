@@ -4,6 +4,8 @@
 
 [Development results](results/README.md) · [Input contract](protocol.py) · [Controller](runner.py) · [Metrics](metrics.py) · [Target comparisons](targets.py) · [Donor controls](../alpha/donor_controls.py)
 
+The [multi-turn development experiment](rehearsal/README.md) adds an optional sequence of A/B-only trials before commitment. It reports practice gains, private target performance and failures of the feedback signal separately.
+
 ## What counts as few-shot?
 
 The model receives three examples of correspondence between **populations**. In cross-species episodes the rows in A and B are unpaired. They are grouped 11, 11 and 10 by matching anchor type. In the modality track the 32 anchors are measured in both assays and rows align. The 16 giver cells in C belong to a fourth type. The model sees **zero examples of that type in the receiver**. It returns eight new count profiles, each with 64 receiver features. The organizer holds back eight different real cells from that donor and type.

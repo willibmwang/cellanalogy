@@ -29,6 +29,8 @@ python -m evaluation run runs/pilot
 python -m evaluation score runs/pilot
 ```
 
+[Multi-turn pilot](evaluation/rehearsal/README.md) · An agent can try transfer rules on A/B before C is revealed. We measured whether practice gains carried over to hidden cells in 738 development episodes.
+
 ## Which designs are feasible in the larger studies?
 
 The following counts use study metadata before the [alpha selection and quality filters](alpha/README.md). They describe candidates for future sampling. Only the measured release is ready to feed to models.
