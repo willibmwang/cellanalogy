@@ -88,6 +88,29 @@ class EvaluationTests(unittest.TestCase):
         changed = dict(case.fixed, C=list(reversed(case.fixed["C"])), D=list(reversed(case.fixed["D"])))
         self.assertEqual(Episode(self.reader, type(case)(changed, changed)).support(), support)
 
+    def test_pilot_catalog_matches_frozen_calls(self):
+        import csv
+        from evaluation.pilot_catalog import export
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "preview"
+            with patch.object(Episode, "reference", side_effect=AssertionError("read D")):
+                n = export(self.reader, output)
+            with (output / "tasks.csv").open(newline="") as f:
+                labels = list(csv.DictReader(f))
+            requests = list(map(json.loads, (output / "requests.jsonl").read_text().splitlines()))
+        cases = list(assignments(self.tasks, self.reader, "pilot"))
+        self.assertEqual((n, len(labels), len(requests)), (len(cases),) * 3)
+        for i, (case, row, packet) in enumerate(zip(cases, labels, requests), 1):
+            self.assertEqual((int(row["task"]), row["episode_id"]), (i, case.matched["id"]))
+            self.assertEqual(row["target_id"], case.matched["target"])
+            for side in ("giver", "receiver"):
+                self.assertRegex(row[side + "_donor"], r"^D[0-9]{3}$")
+            ep = Episode(self.reader, case)
+            with patch("evaluation.runner.call", return_value=[]) as call:
+                attempt(ep, ep.support(), "stub", 0, ["stub"], 1, in_context=True)
+            call.assert_called_once_with(["stub"], "predict", packet, 1)
+
     def test_masked_column_consistency(self):
         case = next(assignments(self.tasks, self.reader, "pilot"))
         named = Episode(self.reader, case)

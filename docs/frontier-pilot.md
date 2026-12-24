@@ -32,6 +32,15 @@ The helper leaves your shell environment unchanged. For an approved run using Ke
 
 The launcher passes only the selected provider's API key to the existing adapter. Setup alone never starts an evaluation or grants permission to release data or spend funds.
 
+## Inspect the direct generation tasks
+
+Run `python -m evaluation.pilot_catalog runs/pilot-catalog` in the alpha environment with a new output directory. The command verifies the combined release and creates two local files in runner order without making API requests.
+
+- `tasks.csv` lists the transfer direction, tissue, assays, study donor codes, three ordered anchor labels and target for each assignment. Task numbers start at 1. Episode IDs refer to the full development release.
+- Line N of `requests.jsonl` contains the exact frozen adapter input for task N. Give a model only that one record. Keep the index, other requests and grading data on the organizer host.
+
+The index uses the same donor codes as the [donor inventory](../alpha/metadata/donors.csv). Each alpha-003 direction keeps one anchor and target combination and rotates donors. Different tasks can share a receiver donor and target. Neither file contains hidden reference counts.
+
 ## What each comparison measures
 
 A frozen direct model receives A/B and C in one stateless request. It returns an 8 × 64 matrix of nonnegative integer counts. The host scores generated D against measured D later. There is no weight update, retrieval or added example. A public atlas may have appeared in pretraining, so call this zero-shot **for the withheld receiver type in that episode**. This experiment cannot establish pretraining exclusion.
