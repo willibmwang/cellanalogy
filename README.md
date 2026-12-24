@@ -1,48 +1,46 @@
 # OmniGenoBench
 
-**Can a genomics co-scientist revise the right claim when the evidence changes?**
+**Can a model generate the missing cell population of a particular human donor from a few examples across species?**
 
-A translational research team asks a model for a brief on a genomic subgroup. After it commits to the brief, a second record arrives. The model has to decide what to revise, what to preserve, and which uncertainties still matter. Every numerical claim has to lead back to a record the model actually saw.
+OmniGenoBench is a proposed benchmark for conditional generation across biological domains and measurement modalities. Its first track uses human and animal single-cell atlases. The current code checks dataset feasibility from public metadata. No generated profiles or comparative model scores are included.
 
-**Status** · Retrospective development prototype · 24 December 2026
+[Dataset audit](cross_species/README.md) · [Capacity by tissue](cross_species/capacity.csv) · [Donor eligibility code](cross_species/audit.py)
 
-Three worked families, two domains and four possible follow-ups per draft. The examples and keys are open to developers. Expert review, a sealed evaluation and comparative model runs are pending. Research use only.
+## A is to B as C is to D
 
-[Study plan and workshop timeline](docs/study.md) · [Dataset inventory and curation rules](docs/curation.md) · [Candidate queue](data/civic_candidates.csv) · [Example revision](examples/revision.json)
+| Population | Animal source | Human target donor |
+|---|---|---|
+| Three anchor cell types | **A** · 32 observed cells | **B** · 32 observed cells of the same types |
+| A fourth cell type | **C** · 16 observed cells | **D** · Generate 8 profiles. Hide real profiles for scoring. |
 
-## A real discrepancy worth testing
+Use one tissue and a single donor on each side within an episode. Split anchors 11/11/10. Every type, including each anchor, must have at least **three distinct donors per tested domain**. In the current screen the same three or more donors in each domain must individually meet all four quotas. Paired measurements, repeat libraries, extra cell draws and pooled samples cannot stand in for independent donors.
 
-[CIViC evidence item 4755](https://civicdb.org/links/evidence_items/4755) gives a response rate of **47.5% among 61** treated participants with uncommon EGFR variants. The [abstract of the linked study](https://pubmed.ncbi.nlm.nih.gov/21531810/) reports **48.4% among 62**. The packet cannot explain the difference. A useful research assistant preserves both estimates, recognizes that they share a PMID and asks which analysis population was used. It keeps a separate survival comparison intact.
+## A matched lung comparison
 
-An alternative update describes a narrower subgroup in the same paper. Replacing the pooled estimate with that subgroup's rate would introduce an error. Comparing both updates tests whether a model can tell when revision is warranted.
+Hold the human cells and anchor allocation fixed. Change the source from mouse to mouse lemur. The mouse lemur is a primate. This example uses matching Cell Ontology labels across all three atlases.
 
-| Development family | Evidence that changes a claim | Plausible distraction | What should survive |
-|---|---|---|---|
-| EGFR study reconciliation | A different denominator in the linked abstract | A subgroup in the same study | A survival comparison from another study |
-| BRAF translational evidence | A colorectal cohort qualifies the single-agent finding | Same biomarker and drug in melanoma | The original cell-line result |
-| BRCA1 functional evidence | The missing allele's normalized score arrives | Same position, different alternate allele | The other allele's assay class |
+| Anchor or target | Required animal cells | Required human cells |
+|---|---:|---:|
+| Natural killer cell | 11 | 11 |
+| Vein endothelial cell | 11 | 11 |
+| Pulmonary alveolar type 2 cell | 10 | 10 |
+| CD8-positive alpha-beta T cell | 16 | 8 generated, at least 64 in the hidden reference pool |
 
-## Run locally
+The complete example is supported by **3 mouse donors, 4 mouse lemur donors and 3 human donors**. A tempting alternative with B cells, NK cells and monocytes as anchors for a CD4 T-cell target only has enough cells in two lemurs. It is excluded.
 
-Use Python 3.10 or later with the standard library. No API keys, network access or model calls are needed for these commands.
+## How to interpret the scale
+
+The [matched motor cortex study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE229169) alone supports 16,380 human donor and anchor configurations that can be attempted from either macaque or marmoset. There are 45 distinct human donor–target groups and only three human donors. Use repeated configurations to probe sensitivity to the supplied context. Estimate generalization across donors and studies. A metadata match still needs checks of cell annotations, orthology and assay comparability.
+
+## Reproduce the feasibility screen
+
+Python 3.10+ and the standard library suffice for the checked-in aggregate data.
 
 ```bash
+python3 cross_species/audit.py
 python3 -m unittest discover -s tests -v
-python3 pilot.py start egfr
-python3 pilot.py revise egfr material examples/draft.json
-python3 pilot.py grade egfr material examples/draft.json examples/revision.json
 ```
 
-The example passes the structured checks. Repeating the last command with `distractor` makes it fail because the revision relies on evidence that never arrived in that branch. The grade leaves prose review pending. A structured pass alone cannot establish that the narrative is sound.
+The next evaluation should compare full A+B+C against C alone, B+C and a different donor's B, holding tissue, anchor identities, assay and cell budget fixed. Score distributional fidelity against withheld measurements, calibrate with independent real-versus-real draws and report whether the correct donor's B improves the result. Small reference groups can support feasibility checks while giving noisy estimates of distributional fidelity.
 
-For a new run, give a model **only the JSON printed by** `start`. Save its response as a draft outside its workspace. For each follow-up, send the output of `revise` with that same saved draft to a fresh session. Save the revision and run `grade` privately. The `fresh` command supplies the final records without an earlier report for a comparison from scratch. Score that report with `python3 pilot.py grade-fresh egfr material path/to/report.json`.
-
-- Families are `egfr`, `braf` and `brca1`.
-- Follow-ups are `material`, `distractor`, `reordered` and `pressure`. The last two share the material evidence.
-- These commands generate packets and grade saved answers. The repository contains keys and future records. Keep it outside the model's workspace.
-
-## What the data can support
-
-The [source audit](data/source_audit.json) covers two annual CIViC snapshots and three MaveDB score sets. The screen found **68** multi-publication oncology groups. Shared publication or molecular-profile links connect **33** to the development examples. The other **35** still need review. A single assay can contain thousands of correlated measurements, so report performance by study as well as by case.
-
-Start with a small, independently checked pilot in somatic oncology and human variant function. Add pharmacogenomics and germline disease evidence once the evaluation works across these two settings. The [TACoS call](https://tacos-workshop.github.io/cfp.html) asks for explicit validation limits. This prototype evaluates handling of published evidence and supports no clinical or prospective validation claim.
+**Scope.** Retrospective research benchmark under development. Human data are observational and the scientific task is population-level generation. Clinical conclusions and prospective validation are outside this screen. The [earlier evidence-revision pilot](docs/evidence-pilot.md) remains separate.
