@@ -1,0 +1,6 @@
+model,eligible_tasks,eligible_attempts,within_tolerance,valid_attempts,directions,score_out_of_100
+mean-b,20336,20336,0,20336,24,0
+poisson-abc,20336,20336,114,20336,24,0.968327935
+poisson-b,20336,20336,24,20336,24,0.400505632
+resample-b,20336,20336,191,20336,24,3.30543282
+zero,20336,20336,0,20336,24,0

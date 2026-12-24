@@ -40,6 +40,12 @@ Among the 7,894 eligible animal-to-human tasks, resampling B scored **0.3406** a
 
 [Eligibility counts](coverage.csv) · [Paired differences, intervals and leave-one-donor-out ranges](noninferiority.csv) · [Statistical protocol](../../README.md)
 
+### A descriptive score out of 100
+
+[The score table](percentage.csv) reports the weighted percentage of eligible attempts where generated MMD² is at most 1.10 times the mean real-redraw MMD² against the same D. An invalid prediction contributes zero. Average repeats within task, then tasks within receiver donor and target, targets within donor, donors within direction and directions equally. This is a descriptive summary of eight-cell draws. Even two real sets may fall outside the tolerance. The score is neither cell-level accuracy nor a statistical test. Raw MMD² remains the primary ranking on all tasks. The direction-level 10% inference above remains separate.
+
+For example, Resample B clears the threshold on 191 of 20,336 eligible tasks (0.94% unweighted). Equal weighting of biological directions and donors gives **3.31/100**. Poisson ABC earns **0.97/100**. Run `python -m evaluation.percentage runs/mmd-full` to reproduce scores, or supply one or more compatible graded run directories for new systems. Report only on matching assignment sets with coverage shown. See [runtime scenarios](../../../docs/model-runtime.md) for the four proposed hosted systems.
+
 ## Do predictions use C and the receiver donor?
 
 Resampling B tied every [paired target comparison](targets.csv). Poisson ABC earned 64.0% with 59.8% ties. Those ties reflect a coarse decision rule that often selects the same block for both queries. In the [donor swap](donor_swap.csv), Poisson ABC favored the correct B 64.2% of the time, and resampling B earned 59.2%. Technical variation alone can make the right donor easier to match. The donor diagnostic fixes one giver and the first receiver’s panel within an otherwise replicated template. Its results are conditional on that design.

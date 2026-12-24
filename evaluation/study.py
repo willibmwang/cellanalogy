@@ -12,6 +12,7 @@ from alpha.export import Reader
 from .analysis import endpoints, read_scores, task_means, summarize
 from .splits import write_folds
 from .runner import snapshot
+from .percentage import summarize as tolerance_score
 from .calibration import pools, eligible, template
 from .splits import identities
 
@@ -121,7 +122,9 @@ def report(root, out):
     summarize([full], summary)
     for name in ["directions", "families", "overall", "noninferiority"]:
         release_table(out / f"{name}.csv", pd.read_csv(summary / f"{name}.csv"))
-    a = task_means(read_scores([full]))
+    direct = read_scores([full])
+    release_table(out / "percentage.csv", tolerance_score(direct))
+    a = task_means(direct)
     folds = root / "folds"
     write_folds(reader, folds)
     release_table(out / "folds.csv", pd.read_csv(folds / "folds.csv"))
