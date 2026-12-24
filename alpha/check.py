@@ -11,6 +11,7 @@ import numpy as np
 from . import ROOT
 from .build import checksum, read_source, OBS
 from .export import Reader
+from .storage import version_of
 from .verify import verify, require
 
 

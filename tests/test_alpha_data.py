@@ -1,5 +1,6 @@
 """Structural fixtures for pipeline tests only. No fixture enters a data release."""
 
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -53,7 +54,7 @@ class DataTests(unittest.TestCase):
         self.assertEqual(card["episodes"], 12)
         from alpha.check import check
 
-        check(self.root)
+        check(self.root, "alpha-001")
         reader = Reader(self.root / "combined")
         tasks = list(reader.tasks())
         with gzip.open(reader.path / "model_inputs/inputs.jsonl.gz", "rt") as f:
@@ -96,6 +97,16 @@ class DataTests(unittest.TestCase):
         self.assertEqual(list(self.root.glob("combined*")), [combined])
         self.assertFalse((self.root / "releases").exists())
         self.assertEqual(json.loads((combined / "manifest.json").read_text())["version"], "alpha-002")
+        coverage = json.loads((combined / "metadata/summary.json").read_text())
+        self.assertEqual(coverage["version"], "alpha-002")
+        self.assertEqual(coverage["episodes"], after["episodes"])
+
+    def test_merge_only_known_shared_study_donors(self):
+        from alpha.coverage import donor_key
+
+        self.assertEqual(donor_key("bmmc_cite", "p"), donor_key("bmmc_multiome", "p"))
+        self.assertNotEqual(donor_key("bmmc_cite", "p"), donor_key("bmmc_multiome", "q"))
+        self.assertNotEqual(donor_key("tabula_human", "p"), donor_key("travaglini_human", "p"))
 
     def test_lung_control_reuses_animal_rows_and_checks_assay(self):
         from alpha.build import build
@@ -122,10 +133,47 @@ class DataTests(unittest.TestCase):
             for name in names[:2]
         }
         self.assertEqual(refs[names[0]], refs[names[1]])
+        self.check_human_receiver_metadata(reader)
         obj.obs["assay"] = "10x 3' v3"
         obj.write_h5ad(self.root / "staging" / (names[-1] + ".h5ad"))
         with self.assertRaisesRegex(ValueError, "chemistry"):
             build(self.root, "alpha-002", names)
+
+    def check_human_receiver_metadata(self, reader):
+        from alpha.donor_controls import cases
+        from alpha.reliability import anchor_check, wins
+
+        output = reader.path / "metadata"
+        summary = json.loads((output / "summary.json").read_text())
+        self.assertEqual(summary["study_donors"], 9)
+        self.assertEqual(summary["distinct_label_strings"], 4)
+        self.assertEqual(summary["target_labels"], 1)
+        self.assertEqual(summary["directed_templates"], 6)
+        self.assertEqual(summary["distinct_reference_sets"], 9)
+        self.assertEqual(summary["cross_species_human_receiver"]["templates"], 2)
+        with (output / "species.csv").open() as f:
+            self.assertEqual(sum(int(r["study_donors"]) for r in csv.DictReader(f)), 9)
+        with (output / "human_receiver_templates.csv").open() as f:
+            self.assertEqual([r["receiver_donors"] for r in csv.DictReader(f)], ["3", "3"])
+        with (output / "donor_controls.csv").open() as f:
+            self.assertEqual(len(list(csv.DictReader(f))), 6)
+        tasks = {x["id"]: x for x in reader.tasks()}
+        inputs = list(cases(reader))
+        self.assertEqual(len(inputs), 6)
+        for row, item, reference in inputs:
+            fixed = tasks[row["fixed_ac_and_panel"]]
+            matched = tasks[row["matched_bd"]]
+            other = tasks[row["swapped_b"]]
+            donor = reader.data.obs.donor
+            self.assertNotEqual(donor.iat[matched["B"][0]], donor.iat[other["B"][0]])
+            self.assertTrue(set(item).isdisjoint({"D", "target", "anchors", "donor", "batch"}))
+            for field in ["A", "C", "receiver", "giver"]:
+                self.assertEqual(item[field], reader.model_input(fixed)[field])
+            _, y, cols = reader.panel(fixed, 1, 64)
+            np.testing.assert_array_equal(item["B"], y[matched["B"]][:, cols].toarray())
+            np.testing.assert_array_equal(reference, y[matched["D"]][:, cols].toarray())
+        self.assertEqual(next(anchor_check(reader))["donors"], 3)
+        self.assertAlmostEqual(wins(np.zeros((1, 2)), np.zeros((3, 2)), 0), 1 / 3)
 
     def test_matched_controls_require_replication_in_both_human_cohorts(self):
         from alpha.controls import matched, V2, V3

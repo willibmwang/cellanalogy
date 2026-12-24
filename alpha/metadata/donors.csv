@@ -1,0 +1,66 @@
+study_donor,source,species,tissue,cells,labels,target_labels,receiver_episodes
+D001,adipose_human,Human,subcutaneous adipose tissue,420,5,4,16
+D002,adipose_human,Human,subcutaneous adipose tissue,405,5,4,16
+D003,adipose_human,Human,subcutaneous adipose tissue,422,6,4,46
+D004,adipose_human,Human,subcutaneous adipose tissue,339,5,4,16
+D005,adipose_human,Human,subcutaneous adipose tissue,338,4,4,4
+D006,adipose_human,Human,subcutaneous adipose tissue,407,5,5,21
+D007,adipose_human,Human,subcutaneous adipose tissue,441,5,5,23
+D008,adipose_human,Human,subcutaneous adipose tissue,480,6,5,53
+D009,adipose_human,Human,subcutaneous adipose tissue,340,5,4,16
+D010,adipose_human,Human,subcutaneous adipose tissue,384,4,4,4
+D011,adipose_human,Human,subcutaneous adipose tissue,406,5,4,16
+D012,adipose_human,Human,subcutaneous adipose tissue,427,6,4,41
+D013,adipose_human,Human,subcutaneous adipose tissue,376,5,4,16
+D014,adipose_mouse,Mouse,subcutaneous adipose tissue,287,4,4,8
+D015,adipose_mouse,Mouse,subcutaneous adipose tissue,316,6,5,60
+D016,adipose_mouse,Mouse,subcutaneous adipose tissue,424,5,5,35
+D017,adipose_mouse,Mouse,subcutaneous adipose tissue,494,6,5,61
+D018,adipose_mouse,Mouse,subcutaneous adipose tissue,449,6,5,62
+D019,adipose_mouse,Mouse,subcutaneous adipose tissue,506,6,5,62
+D020,bmmc_cite,Human,bone marrow,524,10,5,840
+D021,bmmc_cite,Human,bone marrow,455,10,5,840
+D022,bmmc_cite,Human,bone marrow,520,10,5,840
+D020,bmmc_multiome,Human,bone marrow,322,7,4,160
+D021,bmmc_multiome,Human,bone marrow,418,7,4,160
+D022,bmmc_multiome,Human,bone marrow,333,7,4,160
+D023,mtg_human,Human,middle temporal gyrus,1902,36,22,1024
+D024,mtg_human,Human,middle temporal gyrus,1766,36,22,1024
+D025,mtg_human,Human,middle temporal gyrus,1981,36,22,1024
+D026,mtg_marmoset,Marmoset,middle temporal gyrus,1591,36,17,1024
+D027,mtg_marmoset,Marmoset,middle temporal gyrus,1608,36,17,1024
+D028,mtg_marmoset,Marmoset,middle temporal gyrus,1572,36,17,1024
+D029,mtg_rhesus,Rhesus macaque,middle temporal gyrus,2336,36,22,1024
+D030,mtg_rhesus,Rhesus macaque,middle temporal gyrus,2367,36,22,1024
+D031,mtg_rhesus,Rhesus macaque,middle temporal gyrus,2282,36,22,1024
+D032,prostate_human,Human,prostate gland,172,4,3,3
+D033,prostate_human,Human,prostate gland,159,4,3,3
+D034,prostate_human,Human,prostate gland,187,4,3,3
+D035,prostate_mouse,Mouse,prostate gland,154,4,3,3
+D036,prostate_mouse,Mouse,prostate gland,192,4,3,3
+D037,prostate_mouse,Mouse,prostate gland,177,4,3,3
+D038,tabula_human,Human,lung,1409,17,14,948
+D040,tabula_human,Human,lung,1387,17,14,944
+D039,tabula_human,Human,lung,1074,16,12,646
+D041,tabula_human,Human,lung,1400,17,13,936
+D042,tabula_lemur,Mouse lemur,lung,798,13,10,371
+D043,tabula_lemur,Mouse lemur,lung,636,11,7,225
+D044,tabula_lemur,Mouse lemur,lung,683,11,8,217
+D045,tabula_lemur,Mouse lemur,lung,1182,13,10,376
+D046,tabula_mouse,Mouse,lung,713,14,9,356
+D047,tabula_mouse,Mouse,lung,794,13,10,164
+D054,tabula_mouse,Mouse,lung,274,7,5,68
+D055,tabula_mouse,Mouse,lung,761,12,9,228
+D048,tabula_mouse,Mouse,lung,283,8,5,81
+D049,tabula_mouse,Mouse,lung,874,14,12,540
+D050,tabula_mouse,Mouse,lung,755,16,10,602
+D051,tabula_mouse,Mouse,lung,807,16,12,739
+D052,tabula_mouse,Mouse,lung,847,15,10,424
+D053,tabula_mouse,Mouse,lung,964,17,11,799
+D056,tabula_mouse,Mouse,lung,342,6,3,6
+D057,tabula_mouse,Mouse,lung,906,13,11,394
+D058,tabula_mouse,Mouse,lung,672,13,8,293
+D059,tabula_mouse,Mouse,lung,448,11,6,102
+D060,travaglini_human,Human,lung,919,12,11,633
+D061,travaglini_human,Human,lung,1086,12,11,648
+D062,travaglini_human,Human,lung,1144,12,11,640

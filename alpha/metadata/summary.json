@@ -1,0 +1,42 @@
+{
+  "version": "alpha-003",
+  "rows": 49837,
+  "sources": 13,
+  "species_donors": {
+    "Human": 29,
+    "Marmoset": 3,
+    "Mouse": 23,
+    "Mouse lemur": 4,
+    "Rhesus macaque": 3
+  },
+  "source_donor_entries": 65,
+  "study_donors": 62,
+  "distinct_label_strings": 79,
+  "target_labels": 54,
+  "anchor_only_labels": 25,
+  "source_label_entries": 204,
+  "source_targets": 134,
+  "source_targets_with_exactly_three_donors": 97,
+  "min_donors_per_source_label": 3,
+  "episodes": 24190,
+  "directed_templates": 6298,
+  "visible_rows": 11788,
+  "hidden_rows": 4432,
+  "source_donor_target_groups": 554,
+  "distinct_reference_sets": 554,
+  "median_reference_reuse": 40.0,
+  "max_reference_reuse": 168,
+  "groups_with_eight_more_unused_rows": 519,
+  "cross_species_human_receiver": {
+    "episodes": 8764,
+    "donors": 26,
+    "source_donor_targets": 216,
+    "templates": 2070,
+    "templates_with_exactly_three_donors": 1580,
+    "templates_with_six_or_more_receivers": 16,
+    "templates_with_six_or_more_each_side": 4,
+    "fixed_ac_groups_with_at_least_two_donors": 315,
+    "fixed_ac_groups_with_at_least_three_donors": 4,
+    "possible_one_giver_per_template_episodes": 6808
+  }
+}

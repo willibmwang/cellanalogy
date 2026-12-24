@@ -1,0 +1,7 @@
+source,donors,donor_targets,comparisons,matched_win_rate,mean_cosine_gain
+all,26,216,6808,0.68032,0.006027
+adipose_human,13,55,268,0.77288,0.008888
+mtg_human,3,66,3072,0.60583,0.001024
+prostate_human,3,9,9,0.44444,0.00393
+tabula_human,4,53,2538,0.66463,0.005164
+travaglini_human,3,33,921,0.6105,0.001877

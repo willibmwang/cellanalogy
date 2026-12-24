@@ -1,0 +1,6 @@
+species,sources,cells,study_donors,labels,target_labels,anchor_only_labels,receiver_episodes
+Human,7,22343,29,76,51,25,11764
+Marmoset,1,4771,3,36,17,19,3072
+Mouse,3,12439,23,27,21,6,5093
+Mouse lemur,1,3299,4,13,10,3,1189
+Rhesus macaque,1,6985,3,36,22,14,3072

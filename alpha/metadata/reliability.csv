@@ -1,0 +1,7 @@
+source,source_types,donor_targets,redraws_per_group,chance,panel64,native
+adipose_human,5,55,25,0.09091,0.57891,0.49091
+all,50,198,25,0.25253,0.67778,0.75394
+mtg_human,20,60,25,0.33333,0.632,0.802
+prostate_human,3,9,25,0.33333,0.92,0.88444
+tabula_human,14,50,25,0.28,0.8248,0.9112
+travaglini_human,8,24,25,0.33333,0.62167,0.86

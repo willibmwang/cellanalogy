@@ -18,7 +18,8 @@ from . import ROOT
 from .storage import current_dir, publish, version_of
 from .episodes import SEED, split, make_tasks
 from .verify import verify
-from .export import package
+from .export import package, Reader
+from .coverage import describe
 
 OBS = ["species", "tissue", "donor", "batch", "cell_type", "assay"]
 LABELS = json.loads((Path(__file__).parents[1] / "cross_species/ontology.json").read_text())
@@ -232,6 +233,7 @@ def build(root, version, names, limit=512):
             **summary,
         )
         (work / "manifest.json").write_text(json.dumps(card, indent=2) + "\n")
+        describe(Reader(work), work / "metadata")
         publish(work, current)
     return card
 

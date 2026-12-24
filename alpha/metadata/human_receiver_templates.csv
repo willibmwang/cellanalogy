@@ -1,0 +1,2071 @@
+giver,receiver,anchor_1,anchor_2,anchor_3,target,giver_donors,receiver_donors
+adipose_mouse,adipose_human,CL:0000136,CL:0000235,CL:0000115,CL:0000576,5,3
+adipose_mouse,adipose_human,CL:0000136,CL:0000235,CL:0000115,CL:0002334,6,13
+adipose_mouse,adipose_human,CL:0000136,CL:0000576,CL:0000115,CL:0000235,5,9
+adipose_mouse,adipose_human,CL:0000136,CL:0000576,CL:0000115,CL:0002334,5,9
+adipose_mouse,adipose_human,CL:0000136,CL:0002138,CL:0000115,CL:0000235,4,5
+adipose_mouse,adipose_human,CL:0000136,CL:0002138,CL:0000115,CL:0002334,4,5
+adipose_mouse,adipose_human,CL:0000136,CL:0002334,CL:0000115,CL:0000235,6,13
+adipose_mouse,adipose_human,CL:0000136,CL:0002334,CL:0000115,CL:0000576,5,3
+adipose_mouse,adipose_human,CL:0000235,CL:0000576,CL:0000115,CL:0000136,5,9
+adipose_mouse,adipose_human,CL:0000235,CL:0000576,CL:0000115,CL:0002334,5,9
+adipose_mouse,adipose_human,CL:0000235,CL:0000576,CL:0000136,CL:0000115,5,9
+adipose_mouse,adipose_human,CL:0000235,CL:0000576,CL:0000136,CL:0002334,5,9
+adipose_mouse,adipose_human,CL:0000235,CL:0002138,CL:0000115,CL:0000136,4,5
+adipose_mouse,adipose_human,CL:0000235,CL:0002138,CL:0000115,CL:0002334,4,5
+adipose_mouse,adipose_human,CL:0000235,CL:0002138,CL:0000136,CL:0000115,4,5
+adipose_mouse,adipose_human,CL:0000235,CL:0002138,CL:0000136,CL:0002334,4,5
+adipose_mouse,adipose_human,CL:0000235,CL:0002334,CL:0000115,CL:0000136,6,13
+adipose_mouse,adipose_human,CL:0000235,CL:0002334,CL:0000115,CL:0000576,5,3
+adipose_mouse,adipose_human,CL:0000235,CL:0002334,CL:0000136,CL:0000115,6,13
+adipose_mouse,adipose_human,CL:0000235,CL:0002334,CL:0000136,CL:0000576,5,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000115,CL:0000136,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000115,CL:0000235,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000115,CL:0002334,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000136,CL:0000115,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000136,CL:0000235,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000136,CL:0002334,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000235,CL:0000115,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000235,CL:0000136,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002138,CL:0000235,CL:0002334,4,3
+adipose_mouse,adipose_human,CL:0000576,CL:0002334,CL:0000115,CL:0000136,5,9
+adipose_mouse,adipose_human,CL:0000576,CL:0002334,CL:0000115,CL:0000235,5,9
+adipose_mouse,adipose_human,CL:0000576,CL:0002334,CL:0000136,CL:0000115,5,9
+adipose_mouse,adipose_human,CL:0000576,CL:0002334,CL:0000136,CL:0000235,5,9
+adipose_mouse,adipose_human,CL:0000576,CL:0002334,CL:0000235,CL:0000115,5,9
+adipose_mouse,adipose_human,CL:0000576,CL:0002334,CL:0000235,CL:0000136,5,9
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000115,CL:0000136,4,5
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000115,CL:0000235,4,5
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000136,CL:0000115,4,5
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000136,CL:0000235,4,5
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000235,CL:0000115,4,5
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000235,CL:0000136,4,5
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000576,CL:0000115,4,3
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000576,CL:0000136,4,3
+adipose_mouse,adipose_human,CL:0002138,CL:0002334,CL:0000576,CL:0000235,4,3
+mtg_marmoset,mtg_human,L2/3 IT_2,Pvalb_2,Astro_1,Sst_3,3,3
+mtg_marmoset,mtg_human,L2/3 IT_2,Pvalb_2,Chandelier_1,Sst_3,3,3
+mtg_marmoset,mtg_human,L2/3 IT_2,Pvalb_2,L2/3 IT_1,Sst_3,3,3
+mtg_marmoset,mtg_human,L2/3 IT_3,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L2/3 IT_3,Vip_8,Chandelier_1,Oligo_1,3,3
+mtg_marmoset,mtg_human,L2/3 IT_3,Vip_8,L2/3 IT_1,Oligo_1,3,3
+mtg_marmoset,mtg_human,L2/3 IT_3,Vip_8,L2/3 IT_2,Oligo_1,3,3
+mtg_marmoset,mtg_human,L4 IT_1,OPC_2,Astro_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L4 IT_1,OPC_2,L2/3 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L4 IT_1,OPC_2,L2/3 IT_2,Sst_4,3,3
+mtg_marmoset,mtg_human,L4 IT_1,OPC_2,L2/3 IT_3,Sst_4,3,3
+mtg_marmoset,mtg_human,L4 IT_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L4 IT_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,L4 IT_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L4 IT_2,Oligo_1,L2/3 IT_1,Astro_1,3,3
+mtg_marmoset,mtg_human,L4 IT_2,Oligo_1,L2/3 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,L4 IT_2,Oligo_1,L2/3 IT_3,Astro_1,3,3
+mtg_marmoset,mtg_human,L4 IT_2,Oligo_1,L4 IT_1,Astro_1,3,3
+mtg_marmoset,mtg_human,L4 IT_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L4 IT_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,L5 IT_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L5 IT_1,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,L5 IT_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L5 IT_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,Astro_1,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,Chandelier_1,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L2/3 IT_1,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L2/3 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L2/3 IT_3,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L4 IT_1,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L4 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L5 IT_1,Sst_7,3,3
+mtg_marmoset,mtg_human,L5 IT_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L5 IT_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,L6 IT Car3_2,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,L6 IT Car3_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L6 IT Car3_2,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,L6 IT Car3_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L6 IT Car3_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,L6 IT_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,Astro_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,Chandelier_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L2/3 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L2/3 IT_2,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L2/3 IT_3,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L4 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L4 IT_2,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L5 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L5 IT_2,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Sncg_2,L6 IT Car3_2,Lamp5_1,3,3
+mtg_marmoset,mtg_human,L6 IT_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,Astro_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,Chandelier_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L2/3 IT_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L2/3 IT_3,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L4 IT_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L4 IT_2,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L5 IT_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L5 IT_2,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L6 IT Car3_2,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Sst_9,L6 IT_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Lamp5_2,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,Lamp5_2,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Lamp5_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Lamp5_2,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Lamp5_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Lamp5_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Micro-PVM_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,OPC_2,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Oligo_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Pax6_1,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Pvalb_2,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Pvalb_4,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sncg_2,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sncg_3,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_2,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_3,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_4,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,Astro_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,Chandelier_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L2/3 IT_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L2/3 IT_2,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L2/3 IT_3,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L4 IT_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L4 IT_2,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L5 IT_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L5 IT_2,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L6 IT Car3_2,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,L6 IT_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,Lamp5_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_5,Lamp5_2,Vip_8,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_6,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_8,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Sst_9,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Vip_2,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Vip_3,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Vip_5,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Vip_7,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Lamp5_Lhx6_1,Vip_8,L5 IT_2,Sst_7,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Micro-PVM_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,OPC_2,Oligo_1,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Oligo_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,OPC_2,Pax6_1,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,OPC_2,Pvalb_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Pvalb_4,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sncg_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,OPC_2,Sncg_3,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_3,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_5,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_6,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_7,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_8,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_9,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_1,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_2,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_3,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_5,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_7,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,OPC_2,Vip_8,L4 IT_1,Sst_4,3,3
+mtg_marmoset,mtg_human,Oligo_1,Pax6_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Oligo_1,Pvalb_2,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Pvalb_4,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sncg_2,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sncg_3,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_2,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_3,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_4,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_5,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_6,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_7,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_8,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_9,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Vip_1,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Vip_2,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Vip_3,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Vip_5,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Vip_7,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Oligo_1,Vip_8,L4 IT_2,Astro_1,3,3
+mtg_marmoset,mtg_human,Pax6_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pax6_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Pax6_1,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Pax6_1,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Pax6_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Pvalb_4,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sncg_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sncg_3,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_4,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_5,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_6,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_7,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_8,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_9,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_1,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_2,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_3,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_5,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_7,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_8,L2/3 IT_2,Sst_3,3,3
+mtg_marmoset,mtg_human,Pvalb_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Pvalb_4,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Pvalb_4,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Pvalb_4,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sncg_3,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_3,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_4,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_5,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_6,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_7,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Astro_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Chandelier_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L2/3 IT_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L4 IT_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L4 IT_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L5 IT_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L5 IT_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L6 IT Car3_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L6 IT_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Lamp5_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Lamp5_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Lamp5_Lhx6_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Micro-PVM_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,OPC_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Oligo_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Pax6_1,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Pvalb_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_8,Pvalb_4,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_9,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_1,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_2,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_3,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_5,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_7,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sncg_2,Vip_8,L6 IT_1,Lamp5_1,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Astro_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Chandelier_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L2/3 IT_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L2/3 IT_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L2/3 IT_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L4 IT_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L4 IT_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L5 IT_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L6 IT Car3_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,L6 IT_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Lamp5_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Lamp5_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Lamp5_Lhx6_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Micro-PVM_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,OPC_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Oligo_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Pax6_1,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Pvalb_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Pvalb_4,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_8,Sncg_2,Sst_5,3,3
+mtg_marmoset,mtg_human,Sncg_3,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sncg_3,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_2,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_2,Sst_8,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Astro_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Chandelier_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L2/3 IT_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L2/3 IT_3,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L4 IT_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L4 IT_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L5 IT_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L5 IT_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L6 IT Car3_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,L6 IT_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Lamp5_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Lamp5_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Lamp5_Lhx6_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Micro-PVM_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,OPC_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Oligo_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Pax6_1,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Pvalb_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Pvalb_4,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Sncg_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_2,Vip_8,Sncg_3,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_3,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_3,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_3,Sst_8,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_3,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_3,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_3,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_4,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_4,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Sst_8,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_4,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Astro_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Chandelier_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L2/3 IT_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L2/3 IT_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L2/3 IT_3,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L4 IT_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L4 IT_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L5 IT_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L5 IT_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L6 IT Car3_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,L6 IT_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Lamp5_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Lamp5_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Lamp5_Lhx6_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Micro-PVM_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,OPC_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Oligo_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Pax6_1,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Pvalb_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Pvalb_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Sncg_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Sncg_3,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Sst_2,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_1,Sst_3,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Astro_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Chandelier_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L2/3 IT_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L2/3 IT_3,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L4 IT_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L4 IT_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L5 IT_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L5 IT_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L6 IT Car3_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,L6 IT_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Lamp5_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Lamp5_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Lamp5_Lhx6_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Micro-PVM_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,OPC_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Oligo_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Pax6_1,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Pvalb_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Sncg_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Sncg_3,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Sst_2,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_3,Sst_3,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_4,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_5,Sst_6,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Sst_7,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Sst_8,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_5,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_5,Sst_9,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_1,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_2,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_7,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_5,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_6,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_6,Sst_8,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_6,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_1,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Astro_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Chandelier_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L2/3 IT_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L2/3 IT_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L2/3 IT_3,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L4 IT_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L4 IT_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L5 IT_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L5 IT_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,L6 IT Car3_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Lamp5_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Lamp5_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Lamp5_Lhx6_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Micro-PVM_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Oligo_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Pax6_1,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Pvalb_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Pvalb_4,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Sncg_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Sncg_3,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Sst_2,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Sst_3,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Sst_4,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_2,Sst_5,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Astro_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Chandelier_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L2/3 IT_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L2/3 IT_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L2/3 IT_3,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L4 IT_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L4 IT_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L5 IT_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L5 IT_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L6 IT Car3_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,L6 IT_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Lamp5_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Lamp5_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Micro-PVM_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,OPC_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Oligo_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Pax6_1,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Pvalb_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Pvalb_4,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Sncg_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Sncg_3,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Sst_2,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Sst_3,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Sst_4,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_7,Sst_5,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Astro_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Chandelier_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L2/3 IT_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L2/3 IT_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L2/3 IT_3,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L4 IT_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L4 IT_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L5 IT_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L6 IT Car3_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,L6 IT_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Lamp5_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Lamp5_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Lamp5_Lhx6_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Micro-PVM_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,OPC_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Pax6_1,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Pvalb_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Pvalb_4,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sncg_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sncg_3,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sst_2,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sst_3,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sst_4,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_6,Vip_8,Sst_5,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_7,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_7,Sst_8,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_7,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_1,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_2,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_7,Sst_6,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_7,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_8,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_8,Sst_9,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Sst_9,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_1,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_1,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_1,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_2,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_2,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_2,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_3,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_3,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_5,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_5,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_7,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_7,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_7,Sst_6,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_8,Sncg_2,L2/3 IT_3,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_8,Sncg_3,Sst_5,3,3
+mtg_marmoset,mtg_human,Sst_8,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_1,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_1,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_2,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_2,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_3,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_5,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_7,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_7,Sst_6,Vip_2,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_8,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Sst_9,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_2,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_2,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_5,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_7,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_7,Sst_6,Vip_2,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_8,Sst_4,Vip_3,3,3
+mtg_marmoset,mtg_human,Vip_1,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_3,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_5,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_7,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Vip_2,Vip_8,Sst_6,OPC_2,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_5,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_7,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_7,Sst_6,Vip_2,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_8,Sst_4,Pvalb_4,3,3
+mtg_marmoset,mtg_human,Vip_3,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Vip_5,Vip_7,Sst_6,Vip_2,3,3
+mtg_marmoset,mtg_human,Vip_5,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Vip_5,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Vip_5,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Vip_7,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_marmoset,mtg_human,Vip_7,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_marmoset,mtg_human,Vip_7,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_marmoset,mtg_human,Vip_7,Vip_8,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,L2/3 IT_1,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,L2/3 IT_2,Pvalb_2,Astro_1,Sst_3,3,3
+mtg_rhesus,mtg_human,L2/3 IT_2,Pvalb_2,Chandelier_1,Sst_3,3,3
+mtg_rhesus,mtg_human,L2/3 IT_2,Pvalb_2,L2/3 IT_1,Sst_3,3,3
+mtg_rhesus,mtg_human,L2/3 IT_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,L2/3 IT_3,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,L2/3 IT_3,Vip_8,Chandelier_1,Oligo_1,3,3
+mtg_rhesus,mtg_human,L2/3 IT_3,Vip_8,L2/3 IT_1,Oligo_1,3,3
+mtg_rhesus,mtg_human,L2/3 IT_3,Vip_8,L2/3 IT_2,Oligo_1,3,3
+mtg_rhesus,mtg_human,L4 IT_1,OPC_2,Astro_1,Sst_4,3,3
+mtg_rhesus,mtg_human,L4 IT_1,OPC_2,L2/3 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,L4 IT_1,OPC_2,L2/3 IT_3,Sst_4,3,3
+mtg_rhesus,mtg_human,L4 IT_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,L4 IT_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,L4 IT_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,L4 IT_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,L5 IT_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,L5 IT_1,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,L5 IT_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L2/3 IT_1,Sst_7,3,3
+mtg_rhesus,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L2/3 IT_3,Sst_7,3,3
+mtg_rhesus,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L4 IT_1,Sst_7,3,3
+mtg_rhesus,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L4 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,L5 IT_2,Lamp5_Lhx6_1,L5 IT_1,Sst_7,3,3
+mtg_rhesus,mtg_human,L5 IT_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,L5 IT_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,L6 IT Car3_2,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,L6 IT Car3_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,L6 IT Car3_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,Chandelier_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,L2/3 IT_2,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,L2/3 IT_3,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,L4 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,L4 IT_2,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,L5 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Sncg_2,L6 IT Car3_2,Lamp5_1,3,3
+mtg_rhesus,mtg_human,L6 IT_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,Astro_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,Chandelier_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,L2/3 IT_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,L2/3 IT_3,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,L4 IT_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,L5 IT_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,L5 IT_2,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Sst_9,L6 IT Car3_2,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Lamp5_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Lamp5_Lhx6_1,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,Chandelier_1,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L2/3 IT_1,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L2/3 IT_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L2/3 IT_3,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L4 IT_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L5 IT_1,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L5 IT_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,L6 IT_1,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_2,Vip_8,Lamp5_1,Vip_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Micro-PVM_1,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,OPC_2,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Pax6_1,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Pvalb_2,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Pvalb_4,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sncg_2,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sncg_3,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_2,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_4,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,Astro_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,Chandelier_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L2/3 IT_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L4 IT_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L4 IT_2,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L5 IT_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L5 IT_2,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L6 IT Car3_2,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,L6 IT_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_5,Lamp5_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Sst_6,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_2,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_3,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_5,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_7,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Lamp5_Lhx6_1,Vip_8,L5 IT_2,Sst_7,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,OPC_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,Astro_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,Chandelier_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,L2/3 IT_2,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,L2/3 IT_3,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,L4 IT_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,L4 IT_2,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,L6 IT_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,Lamp5_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,Lamp5_2,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Sst_9,Lamp5_Lhx6_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Micro-PVM_1,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,OPC_2,Pax6_1,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,OPC_2,Pvalb_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Pvalb_4,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sncg_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,OPC_2,Sncg_3,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sst_2,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sst_3,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sst_5,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sst_6,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sst_7,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,OPC_2,Vip_1,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,OPC_2,Vip_5,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Vip_7,L4 IT_1,Sst_4,3,3
+mtg_rhesus,mtg_human,OPC_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,OPC_2,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Oligo_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Oligo_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Oligo_1,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Oligo_1,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Oligo_1,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Oligo_1,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Pax6_1,Pvalb_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pax6_1,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Pax6_1,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Pax6_1,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Pax6_1,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Pax6_1,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Pax6_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sncg_2,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sncg_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sncg_3,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_4,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_5,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_6,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_7,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_8,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_9,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_1,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_3,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_5,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_7,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_8,L2/3 IT_2,Sst_3,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Pvalb_2,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Pvalb_4,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Pvalb_4,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Pvalb_4,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sncg_3,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_3,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_4,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_7,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Astro_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Chandelier_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,L2/3 IT_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,L4 IT_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,L5 IT_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,L5 IT_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Lamp5_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Lamp5_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Lamp5_Lhx6_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Micro-PVM_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,OPC_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Oligo_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Pax6_1,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Pvalb_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_8,Pvalb_4,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_9,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_1,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_2,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_7,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Astro_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Chandelier_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L2/3 IT_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L2/3 IT_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L2/3 IT_3,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L4 IT_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L5 IT_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L6 IT Car3_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L6 IT_1,Lamp5_1,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,L6 IT_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Lamp5_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Lamp5_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Micro-PVM_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,OPC_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Pax6_1,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_2,Vip_8,Pvalb_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Astro_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Chandelier_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,L2/3 IT_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,L2/3 IT_2,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,L2/3 IT_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,L5 IT_2,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,L6 IT_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Lamp5_2,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Micro-PVM_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,OPC_2,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Oligo_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Pax6_1,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Pvalb_4,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_8,Sncg_2,Sst_5,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sncg_3,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sncg_3,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sncg_3,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sncg_3,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sncg_3,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sst_2,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_2,Sst_8,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_2,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L2/3 IT_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L4 IT_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L4 IT_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L5 IT_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L5 IT_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L6 IT Car3_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,L6 IT_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Lamp5_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Lamp5_Lhx6_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Micro-PVM_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,OPC_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Oligo_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Pax6_1,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Pvalb_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Pvalb_4,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Sncg_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_2,Sncg_3,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Astro_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Chandelier_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L2/3 IT_3,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L4 IT_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L4 IT_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L5 IT_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L5 IT_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,L6 IT_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Lamp5_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Lamp5_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Lamp5_Lhx6_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Micro-PVM_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,OPC_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Oligo_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Pax6_1,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_2,Vip_8,Sncg_3,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_3,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_3,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_3,Sst_8,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_3,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_3,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_3,Vip_2,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_3,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_3,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sst_3,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sst_3,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sst_3,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_4,Sst_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_4,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Sst_8,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_4,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Astro_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Chandelier_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L2/3 IT_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L2/3 IT_2,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L2/3 IT_3,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L4 IT_2,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L5 IT_2,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L6 IT Car3_2,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,L6 IT_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Lamp5_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Lamp5_Lhx6_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Oligo_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Pax6_1,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Pvalb_2,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Pvalb_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Sncg_3,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Sst_2,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_1,Sst_3,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Astro_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Chandelier_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,L2/3 IT_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,L2/3 IT_3,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,L4 IT_2,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,L5 IT_2,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,L6 IT Car3_2,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,L6 IT_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Lamp5_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Lamp5_Lhx6_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Micro-PVM_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,OPC_2,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Oligo_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Pax6_1,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Sncg_3,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Sst_2,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_3,Sst_3,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sst_4,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_5,Sst_6,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_5,Sst_7,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_5,Sst_8,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_5,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_5,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_2,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_5,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_7,Lamp5_Lhx6_1,Vip_8,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sst_5,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_6,Sst_8,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_6,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_6,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_1,Sst_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Astro_1,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,L2/3 IT_2,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,L2/3 IT_3,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,L4 IT_1,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,L4 IT_2,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,L5 IT_1,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,L6 IT Car3_2,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Lamp5_1,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Lamp5_2,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Micro-PVM_1,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Pax6_1,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sncg_2,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sncg_3,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sst_2,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sst_3,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sst_4,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_2,Sst_5,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Chandelier_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L2/3 IT_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L2/3 IT_2,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L2/3 IT_3,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L4 IT_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L4 IT_2,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L5 IT_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,L6 IT_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Lamp5_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Lamp5_2,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Micro-PVM_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Oligo_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Pax6_1,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Pvalb_2,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Pvalb_4,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Sncg_2,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Sst_2,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_7,Sst_3,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Astro_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Chandelier_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L2/3 IT_2,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L2/3 IT_3,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L4 IT_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L4 IT_2,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L5 IT_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,L6 IT_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Lamp5_2,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Lamp5_Lhx6_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Micro-PVM_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Pax6_1,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Pvalb_2,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Pvalb_4,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Sncg_2,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Sncg_3,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Sst_2,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_6,Vip_8,Sst_4,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_7,Sst_8,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_7,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_7,Vip_1,Sst_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_7,Vip_2,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_7,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_7,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_7,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_8,Sst_9,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_8,Sst_9,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_8,Sst_9,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_1,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_1,Sst_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_2,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_2,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_2,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_2,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_3,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_3,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_5,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_5,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_7,Sncg_2,L2/3 IT_3,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_7,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_7,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_8,Sncg_3,Sst_5,3,3
+mtg_rhesus,mtg_human,Sst_8,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_1,Sst_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_2,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_2,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_2,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_3,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_3,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_5,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_5,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_7,Lamp5_1,Lamp5_Lhx6_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_7,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_7,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_8,Micro-PVM_1,Vip_1,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Sst_9,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_2,Sst_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_2,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_5,Sst_4,Vip_3,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_7,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_1,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_3,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_3,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_3,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_5,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_5,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Chandelier_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,L2/3 IT_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,L2/3 IT_3,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,L4 IT_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,L6 IT Car3_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,L6 IT_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Lamp5_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Lamp5_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Lamp5_Lhx6_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Micro-PVM_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,OPC_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Pax6_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Pvalb_4,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sncg_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sncg_3,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_2,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_2,Lamp5_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_3,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_4,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_5,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_6,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_7,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_8,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Sst_9,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_7,Vip_1,L4 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Vip_2,Vip_8,Sst_6,OPC_2,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_5,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_7,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_7,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_7,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_8,Astro_1,L6 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_8,Sst_4,Pvalb_4,3,3
+mtg_rhesus,mtg_human,Vip_3,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Vip_5,Vip_7,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,Vip_5,Vip_8,Lamp5_2,Vip_7,3,3
+mtg_rhesus,mtg_human,Vip_5,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_5,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Vip_7,Vip_8,L2/3 IT_3,Oligo_1,3,3
+mtg_rhesus,mtg_human,Vip_7,Vip_8,Sncg_2,Sst_8,3,3
+mtg_rhesus,mtg_human,Vip_7,Vip_8,Sst_2,L2/3 IT_1,3,3
+mtg_rhesus,mtg_human,Vip_7,Vip_8,Sst_6,L5 IT_2,3,3
+mtg_rhesus,mtg_human,Vip_7,Vip_8,Sst_6,Vip_2,3,3
+mtg_rhesus,mtg_human,Vip_7,Vip_8,Vip_2,L4 IT_1,3,3
+prostate_mouse,prostate_human,CL:0002340,CL:0002341,CL:0002399,CL:2000059,3,3
+prostate_mouse,prostate_human,CL:0002340,CL:2000059,CL:0002399,CL:0002341,3,3
+prostate_mouse,prostate_human,CL:0002341,CL:2000059,CL:0002399,CL:0002340,3,3
+tabula_lemur,tabula_human,CL:0000576,CL:0000624,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0000624,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0000624,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0000625,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0000625,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0000625,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0000625,CL:0000235,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002062,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002062,CL:0000235,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002062,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002062,CL:0000235,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002063,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002063,CL:0000235,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002063,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002063,CL:0000235,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002144,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002144,CL:0000235,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002144,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002144,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002543,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002543,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000576,CL:0002543,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0000625,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000624,CL:0000625,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0000625,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0000625,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0000625,CL:0000576,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0000625,CL:0000576,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002062,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000624,CL:0002062,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002062,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002062,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002062,CL:0000576,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002062,CL:0000576,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000576,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000576,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002063,CL:0000576,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002144,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000624,CL:0002144,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002144,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002144,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002144,CL:0000576,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0000624,CL:0002144,CL:0000576,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000235,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000235,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000576,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000576,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000576,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000576,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000624,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000624,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002062,CL:0000624,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000235,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000235,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000576,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000576,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000576,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000576,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000624,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000624,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000624,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002063,CL:0000624,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000235,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000576,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000576,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000576,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000576,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000624,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000624,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002144,CL:0000624,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002543,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0000625,CL:0002543,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002543,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002543,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002543,CL:0000576,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0000625,CL:0002543,CL:0000576,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000235,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000235,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000235,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000576,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000576,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000576,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000576,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000624,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000624,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000624,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000624,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000625,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000625,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000625,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002063,CL:0000625,CL:0002144,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000235,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000235,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000576,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000576,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000576,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000576,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000624,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000624,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000624,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000625,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000625,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000625,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002144,CL:0000625,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000576,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000576,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000576,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000625,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000625,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000625,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002062,CL:0002543,CL:0000625,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000235,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000235,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000235,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000235,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000576,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000576,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000576,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000576,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000624,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000624,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000624,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000624,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000625,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000625,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000625,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0000625,CL:0002062,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0002062,CL:0000235,4,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0002062,CL:0000576,4,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0002062,CL:0000624,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002144,CL:0002062,CL:0000625,4,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000235,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000576,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000576,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000625,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000625,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0000625,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0002062,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0002062,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0002062,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002063,CL:0002543,CL:0002062,CL:0002144,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000235,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000235,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000235,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000576,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000576,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000576,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000625,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000625,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0000625,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002062,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002062,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002062,CL:0000625,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002062,CL:0002063,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002063,CL:0000235,3,4
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002063,CL:0000576,3,3
+tabula_lemur,tabula_human,CL:0002144,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_lemur,travaglini_human,CL:0000235,CL:0000583,CL:0000057,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000235,CL:0000583,CL:0000057,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0000235,CL:0002062,CL:0000057,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0000235,CL:0002063,CL:0000057,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000235,CL:0002063,CL:0000057,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0000235,CL:0002144,CL:0000057,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002062,CL:0000057,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002062,CL:0000057,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002062,CL:0000235,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002062,CL:0000235,CL:0002144,4,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002063,CL:0000057,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002063,CL:0000057,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002063,CL:0000057,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002063,CL:0000235,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002063,CL:0000235,CL:0002144,4,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002144,CL:0000057,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002144,CL:0000057,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002144,CL:0000235,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002144,CL:0000235,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002543,CL:0000235,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0000583,CL:0002543,CL:0000235,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002063,CL:0000057,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002063,CL:0000057,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002063,CL:0000235,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002063,CL:0000235,CL:0002144,4,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002063,CL:0000583,CL:0000235,4,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002063,CL:0000583,CL:0002144,4,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002144,CL:0000057,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002144,CL:0000235,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002144,CL:0000235,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002144,CL:0000583,CL:0000235,4,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002144,CL:0000583,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002543,CL:0000235,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002543,CL:0000235,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002543,CL:0000235,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002543,CL:0000583,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002543,CL:0000583,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002062,CL:0002543,CL:0000583,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0000057,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0000057,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0000235,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0000235,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0000583,CL:0000235,4,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0000583,CL:0002062,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0002062,CL:0000235,4,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002144,CL:0002062,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0000235,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0000235,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0000583,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0000583,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0002062,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0002062,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002063,CL:0002543,CL:0002062,CL:0002144,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0000235,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0000235,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0000583,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0000583,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0002062,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0002062,CL:0000583,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0002062,CL:0002063,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0002063,CL:0000235,3,3
+tabula_lemur,travaglini_human,CL:0002144,CL:0002543,CL:0002063,CL:0000583,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000623,CL:0000767,CL:0000860,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000623,CL:0000767,CL:0002543,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000623,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000623,CL:0002063,CL:0000860,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000623,CL:0002063,CL:0002543,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000624,CL:0000767,CL:0002598,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000624,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000624,CL:0002063,CL:0002598,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000860,CL:0000767,CL:0000623,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000860,CL:0002063,CL:0000623,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000860,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0000875,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0002393,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0002503,CL:0000767,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0002503,CL:0000767,CL:0000860,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0002503,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0002543,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000236,CL:0002598,CL:0002063,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000236,CL:0000860,11,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000236,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000236,CL:0002598,11,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000767,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0000767,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000624,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0000236,CL:0000860,12,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0000236,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0000767,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000625,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000814,CL:0000236,CL:0000860,8,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000814,CL:0000236,CL:0002543,6,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000860,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000860,CL:0000236,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000860,CL:0000767,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000860,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000860,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0000236,CL:0000860,13,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0000236,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0000767,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0000875,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002393,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0002393,CL:0000236,CL:0000860,10,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002393,CL:0000236,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002393,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002393,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002393,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000236,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000236,CL:0000625,5,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000236,CL:0000860,6,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000236,CL:0002543,5,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000767,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0000767,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002503,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0000236,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0000236,CL:0000860,9,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002543,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0000236,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0000236,CL:0000860,13,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0000236,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0000767,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0002063,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000623,CL:0002598,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000236,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000623,CL:0000860,10,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000623,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0000767,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000625,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000236,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000236,CL:0002598,6,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000623,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000623,CL:0000860,6,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000623,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000623,CL:0002543,6,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000814,CL:0000623,CL:0002598,6,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000236,CL:0000623,10,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000236,CL:0002598,11,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000623,CL:0002598,11,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000767,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0000767,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000860,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000236,CL:0002598,11,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000623,CL:0000860,11,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000623,CL:0002598,11,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0000767,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0000875,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0000236,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0000623,CL:0000860,9,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0000623,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0000623,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002393,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000236,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000236,CL:0002598,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000623,CL:0000625,5,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000623,CL:0000860,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000623,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000623,CL:0002543,5,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000623,CL:0002598,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000767,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000767,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0000814,CL:0002393,3,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002503,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000236,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000236,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000623,CL:0000860,9,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000623,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000623,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0000767,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002543,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002598,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002598,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000624,CL:0002598,CL:0000623,CL:0000860,11,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002598,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002598,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000624,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000814,CL:0000623,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000814,CL:0000623,CL:0000860,8,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000814,CL:0000623,CL:0002543,6,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000814,CL:0000624,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000814,CL:0000624,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000814,CL:0000624,CL:0002598,6,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0000236,CL:0000623,11,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0000624,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0000624,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0000624,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0000767,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000860,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0000623,CL:0000860,12,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0000624,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0000624,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0000624,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000625,CL:0000875,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002393,CL:0000623,CL:0000860,10,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002393,CL:0000623,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002393,CL:0000624,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000236,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000623,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000623,CL:0000860,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000623,CL:0002543,5,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000624,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000624,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002503,CL:0000624,CL:0002598,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0000623,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0000623,CL:0000860,9,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0000624,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0000624,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000625,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000625,CL:0002598,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002598,CL:0000623,CL:0000860,12,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002598,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002598,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000625,CL:0002598,CL:0000624,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000236,CL:0000623,7,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000623,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000623,CL:0002543,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000624,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000624,CL:0000623,5,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000624,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000624,CL:0002598,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000625,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000860,CL:0000625,CL:0000623,7,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000623,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000623,CL:0000860,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000623,CL:0002543,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000624,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000624,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000624,CL:0002598,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000625,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0000875,CL:0000625,CL:0000623,7,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002393,CL:0000623,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002393,CL:0000623,CL:0000860,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002393,CL:0000623,CL:0002543,5,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002393,CL:0000624,CL:0000236,5,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002393,CL:0000624,CL:0002598,5,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002393,CL:0000625,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000236,CL:0000624,3,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000236,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000623,CL:0000236,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000623,CL:0000624,3,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000623,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000623,CL:0000860,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000623,CL:0002543,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000624,CL:0000236,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000624,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000624,CL:0002598,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000625,CL:0000236,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002503,CL:0000625,CL:0000624,3,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000236,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000623,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000623,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000623,CL:0000860,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000624,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000624,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000624,CL:0002598,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000625,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002543,CL:0000625,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000623,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000623,CL:0000860,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000623,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000623,CL:0002543,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000624,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000624,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000625,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000814,CL:0002598,CL:0000625,CL:0002393,4,3
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000236,CL:0000623,12,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000624,CL:0000623,10,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000624,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000624,CL:0002598,11,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000625,CL:0000623,11,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000767,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000814,CL:0000236,10,3
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0000814,CL:0000623,9,3
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0000875,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000236,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000623,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000623,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000624,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000624,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000625,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000625,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000814,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000814,CL:0000623,7,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0000814,CL:0002598,8,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002393,CL:0002063,CL:0002598,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000236,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000236,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000623,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000623,CL:0000625,5,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000623,CL:0002543,5,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000624,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000624,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000624,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000624,CL:0002598,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000625,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000625,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000625,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000767,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000767,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000814,CL:0000236,5,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000814,CL:0000623,5,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000814,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0000814,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002503,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000236,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000623,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000624,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000624,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000624,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000625,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000767,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000814,CL:0000236,7,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0000814,CL:0000623,6,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000236,CL:0000623,12,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000624,CL:0000623,10,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000624,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000625,CL:0000623,11,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000625,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000767,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000814,CL:0000236,10,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0000814,CL:0000623,9,3
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0002063,CL:0000623,3,4
+tabula_mouse,tabula_human,CL:0000860,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000623,CL:0000860,10,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000623,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000624,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000625,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000814,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000860,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0000860,CL:0002598,10,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002393,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000236,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000623,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000623,CL:0000625,5,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000623,CL:0000860,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000623,CL:0002543,5,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000624,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000624,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000624,CL:0002598,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000625,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000625,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000625,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000767,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000814,CL:0000236,5,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000814,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000814,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000860,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000860,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0000860,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002503,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000623,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000623,CL:0000860,9,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000624,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000624,CL:0002598,9,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000625,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000814,CL:0000236,7,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000814,CL:0000624,5,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0000860,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000236,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000623,CL:0000860,13,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000623,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000623,CL:0002543,7,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000624,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000625,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000814,CL:0000236,10,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000814,CL:0002393,6,3
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000860,CL:0000623,12,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0000860,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0000875,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000236,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000623,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000623,CL:0000860,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000623,CL:0002543,4,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000624,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000624,CL:0002598,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000625,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000625,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000814,CL:0000236,4,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000814,CL:0000624,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000814,CL:0000625,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000860,CL:0000623,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000860,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000860,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000875,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0000875,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002503,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000236,CL:0000624,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000623,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000623,CL:0000624,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000623,CL:0000860,8,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000624,CL:0002598,8,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000625,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000625,CL:0000624,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000814,CL:0000236,6,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000814,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000860,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000860,CL:0000623,7,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000860,CL:0000624,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000875,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0000875,CL:0000624,5,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000623,CL:0000860,10,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000623,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000624,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000814,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000814,CL:0002543,5,3
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000860,CL:0000623,9,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000860,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0000875,CL:0002543,6,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002393,CL:0002598,CL:0002063,CL:0002543,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000236,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000623,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000623,CL:0000625,5,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000623,CL:0000860,6,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000624,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000624,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000624,CL:0002598,6,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000625,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000625,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000767,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000767,CL:0000860,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000814,CL:0000236,5,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000814,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000814,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000860,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000860,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000860,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000875,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0000875,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0002393,CL:0000236,5,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0002393,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002543,CL:0002393,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000236,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000236,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000623,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000623,CL:0000625,5,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000623,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000623,CL:0000860,6,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000623,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000623,CL:0002543,5,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000624,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000624,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000625,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000625,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000625,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000767,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000814,CL:0000236,5,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000814,CL:0000624,4,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000814,CL:0000625,4,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000860,CL:0000623,6,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000860,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000860,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000875,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000875,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0000875,CL:0002393,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0002393,CL:0000624,3,4
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0002393,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002503,CL:0002598,CL:0002393,CL:0002543,4,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000236,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000236,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000623,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000623,CL:0000814,4,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000623,CL:0000860,9,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000623,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000624,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000625,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000625,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000767,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000814,CL:0000236,7,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000814,CL:0000624,5,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000860,CL:0000623,8,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000860,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000860,CL:0002393,6,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000875,CL:0000624,6,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0000875,CL:0002393,5,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002063,CL:0000236,3,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002063,CL:0000625,3,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002393,CL:0000236,8,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002393,CL:0000624,5,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002503,CL:0000624,4,4
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002503,CL:0000814,3,3
+tabula_mouse,tabula_human,CL:0002543,CL:0002598,CL:0002503,CL:0002393,4,4
+tabula_mouse,travaglini_human,CL:0000236,CL:0000583,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000583,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000583,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000583,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000583,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000623,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000623,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000623,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000623,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000623,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000860,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000860,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000860,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000860,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000860,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000875,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000875,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000875,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000875,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0000875,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002543,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002543,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002543,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002543,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002543,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002598,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002598,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002598,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002598,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000236,CL:0002598,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0000236,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0000236,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0000236,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000623,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0000236,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0000236,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0000236,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000860,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0000236,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0000236,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0000236,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0000875,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0000236,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0000236,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0000236,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0000236,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002543,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0000236,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0000236,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0000236,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000583,CL:0002598,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000236,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000236,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000236,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000583,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000583,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000583,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0000583,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000860,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000236,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000236,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000236,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000583,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000583,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000583,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0000583,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0000875,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000236,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000236,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000236,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000236,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000583,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000583,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000583,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0000583,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002543,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000236,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000236,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000236,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000583,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000583,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000583,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0000583,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000623,CL:0002598,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000236,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000236,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000236,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000583,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000583,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000583,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000583,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000623,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000623,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000623,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0000623,CL:0002598,13,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0000875,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000236,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000236,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000236,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000236,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000583,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000583,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000583,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000583,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000623,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000623,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000623,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0000623,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002543,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000236,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000236,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000236,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000583,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000583,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000583,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000583,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000623,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000623,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000623,CL:0000875,13,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0000623,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0002063,CL:0000875,3,3
+tabula_mouse,travaglini_human,CL:0000860,CL:0002598,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000236,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000236,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000236,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000236,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000583,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000583,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000583,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000583,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000623,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000623,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000623,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000623,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000860,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000860,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000860,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0000860,CL:0002598,9,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002543,CL:0002063,CL:0002598,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000236,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000236,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000236,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000236,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000583,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000583,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000583,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000583,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000623,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000623,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000623,CL:0000860,13,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000623,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000860,CL:0000236,12,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000860,CL:0000583,11,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000860,CL:0000623,12,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0000860,CL:0002543,7,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0000875,CL:0002598,CL:0002063,CL:0002543,3,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000236,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000236,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000236,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000236,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000583,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000583,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000583,CL:0000860,10,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000583,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000623,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000623,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000623,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000623,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000860,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000860,CL:0000583,10,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000860,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000860,CL:0000875,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000875,CL:0000236,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000875,CL:0000583,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000875,CL:0000623,8,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0000875,CL:0000860,9,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0002063,CL:0000236,3,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0002063,CL:0000583,3,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0002063,CL:0000623,3,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0002063,CL:0000860,3,3
+tabula_mouse,travaglini_human,CL:0002543,CL:0002598,CL:0002063,CL:0000875,3,3
