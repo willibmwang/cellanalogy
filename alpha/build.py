@@ -207,7 +207,7 @@ def build(root, version, names, limit=512):
     with tempfile.TemporaryDirectory(dir=root, prefix=".building-") as tmp:
         work = Path(tmp) / version
         work.mkdir()
-        atlas, index = work / "omnigenobench_alpha.h5ad", work / "episodes.jsonl"
+        atlas, index = work / "cellanalogy_alpha.h5ad", work / "episodes.jsonl"
         data.write_h5ad(atlas, compression="gzip", compression_opts=1)
         with index.open("w") as f:
             for t in tasks:

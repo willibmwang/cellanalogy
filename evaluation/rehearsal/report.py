@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ..protocol import release_id
+
 
 def report(paths, blind, paired, output):
     output.mkdir(exist_ok=True, parents=True)
@@ -21,7 +23,7 @@ def report(paths, blind, paired, output):
         series = frame.pivot(index="task", columns="probes", values="choice")
         if reference is None:
             reference = series.index
-            release = manifest["manifest_sha256"]
+            release = release_id(manifest)
             control = pd.read_csv(blind / "private.csv.gz").set_index("task").sort_index()
             start = frame[frame.probes == 1].set_index("task").sort_index()
             stop = frame[frame.probes == 8].set_index("task").sort_index()
@@ -36,7 +38,7 @@ def report(paths, blind, paired, output):
                 )
             ):
                 raise ValueError("Unmatched no-feedback run")
-        if not reference.equals(series.index) or manifest["manifest_sha256"] != release:
+        if not reference.equals(series.index) or release_id(manifest) != release:
             raise ValueError("Different episodes or release")
         summaries = pd.read_csv(path / "curve.csv").set_index("probes")
         for i, k in enumerate([1, 2, 4, 8]):

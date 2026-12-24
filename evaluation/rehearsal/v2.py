@@ -10,7 +10,7 @@ from time import monotonic
 from alpha.build import checksum
 from alpha.episodes import MIN_DONORS, SEED
 from alpha.export import Reader
-from ..protocol import Case, Episode, digest, direction, encode
+from ..protocol import Case, Episode, digest, direction, encode, release_id
 from ..runner import AdapterError, call, snapshot, source_hashes
 from .practice import BUDGET, CONDITIONS, QUERY_WEIGHT, decide, play
 from .study import sample
@@ -149,7 +149,7 @@ def verified(reader, path, cfg):
         or cfg["budget"] != BUDGET
         or cfg["query_weight"] != QUERY_WEIGHT
         or cfg["failures"]
-        or snapshot(reader)["manifest_sha256"] != cfg["manifest_sha256"]
+        or release_id(snapshot(reader)) != release_id(cfg)
         or checksum(log) != cfg["choices_sha256"]
     ):
         raise ValueError("Incomplete study or changed release, configuration or choices")

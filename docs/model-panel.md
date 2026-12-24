@@ -1,4 +1,4 @@
-# A 50-model panel for OmniGenoBench
+# A 50-model panel for CellAnalogy
 
 **Recommendation for the January study** · Start with GPT-6.3 Astra, Claude Opus 5.6 and Gemini Carbon. They exercise the three existing API adapters. Then give 50 models the same 101 direct tasks and reserve deeper testing for 12 prespecified models, one per developer. The panel includes flagship reasoning systems and smaller models to test whether higher cost helps transfer. These are candidates, with no live benchmark results yet.
 

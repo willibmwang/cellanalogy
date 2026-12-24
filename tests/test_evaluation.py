@@ -17,7 +17,7 @@ except ImportError:
 if ad is not None:
     from alpha.build import build
     from alpha.export import Reader
-    from evaluation.protocol import assignments, Episode, reserve_rows
+    from evaluation.protocol import assignments, digest, Episode, release_id, reserve_rows
     from evaluation.runner import attempt, collect, AdapterError
     from evaluation.scoring import aggregate, evaluate, score_run
     from evaluation.targets import eligible_pairs, target_score
@@ -25,6 +25,17 @@ if ad is not None:
 
 @unittest.skipIf(ad is None, "Install alpha/requirements.txt first")
 class EvaluationTests(unittest.TestCase):
+    def test_alpha_003_rename_preserves_only_the_verified_release_identity(self):
+        path = Path(__file__).resolve().parents[1] / "alpha/releases/alpha-003.json"
+        card = json.loads(path.read_bytes())
+        original = "e83b55531a375693eef932b751a7e2b26a44cc5ba31f8fa8218991cb442c3f79"
+        self.assertIn("cellanalogy_alpha.h5ad", card["files"])
+        self.assertEqual(release_id({"manifest_sha256": digest(card)}), original)
+        card["files"]["episodes.jsonl"] = "0" * 64
+        changed = digest(card)
+        self.assertNotEqual(changed, original)
+        self.assertEqual(release_id({"manifest_sha256": changed}), changed)
+
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()

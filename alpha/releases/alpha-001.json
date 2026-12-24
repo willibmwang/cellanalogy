@@ -32,7 +32,7 @@
   "cells": 5099,
   "reserved_cells": 560,
   "files": {
-    "omnigenobench_alpha.h5ad": "20603b7e12f4447c2ca98dd6609daa2d202dd4030b394cd6ba6525aa44aab192",
+    "cellanalogy_alpha.h5ad": "20603b7e12f4447c2ca98dd6609daa2d202dd4030b394cd6ba6525aa44aab192",
     "episodes.jsonl": "ab02d44a747e861ebe29b900a39f422de50a446716ab9f3b8a07cf42d9f563f2"
   },
   "episodes": 590,

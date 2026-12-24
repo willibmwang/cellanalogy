@@ -11,7 +11,7 @@ import pandas as pd
 from alpha.build import checksum
 from alpha.episodes import MIN_DONORS
 from alpha.export import Reader
-from .protocol import Case, Episode, digest, direction
+from .protocol import Case, Episode, digest, direction, release_id
 from .metrics import validate
 from .mmd import bandwidth, mmd2
 from .runner import snapshot
@@ -106,7 +106,7 @@ def score_targets(path, root=None):
     ):
         raise ValueError("Predictions or configuration changed after grading")
     reader = Reader(root) if root else Reader()
-    if manifest["manifest_sha256"] != snapshot(reader)["manifest_sha256"]:
+    if release_id(manifest) != release_id(snapshot(reader)):
         raise ValueError("Wrong data version")
     frame = pd.DataFrame(target_rows(reader, manifest, predictions))
     if frame.empty:

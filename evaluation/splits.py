@@ -10,7 +10,7 @@ import pandas as pd
 from alpha.coverage import donor_key
 from alpha.episodes import SEED, MIN_DONORS
 from alpha.export import Reader
-from .protocol import digest, direction
+from .protocol import digest, direction, release_id
 from .runner import snapshot
 from .calibration import template, pools, eligible
 
@@ -94,7 +94,7 @@ def write_folds(reader, path):
             continue
         for phase, selection in parts.items():
             ids = [t["id"] for t in selection]
-            sha = digest([meta["manifest_sha256"], ids])
+            sha = digest([release_id(meta), ids])
             rows.append(
                 dict(
                     fold=fold,

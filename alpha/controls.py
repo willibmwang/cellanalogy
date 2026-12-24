@@ -38,7 +38,7 @@ def matched(tasks, donors):
 
 
 def export(path):
-    data = ad.read_h5ad(path / "omnigenobench_alpha.h5ad", backed="r")
+    data = ad.read_h5ad(path / "cellanalogy_alpha.h5ad", backed="r")
     try:
         with (path / "episodes.jsonl").open() as f:
             rows = list(matched(map(json.loads, f), data.obs.donor.tolist()))

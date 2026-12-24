@@ -13,7 +13,7 @@ from alpha.export import Reader
 from .calibration import draw_indices, eligible, MARGIN, pools, template
 from .mmd import bandwidth, estimates, mmd2, real_redraws
 from .metrics import energy, metrics, validate
-from .protocol import assignments, digest, direction, Episode, reserve_rows
+from .protocol import assignments, digest, direction, Episode, reserve_rows, release_id
 from .runner import snapshot, source_hashes
 from .worker import predict
 
@@ -201,7 +201,7 @@ def score_run(path, root=None):
     if checksum(predictions) != manifest["predictions_sha256"]:
         raise ValueError("Prediction log changed")
     reader = Reader(root) if root else Reader()
-    if manifest["manifest_sha256"] != snapshot(reader)["manifest_sha256"]:
+    if release_id(manifest) != release_id(snapshot(reader)):
         raise ValueError("Dataset changed. Use the recorded version.")
     with gzip.open(predictions, "rt") as stream:
         frame = pd.DataFrame(grade(reader, manifest, stream))

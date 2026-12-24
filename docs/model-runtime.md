@@ -17,7 +17,7 @@ These spans compare two published speed scenarios. They are not confidence inter
 
 ## Calculation
 
-Use the medium-effort end-to-end rate from Artificial Analysis in the first scenario. In the second, use first-token latency plus output time at the first-party median rates in [i10X's December 23 endpoint audit](https://i10x.ai/news/claude-opus-5-6-speed-latency-vs-5-5-cloud-hosts). That audit used a 30-minute window. Neither measurement used OmniGenoBench prompts.
+Use the medium-effort end-to-end rate from Artificial Analysis in the first scenario. In the second, use first-token latency plus output time at the first-party median rates in [i10X's December 23 endpoint audit](https://i10x.ai/news/claude-opus-5-6-speed-latency-vs-5-5-cloud-hosts). That audit used a 30-minute window. Neither measurement used CellAnalogy prompts.
 
 | Model and end-to-end source | End-to-end tokens/s | Streaming tokens/s | First token (s) |
 |---|---:|---:|---:|

@@ -24,7 +24,7 @@ def guard_development(current, obs):
     """Prevent later alpha builds from consuming any reserved Tabula donor."""
     folder = current / DESTINATION
     card = json.loads((folder / "manifest.json").read_text())
-    path = folder / "omnigenobench_alpha.h5ad"
+    path = folder / "cellanalogy_alpha.h5ad"
     require(checksum(path) == card["files"][path.name], "Changed confirmation matrix")
     held = read_obs(path)
     for slug, name in NAMES.items():
@@ -57,7 +57,7 @@ def install(root):
         check(work)
         require(card["directions"] == audit["screen"]["directions"], "Audit and release differ")
         directory = work / "combined"
-        matrix = directory / "omnigenobench_alpha.h5ad"
+        matrix = directory / "cellanalogy_alpha.h5ad"
         index = directory / "episodes.jsonl"
         # A distinct ID namespace avoids collisions when auditing both partitions.
         rows = [json.loads(s) for s in index.read_text().splitlines()]
@@ -89,7 +89,7 @@ def verify_lock(root):
     card = json.loads((path / "manifest.json").read_text())
     require(card["status"] == "sealed" and card["partition"] == DESTINATION, "Wrong partition")
     require(card["development_sha256"] == checksum(current / "manifest.json"), "Development changed")
-    require(set(card["files"]) == {"omnigenobench_alpha.h5ad", "episodes.jsonl"}, "Unexpected artifacts")
+    require(set(card["files"]) == {"cellanalogy_alpha.h5ad", "episodes.jsonl"}, "Unexpected artifacts")
     for name, h in card["files"].items():
         require(checksum(path / name) == h, "Sealed partition changed")
     inputs = root / "staging/confirmation_spleen/manifest.json"

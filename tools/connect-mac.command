@@ -15,7 +15,7 @@ SECURITY = "/usr/bin/security"
 
 
 def item(provider):
-    return ["-a", "OmniGenoBench", "-s", "OmniGenoBench." + provider]
+    return ["-a", "CellAnalogy", "-s", "CellAnalogy." + provider]
 
 
 def read_key(provider):
@@ -41,7 +41,7 @@ def setup():
     if not sys.stdin.isatty():
         sys.exit("Open this file in Terminal to enter keys privately.")
     warnings.simplefilter("error", getpass.GetPassWarning)
-    print("OmniGenoBench  •  Save or replace keys in macOS Keychain")
+    print("CellAnalogy  •  Save or replace keys in macOS Keychain")
     print("Paste one key at a time. Input is hidden. Return with no key skips that provider.")
     for provider, name in PROVIDERS.items():
         while True:

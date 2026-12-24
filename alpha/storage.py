@@ -38,7 +38,7 @@ def publish(work, current):
         work.rename(current)
         return
     # Leave unrelated organizer files in place. These paths belong to the builder.
-    names = ["omnigenobench_alpha.h5ad", "episodes.jsonl", "model_inputs", "metadata", "manifest.json"]
+    names = ["cellanalogy_alpha.h5ad", "episodes.jsonl", "model_inputs", "metadata", "manifest.json"]
     with tempfile.TemporaryDirectory(dir=current.parent, prefix=".previous-") as tmp:
         previous = Path(tmp)
         installed = []

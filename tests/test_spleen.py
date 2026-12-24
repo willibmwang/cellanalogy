@@ -50,7 +50,7 @@ class SpleenTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "confirmation"
             path.mkdir()
-            filename = "omnigenobench_alpha.h5ad"
+            filename = "cellanalogy_alpha.h5ad"
             (path / filename).write_bytes(b"matrix")
             (path / "manifest.json").write_text(
                 json.dumps({"files": {filename: spleen.checksum(path / filename)}})

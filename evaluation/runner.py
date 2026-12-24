@@ -29,7 +29,7 @@ def snapshot(reader):
     card = json.loads((reader.path / "manifest.json").read_text())
     if card["model_features"] != 64 or reader.data.uns["release"] != card["version"]:
         raise ValueError("Expected a verified 64-feature alpha")
-    for fname in ("omnigenobench_alpha.h5ad", "episodes.jsonl"):
+    for fname in ("cellanalogy_alpha.h5ad", "episodes.jsonl"):
         if checksum(reader.path / fname) != card["files"][fname]:
             raise ValueError(f"Release mismatch for {fname}")
     return {"release": card["version"], "manifest_sha256": digest(card)}

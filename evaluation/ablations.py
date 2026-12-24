@@ -7,6 +7,7 @@ from alpha.export import Reader
 from pathlib import Path
 import pandas as pd
 from alpha.episodes import SEED
+from .protocol import release_id
 from .runner import collect, snapshot
 from .scoring import score_run
 
@@ -39,7 +40,7 @@ def run(path, suite):
                 card["config"] != expected
                 or card["models"] != [params.get("method", "poisson-abc")]
                 or card.get("protocol") != "mmd-v1"
-                or card["manifest_sha256"] != release["manifest_sha256"]
+                or release_id(card) != release_id(release)
                 or checksum(folder / "scores.csv.gz") != card["scores_sha256"]
             ):
                 raise ValueError("Cached release, configuration or score mismatch")

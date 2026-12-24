@@ -1,4 +1,4 @@
-# OmniGenoBench
+# CellAnalogy
 
 **Can a model use a few anchor populations to generate the missing cells of a particular donor across species and assays?**
 
@@ -6,7 +6,7 @@
 
 The strongest of five local baselines by raw MMD² ignored the requested cell type. Resampling the receiver anchors scored 0.3406 on the **7,894 animal-to-human episodes** eligible for a paired real-cell comparison. Another eight real cells scored 0.0658. No baseline established the 10% margin. Changing the query while holding both anchors constant reveals whether a model actually follows the requested type.
 
-OmniGenoBench tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. [Five local baselines](evaluation/results/mmd/README.md) have been scored. Frontier models have yet to be evaluated.
+CellAnalogy tests conditional generation across species and measurement modalities. The [measured development alpha](alpha/README.md) contains **49,837 cells and nuclei** across lung, cortex, bone marrow, adipose tissue and prostate. It provides **24,190 tasks in 24 directions**. The same 554 source, receiver donor and target-type groups recur in many tasks. [Five local baselines](evaluation/results/mmd/README.md) have been scored. Frontier models have yet to be evaluated.
 
 The [benchmark assessment](alpha/metadata/README.md) reports **62 study donors and 79 cell-type labels**, including **54 targets**. For cross-species transfers into humans, 26 people supply 216 donor and target groups. The organizer has reserved another **2,429 spleen cells from three humans and three mice** from the same atlas studies, disjoint from development. Those 72 episodes remain unscored.
 

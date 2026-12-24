@@ -15,7 +15,7 @@ from .episodes import QUOTAS
 class Reader:
     def __init__(self, release=ROOT / "combined"):
         self.path = Path(release).resolve()
-        self.data = ad.read_h5ad(self.path / "omnigenobench_alpha.h5ad")
+        self.data = ad.read_h5ad(self.path / "cellanalogy_alpha.h5ad")
         self.sources = {}
         self.cached = lru_cache(maxsize=128)(self._panel)
         for name in self.data.obs.source.unique():

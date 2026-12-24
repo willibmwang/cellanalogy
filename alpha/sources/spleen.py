@@ -70,7 +70,7 @@ def development(root):
     release = json.loads(ALPHA.read_text())
     combined = root / "combined"
     require(json.loads((combined / "manifest.json").read_text()) == release, "Re-audit changed alpha")
-    path = combined / "omnigenobench_alpha.h5ad"
+    path = combined / "cellanalogy_alpha.h5ad"
     require(checksum(path) == release["files"][path.name], "Development matrix changed")
     obs = read_obs(path)
     return {

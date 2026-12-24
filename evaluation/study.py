@@ -11,6 +11,7 @@ from alpha.controls import matched
 from alpha.export import Reader
 from .analysis import endpoints, read_scores, task_means, summarize
 from .splits import write_folds
+from .protocol import release_id
 from .runner import snapshot
 from .percentage import summarize as tolerance_score
 from .calibration import pools, eligible, template
@@ -100,7 +101,7 @@ def report(root, out):
     controls = root / "ablations"
     card = json.loads((controls / "ablation.json").read_text())
     if (
-        card["manifest_sha256"] != data["manifest_sha256"]
+        release_id(card) != release_id(data)
         or card["suite"] != "balanced"
         or checksum(controls / "controls.csv") != card["controls_sha256"]
         or checksum(controls / "by_seed.csv") != card["seed_table_sha256"]
@@ -111,7 +112,7 @@ def report(root, out):
     for path, kind in [(full, "full"), (donor, "donor")]:
         manifest = json.loads((path / "grading.json").read_text())
         if (
-            manifest["manifest_sha256"] != data["manifest_sha256"]
+            release_id(manifest) != release_id(data)
             or manifest["protocol"] != "mmd-v1"
             or manifest["config"]["suite"] != kind
             or manifest["scores_sha256"] != checksum(path / "scores.csv.gz")

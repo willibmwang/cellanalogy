@@ -1,4 +1,4 @@
-"""OmniGenoBench development data and isolated model inputs."""
+"""CellAnalogy development data and isolated model inputs."""
 
 from pathlib import Path
 

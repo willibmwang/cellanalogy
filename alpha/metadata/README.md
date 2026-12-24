@@ -1,4 +1,4 @@
-# How much does OmniGenoBench test?
+# How much does CellAnalogy test?
 
 **Alpha-003 supports a pilot of cross-species and cross-modality generation.** It can test whether predictions change appropriately when we change one part of the input. The current data cannot establish performance on unseen people. All observations are development data and we have already inspected the reference distributions.
 
@@ -41,7 +41,7 @@ Use [cases()](../donor_controls.py) to construct these inputs. The original epis
 
 ## Lessons from related benchmarks
 
-| Benchmark | What it measures | Design choice for OmniGenoBench |
+| Benchmark | What it measures | Design choice for CellAnalogy |
 |---|---|---|
 | [DrugDiscoveryBench](https://github.com/scaleapi/DrugDiscoveryBench), Akyürek et al., Figure 2 and Table 1 | 82 expert-authored tasks across seven capabilities, with 920 rubric criteria, second review, solvability checks and independent quality control | Have a second reviewer check each task family, annotation mapping and scoring rule. An authored workflow and a donor resampling are different units. |
 | [Stack preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC12803207/), Figure 3G | Tests donor-specific prediction with disjoint prompt and query types across four human atlases | Closest precedent. Compare with DonorMean, a simple shift learned from shared types. Test what cross-species examples add beyond the receiver context. |

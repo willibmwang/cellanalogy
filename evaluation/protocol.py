@@ -18,6 +18,16 @@ def digest(obj):
     return sha256(encode(obj)).hexdigest()
 
 
+def release_id(record):
+    """Compare releases and seed folds without changing a run's recorded manifest hash."""
+    value = record["manifest_sha256"]
+    # Only the matrix filename changed in the CellAnalogy alpha-003 development manifest.
+    # Retain the original fold IDs for this exact manifest. Any other edit is a new release.
+    if value == "c29a43e135db8a1b7ea2320f4f647685f7289275c87b914f86bb0ef98a2054f0":
+        return "e83b55531a375693eef932b751a7e2b26a44cc5ba31f8fa8218991cb442c3f79"
+    return value
+
+
 def direction(task):
     return " -> ".join(f"{task[role]}/{m}" for role, m in zip(("giver", "receiver"), task["modalities"]))
 

@@ -1,4 +1,4 @@
-# OmniGenoBench study decisions
+# CellAnalogy study decisions
 
 **Primary question** — With three cross-domain anchor populations, can a frozen model generate the distribution of a fourth population in a particular receiver? Start with animal-to-human translation by tissue and cohort. Test RNA, protein and accessibility separately. The model’s job in a discovery workflow is to propose a missing measurement. An organizer compares it with measured cells. A low error from copying B is a warning that a plausible prediction need not convey information about C.
 

@@ -64,7 +64,7 @@ The data folder is a sibling of the repository. `datasets/combined` is one persi
 | `sources/<family>/` | Public inputs or cached ranges, checksums and provenance.json |
 | `staging/*.h5ad` | Thirteen sampled tables with 63,064 rows before task eligibility |
 | `combined/metadata/` | Counts by source, cell type and donor, plus the benchmark coverage summary |
-| `combined/omnigenobench_alpha.h5ad` | Organizer data with all eligible donor and type groups |
+| `combined/cellanalogy_alpha.h5ad` | Organizer data with all eligible donor and type groups |
 | `combined/episodes.jsonl` | Trusted task definitions with zero-based A/B/C/D row indices |
 | `combined/model_inputs/inputs.jsonl.gz` | All worker payloads in task order |
 | `combined/model_inputs/examples/` | One ready-to-read JSON per direction |

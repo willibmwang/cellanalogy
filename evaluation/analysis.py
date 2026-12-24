@@ -9,7 +9,7 @@ import pandas as pd
 
 from alpha.build import checksum
 from alpha.episodes import MIN_DONORS, SEED
-from .protocol import digest
+from .protocol import digest, release_id
 
 VALIDITY = 0.95
 MIN_INFERENCE = 6
@@ -52,7 +52,7 @@ def read_scores(paths):
             raise ValueError("Report donor swaps separately")
         frame = pd.read_csv(scores)
         ids = sorted(frame.task.unique())
-        key = digest([card["manifest_sha256"], conf, ids])
+        key = digest([release_id(card), conf, ids])
         if setting and key != setting:
             raise ValueError("Different release, conditions or assignments")
         setting = key

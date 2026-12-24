@@ -41,8 +41,8 @@ class MacKeysTests(unittest.TestCase):
             MAC["main"]([])
             MAC["main"](["status"])
         self.assertEqual(records, {
-            "OmniGenoBench.openai": OPENAI.encode(),
-            "OmniGenoBench.anthropic": CLAUDE.encode(),
+            "CellAnalogy.openai": OPENAI.encode(),
+            "CellAnalogy.anthropic": CLAUDE.encode(),
         })
         self.assertEqual(output.getvalue().count("entry found"), 2)
         self.assertNotIn("sk-", output.getvalue())

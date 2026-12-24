@@ -14,7 +14,7 @@ from alpha.coverage import donor_key
 from alpha.episodes import SEED
 from alpha.export import Reader
 from ..metrics import energy
-from ..protocol import Case, Episode, digest, direction, encode
+from ..protocol import Case, Episode, digest, direction, encode, release_id
 from ..runner import snapshot, call, source_hashes, AdapterError
 from ..worker import predict
 from .environment import BUDGETS, Lab, blocks, fit, draw, decision
@@ -144,7 +144,7 @@ def score(path, root=None):
     reader = Reader(root) if root else Reader()
     log = path / "choices.jsonl.gz"
     if (
-        snapshot(reader)["manifest_sha256"] != cfg["manifest_sha256"]
+        release_id(snapshot(reader)) != release_id(cfg)
         or checksum(log) != cfg["choices_sha256"]
     ):
         raise ValueError("Release or committed choices changed")

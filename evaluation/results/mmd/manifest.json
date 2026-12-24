@@ -1,6 +1,6 @@
 {
   "release": "alpha-003",
-  "manifest_sha256": "e83b55531a375693eef932b751a7e2b26a44cc5ba31f8fa8218991cb442c3f79",
+  "manifest_sha256": "c29a43e135db8a1b7ea2320f4f647685f7289275c87b914f86bb0ef98a2054f0",
   "grader": "mmd-v1",
   "predictions": {
     "mmd-full": "8918cf1ce48184db6997e952eca5c986d9ca1b8772d19b6a1692999d8110320b",

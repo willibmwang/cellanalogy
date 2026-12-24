@@ -28,6 +28,8 @@ The two phases constrain observable data flow. An arbitrary program could refit 
 
 ## Run on the measured alpha
 
+The CellAnalogy rename changed the alpha-003 matrix filename to `cellanalogy_alpha.h5ad`. The matrix, task index and model inputs are byte-identical. Each run records its actual canonical manifest digest. For comparisons and fold assignments, [release_id](protocol.py) associates the two exact development manifest digests with the same dataset. All other manifest changes retain distinct identities. The organizer still verifies each file against the current manifest.
+
 Install [the alpha dependencies](../alpha/requirements.txt) and use the existing [combined folder](../alpha/README.md#local-data-layout). From the repository root, choose a fresh output directory for each prediction run. Estimates below refer to alpha-003.
 
 ```bash

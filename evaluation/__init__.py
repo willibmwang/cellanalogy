@@ -1,1 +1,1 @@
-"""Two-stage, per-episode evaluation on the measured OmniGenoBench alpha."""
+"""Two-stage, per-episode evaluation on the measured CellAnalogy alpha."""

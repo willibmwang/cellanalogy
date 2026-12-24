@@ -6,8 +6,6 @@ The active study is [cross-domain population generation](translation-study.md). 
 
 *When should a genomics co-scientist change its mind? Paired evidence revisions in translational research*
 
-[OmniGenBench](https://arxiv.org/abs/2505.14402) is an existing genomic foundation model platform. Keep OmniGenoBench as the internal project name for now. Use a descriptive title and check the public name again before release.
-
 ## 1. What a scientist delegates
 
 A translational genomics group must decide which genotype-specific findings belong in its discovery evidence table. A model prepares a short brief, an uncertainty statement and a machine-readable record of its claims. A curator sends another record after the draft has been saved. The model must update the same audience, explain any change, and preserve other findings. It may flag an unresolved discrepancy or lack of directly matching evidence. It cannot direct patient care.

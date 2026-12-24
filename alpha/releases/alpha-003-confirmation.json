@@ -33,7 +33,7 @@
   "cells": 2429,
   "reserved_cells": 224,
   "files": {
-    "omnigenobench_alpha.h5ad": "db2f11680e7ef1ec649394441d1f984e354584941cbb547b78830f61fd77e774",
+    "cellanalogy_alpha.h5ad": "db2f11680e7ef1ec649394441d1f984e354584941cbb547b78830f61fd77e774",
     "episodes.jsonl": "18b2016f7dcbea551379416d51479ef506bac519a5ef8ec4489a0f1ab6d6609b"
   },
   "episodes": 72,
@@ -55,6 +55,6 @@
   },
   "receiver_source_donor_targets": 18,
   "partition": "confirmation",
-  "development_sha256": "dadf6ea053520d065699868bc72c0f820ba4aefc55f02593b2780eb597ff64f4",
-  "screen_sha256": "1699607408123d721c6b894e1635e7d8a21da6702cb3a3c2208fbcc8329cb6bf"
+  "development_sha256": "a75ce08af86f533f295356fc18b181214da759d26f3cf82d515c5777b1e91b0b",
+  "screen_sha256": "b6c5a13ab298c80b1e901fe80609105c35a49c7062a6e15932f2dc75befdafdc"
 }
