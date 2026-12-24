@@ -4,7 +4,7 @@
 
 OmniGenoBench is a proposed benchmark for conditional generation across biological domains and measurement modalities. Its first track uses human and animal single-cell atlases. The current code checks dataset feasibility from public metadata. No generated profiles or comparative model scores are included.
 
-[Dataset audit](cross_species/README.md) · [Capacity by tissue](cross_species/capacity.csv) · [Donor eligibility code](cross_species/audit.py)
+[Design variables and experiments](docs/design-space.md) · [Dataset audit](cross_species/README.md) · [Modality audit](cross_modality/README.md) · [Capacity by tissue](cross_species/capacity.csv) · [Donor eligibility code](cross_species/audit.py)
 
 ## A is to B as C is to D
 
@@ -45,6 +45,7 @@ Python 3.10+ and the standard library suffice for the checked-in aggregate data.
 ```bash
 python3 cross_species/audit.py
 python3 cross_species/directions.py
+python3 cross_modality/audit.py
 python3 -m unittest discover -s tests -v
 ```
 

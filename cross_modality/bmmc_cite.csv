@@ -1,0 +1,432 @@
+batch,donor,cell_type,n
+s1d1,donor1,B1 B IGKC+,57
+s1d1,donor1,B1 B IGKC-,42
+s1d1,donor1,CD14+ Mono,734
+s1d1,donor1,CD16+ Mono,45
+s1d1,donor1,CD4+ T activated,381
+s1d1,donor1,CD4+ T activated integrinB7+,124
+s1d1,donor1,CD4+ T naive,591
+s1d1,donor1,CD8+ T CD49f+,58
+s1d1,donor1,CD8+ T CD57+ CD45RA+,33
+s1d1,donor1,CD8+ T CD69+ CD45RA+,87
+s1d1,donor1,CD8+ T CD69+ CD45RO+,55
+s1d1,donor1,CD8+ T TIGIT+ CD45RA+,58
+s1d1,donor1,CD8+ T TIGIT+ CD45RO+,35
+s1d1,donor1,CD8+ T naive,229
+s1d1,donor1,Erythroblast,228
+s1d1,donor1,G/M prog,10
+s1d1,donor1,HSC,58
+s1d1,donor1,ILC1,30
+s1d1,donor1,Lymph prog,67
+s1d1,donor1,MAIT,28
+s1d1,donor1,MK/E prog,14
+s1d1,donor1,NK,94
+s1d1,donor1,NK CD158e1+,119
+s1d1,donor1,Naive CD20+ B IGKC+,454
+s1d1,donor1,Naive CD20+ B IGKC-,316
+s1d1,donor1,Normoblast,266
+s1d1,donor1,Plasma cell IGKC+,9
+s1d1,donor1,Plasma cell IGKC-,3
+s1d1,donor1,Plasmablast IGKC+,18
+s1d1,donor1,Plasmablast IGKC-,7
+s1d1,donor1,Proerythroblast,100
+s1d1,donor1,Reticulocyte,605
+s1d1,donor1,T reg,88
+s1d1,donor1,Transitional B,76
+s1d1,donor1,cDC2,35
+s1d1,donor1,gdT TCRVD2+,16
+s1d1,donor1,pDC,57
+s1d2,donor2,B1 B IGKC+,42
+s1d2,donor2,B1 B IGKC-,52
+s1d2,donor2,CD14+ Mono,726
+s1d2,donor2,CD16+ Mono,142
+s1d2,donor2,CD4+ T CD314+ CD45RA+,92
+s1d2,donor2,CD4+ T activated,848
+s1d2,donor2,CD4+ T activated integrinB7+,123
+s1d2,donor2,CD4+ T naive,304
+s1d2,donor2,CD8+ T CD49f+,48
+s1d2,donor2,CD8+ T CD57+ CD45RA+,136
+s1d2,donor2,CD8+ T CD57+ CD45RO+,119
+s1d2,donor2,CD8+ T CD69+ CD45RA+,20
+s1d2,donor2,CD8+ T CD69+ CD45RO+,8
+s1d2,donor2,CD8+ T TIGIT+ CD45RO+,52
+s1d2,donor2,CD8+ T naive,129
+s1d2,donor2,CD8+ T naive CD127+ CD26- CD101-,42
+s1d2,donor2,Erythroblast,57
+s1d2,donor2,G/M prog,86
+s1d2,donor2,HSC,72
+s1d2,donor2,ILC,86
+s1d2,donor2,ILC1,54
+s1d2,donor2,Lymph prog,27
+s1d2,donor2,MAIT,107
+s1d2,donor2,MK/E prog,9
+s1d2,donor2,NK,458
+s1d2,donor2,NK CD158e1+,76
+s1d2,donor2,Naive CD20+ B IGKC+,150
+s1d2,donor2,Naive CD20+ B IGKC-,112
+s1d2,donor2,Normoblast,56
+s1d2,donor2,Plasma cell IGKC+,6
+s1d2,donor2,Plasma cell IGKC-,2
+s1d2,donor2,Plasmablast IGKC+,2
+s1d2,donor2,Plasmablast IGKC-,4
+s1d2,donor2,Proerythroblast,10
+s1d2,donor2,Reticulocyte,279
+s1d2,donor2,T reg,21
+s1d2,donor2,Transitional B,90
+s1d2,donor2,cDC2,62
+s1d2,donor2,gdT CD158b+,158
+s1d2,donor2,gdT TCRVD2+,44
+s1d2,donor2,pDC,67
+s1d3,donor3,B1 B IGKC+,41
+s1d3,donor3,B1 B IGKC-,48
+s1d3,donor3,CD14+ Mono,309
+s1d3,donor3,CD16+ Mono,28
+s1d3,donor3,CD4+ T CD314+ CD45RA+,1
+s1d3,donor3,CD4+ T activated,547
+s1d3,donor3,CD4+ T activated integrinB7+,141
+s1d3,donor3,CD4+ T naive,833
+s1d3,donor3,CD8+ T CD49f+,49
+s1d3,donor3,CD8+ T CD57+ CD45RA+,251
+s1d3,donor3,CD8+ T CD69+ CD45RA+,33
+s1d3,donor3,CD8+ T CD69+ CD45RO+,32
+s1d3,donor3,CD8+ T TIGIT+ CD45RA+,25
+s1d3,donor3,CD8+ T TIGIT+ CD45RO+,37
+s1d3,donor3,CD8+ T naive,878
+s1d3,donor3,Erythroblast,228
+s1d3,donor3,G/M prog,45
+s1d3,donor3,HSC,71
+s1d3,donor3,ILC1,40
+s1d3,donor3,Lymph prog,87
+s1d3,donor3,MAIT,109
+s1d3,donor3,MK/E prog,8
+s1d3,donor3,NK,271
+s1d3,donor3,Naive CD20+ B IGKC+,265
+s1d3,donor3,Naive CD20+ B IGKC-,171
+s1d3,donor3,Normoblast,129
+s1d3,donor3,Plasma cell IGKC+,9
+s1d3,donor3,Proerythroblast,26
+s1d3,donor3,Reticulocyte,929
+s1d3,donor3,T reg,36
+s1d3,donor3,Transitional B,250
+s1d3,donor3,cDC2,54
+s1d3,donor3,dnT,33
+s1d3,donor3,gdT CD158b+,62
+s1d3,donor3,gdT TCRVD2+,10
+s1d3,donor3,pDC,20
+s2d1,donor1,B1 B IGKC+,86
+s2d1,donor1,B1 B IGKC-,49
+s2d1,donor1,CD14+ Mono,2958
+s2d1,donor1,CD16+ Mono,271
+s2d1,donor1,CD4+ T activated,690
+s2d1,donor1,CD4+ T activated integrinB7+,105
+s2d1,donor1,CD4+ T naive,883
+s2d1,donor1,CD8+ T CD49f+,64
+s2d1,donor1,CD8+ T CD57+ CD45RA+,30
+s2d1,donor1,CD8+ T CD57+ CD45RO+,48
+s2d1,donor1,CD8+ T CD69+ CD45RA+,92
+s2d1,donor1,CD8+ T CD69+ CD45RO+,88
+s2d1,donor1,CD8+ T TIGIT+ CD45RO+,118
+s2d1,donor1,CD8+ T naive,312
+s2d1,donor1,Erythroblast,1202
+s2d1,donor1,G/M prog,56
+s2d1,donor1,HSC,145
+s2d1,donor1,ILC,48
+s2d1,donor1,ILC1,24
+s2d1,donor1,Lymph prog,90
+s2d1,donor1,MAIT,34
+s2d1,donor1,MK/E prog,43
+s2d1,donor1,NK,282
+s2d1,donor1,NK CD158e1+,259
+s2d1,donor1,Naive CD20+ B IGKC+,585
+s2d1,donor1,Naive CD20+ B IGKC-,394
+s2d1,donor1,Normoblast,189
+s2d1,donor1,Plasma cell IGKC+,53
+s2d1,donor1,Plasma cell IGKC-,81
+s2d1,donor1,Plasmablast IGKC+,45
+s2d1,donor1,Plasmablast IGKC-,9
+s2d1,donor1,Proerythroblast,92
+s2d1,donor1,Reticulocyte,270
+s2d1,donor1,T reg,196
+s2d1,donor1,Transitional B,43
+s2d1,donor1,cDC2,166
+s2d1,donor1,gdT TCRVD2+,33
+s2d1,donor1,pDC,332
+s2d4,donor4,CD14+ Mono,1294
+s2d4,donor4,CD16+ Mono,129
+s2d4,donor4,CD4+ T activated,364
+s2d4,donor4,CD4+ T activated integrinB7+,29
+s2d4,donor4,CD4+ T naive,266
+s2d4,donor4,CD8+ T CD49f+,33
+s2d4,donor4,CD8+ T CD57+ CD45RO+,15
+s2d4,donor4,CD8+ T CD69+ CD45RA+,21
+s2d4,donor4,CD8+ T TIGIT+ CD45RO+,26
+s2d4,donor4,CD8+ T naive,89
+s2d4,donor4,Erythroblast,471
+s2d4,donor4,G/M prog,308
+s2d4,donor4,HSC,193
+s2d4,donor4,ILC1,14
+s2d4,donor4,Lymph prog,208
+s2d4,donor4,MAIT,6
+s2d4,donor4,MK/E prog,80
+s2d4,donor4,NK,76
+s2d4,donor4,NK CD158e1+,80
+s2d4,donor4,Naive CD20+ B IGKC+,629
+s2d4,donor4,Normoblast,171
+s2d4,donor4,Plasma cell IGKC+,15
+s2d4,donor4,Proerythroblast,44
+s2d4,donor4,Reticulocyte,580
+s2d4,donor4,T reg,37
+s2d4,donor4,Transitional B,150
+s2d4,donor4,cDC2,127
+s2d4,donor4,dnT,10
+s2d4,donor4,gdT TCRVD2+,56
+s2d4,donor4,pDC,63
+s2d5,donor5,B1 B IGKC+,87
+s2d5,donor5,B1 B IGKC-,52
+s2d5,donor5,CD14+ Mono,2561
+s2d5,donor5,CD16+ Mono,692
+s2d5,donor5,CD4+ T activated,1009
+s2d5,donor5,CD4+ T activated integrinB7+,78
+s2d5,donor5,CD4+ T naive,631
+s2d5,donor5,CD8+ T CD49f+,123
+s2d5,donor5,CD8+ T CD57+ CD45RA+,36
+s2d5,donor5,CD8+ T CD57+ CD45RO+,54
+s2d5,donor5,CD8+ T TIGIT+ CD45RA+,433
+s2d5,donor5,CD8+ T TIGIT+ CD45RO+,486
+s2d5,donor5,CD8+ T naive,73
+s2d5,donor5,Erythroblast,61
+s2d5,donor5,G/M prog,24
+s2d5,donor5,HSC,38
+s2d5,donor5,ILC,1
+s2d5,donor5,ILC1,96
+s2d5,donor5,Lymph prog,5
+s2d5,donor5,MAIT,27
+s2d5,donor5,MK/E prog,10
+s2d5,donor5,NK,1128
+s2d5,donor5,NK CD158e1+,740
+s2d5,donor5,Naive CD20+ B IGKC+,129
+s2d5,donor5,Naive CD20+ B IGKC-,89
+s2d5,donor5,Normoblast,17
+s2d5,donor5,Plasma cell IGKC+,10
+s2d5,donor5,Plasma cell IGKC-,3
+s2d5,donor5,Plasmablast IGKC+,19
+s2d5,donor5,Plasmablast IGKC-,18
+s2d5,donor5,Reticulocyte,116
+s2d5,donor5,Transitional B,9
+s2d5,donor5,cDC2,102
+s2d5,donor5,pDC,165
+s3d1,donor1,B1 B IGKC+,118
+s3d1,donor1,B1 B IGKC-,89
+s3d1,donor1,CD14+ Mono,2915
+s3d1,donor1,CD16+ Mono,468
+s3d1,donor1,CD4+ T activated,816
+s3d1,donor1,CD4+ T activated integrinB7+,97
+s3d1,donor1,CD4+ T naive,681
+s3d1,donor1,CD8+ T CD49f+,48
+s3d1,donor1,CD8+ T CD57+ CD45RO+,33
+s3d1,donor1,CD8+ T CD69+ CD45RA+,14
+s3d1,donor1,CD8+ T CD69+ CD45RO+,31
+s3d1,donor1,CD8+ T TIGIT+ CD45RA+,51
+s3d1,donor1,CD8+ T TIGIT+ CD45RO+,12
+s3d1,donor1,CD8+ T naive,349
+s3d1,donor1,Erythroblast,622
+s3d1,donor1,G/M prog,299
+s3d1,donor1,HSC,162
+s3d1,donor1,ILC1,30
+s3d1,donor1,Lymph prog,144
+s3d1,donor1,MAIT,23
+s3d1,donor1,MK/E prog,81
+s3d1,donor1,NK,84
+s3d1,donor1,NK CD158e1+,135
+s3d1,donor1,Naive CD20+ B IGKC+,318
+s3d1,donor1,Naive CD20+ B IGKC-,99
+s3d1,donor1,Normoblast,257
+s3d1,donor1,Plasma cell IGKC+,60
+s3d1,donor1,Plasma cell IGKC-,38
+s3d1,donor1,Plasmablast IGKC+,42
+s3d1,donor1,Plasmablast IGKC-,37
+s3d1,donor1,Proerythroblast,135
+s3d1,donor1,Reticulocyte,587
+s3d1,donor1,T reg,50
+s3d1,donor1,Transitional B,76
+s3d1,donor1,cDC2,247
+s3d1,donor1,gdT TCRVD2+,12
+s3d1,donor1,pDC,261
+s3d6,donor6,B1 B IGKC+,89
+s3d6,donor6,B1 B IGKC-,67
+s3d6,donor6,CD14+ Mono,2927
+s3d6,donor6,CD16+ Mono,248
+s3d6,donor6,CD4+ T activated,544
+s3d6,donor6,CD4+ T activated integrinB7+,128
+s3d6,donor6,CD4+ T naive,349
+s3d6,donor6,CD8+ T CD49f+,226
+s3d6,donor6,CD8+ T CD57+ CD45RA+,457
+s3d6,donor6,CD8+ T CD57+ CD45RO+,110
+s3d6,donor6,CD8+ T CD69+ CD45RA+,240
+s3d6,donor6,CD8+ T CD69+ CD45RO+,285
+s3d6,donor6,CD8+ T TIGIT+ CD45RA+,244
+s3d6,donor6,CD8+ T TIGIT+ CD45RO+,205
+s3d6,donor6,CD8+ T naive,157
+s3d6,donor6,Erythroblast,524
+s3d6,donor6,G/M prog,452
+s3d6,donor6,HSC,400
+s3d6,donor6,ILC1,82
+s3d6,donor6,Lymph prog,236
+s3d6,donor6,MAIT,60
+s3d6,donor6,MK/E prog,168
+s3d6,donor6,NK,415
+s3d6,donor6,NK CD158e1+,452
+s3d6,donor6,Naive CD20+ B IGKC+,105
+s3d6,donor6,Naive CD20+ B IGKC-,86
+s3d6,donor6,Normoblast,164
+s3d6,donor6,Plasma cell IGKC+,43
+s3d6,donor6,Plasma cell IGKC-,29
+s3d6,donor6,Plasmablast IGKC+,68
+s3d6,donor6,Plasmablast IGKC-,34
+s3d6,donor6,Proerythroblast,259
+s3d6,donor6,Reticulocyte,244
+s3d6,donor6,Transitional B,205
+s3d6,donor6,cDC2,396
+s3d6,donor6,pDC,337
+s3d7,donor7,B1 B IGKC+,84
+s3d7,donor7,B1 B IGKC-,47
+s3d7,donor7,CD14+ Mono,6056
+s3d7,donor7,CD16+ Mono,353
+s3d7,donor7,CD4+ T activated,380
+s3d7,donor7,CD4+ T naive,219
+s3d7,donor7,CD8+ T CD49f+,15
+s3d7,donor7,CD8+ T CD57+ CD45RO+,52
+s3d7,donor7,CD8+ T CD69+ CD45RO+,50
+s3d7,donor7,CD8+ T TIGIT+ CD45RA+,57
+s3d7,donor7,CD8+ T naive,116
+s3d7,donor7,Erythroblast,307
+s3d7,donor7,G/M prog,237
+s3d7,donor7,HSC,178
+s3d7,donor7,ILC1,35
+s3d7,donor7,Lymph prog,154
+s3d7,donor7,MAIT,94
+s3d7,donor7,MK/E prog,81
+s3d7,donor7,NK,1242
+s3d7,donor7,Naive CD20+ B IGKC+,88
+s3d7,donor7,Naive CD20+ B IGKC-,71
+s3d7,donor7,Normoblast,40
+s3d7,donor7,Plasma cell IGKC+,41
+s3d7,donor7,Plasma cell IGKC-,64
+s3d7,donor7,Plasmablast IGKC+,22
+s3d7,donor7,Proerythroblast,225
+s3d7,donor7,Reticulocyte,291
+s3d7,donor7,T prog cycling,24
+s3d7,donor7,Transitional B,119
+s3d7,donor7,cDC1,18
+s3d7,donor7,cDC2,314
+s3d7,donor7,dnT,13
+s3d7,donor7,gdT CD158b+,22
+s3d7,donor7,pDC,364
+s4d1,donor1,B1 B IGKC+,67
+s4d1,donor1,B1 B IGKC-,59
+s4d1,donor1,CD14+ Mono,637
+s4d1,donor1,CD16+ Mono,81
+s4d1,donor1,CD4+ T activated,577
+s4d1,donor1,CD4+ T activated integrinB7+,91
+s4d1,donor1,CD4+ T naive,583
+s4d1,donor1,CD8+ T CD49f+,121
+s4d1,donor1,CD8+ T CD57+ CD45RA+,53
+s4d1,donor1,CD8+ T CD57+ CD45RO+,38
+s4d1,donor1,CD8+ T CD69+ CD45RA+,85
+s4d1,donor1,CD8+ T CD69+ CD45RO+,122
+s4d1,donor1,CD8+ T TIGIT+ CD45RO+,102
+s4d1,donor1,CD8+ T naive,179
+s4d1,donor1,Erythroblast,150
+s4d1,donor1,G/M prog,152
+s4d1,donor1,HSC,90
+s4d1,donor1,ILC,103
+s4d1,donor1,ILC1,30
+s4d1,donor1,Lymph prog,148
+s4d1,donor1,MAIT,40
+s4d1,donor1,MK/E prog,31
+s4d1,donor1,NK,511
+s4d1,donor1,NK CD158e1+,163
+s4d1,donor1,Naive CD20+ B IGKC+,306
+s4d1,donor1,Naive CD20+ B IGKC-,136
+s4d1,donor1,Normoblast,62
+s4d1,donor1,Plasma cell IGKC+,15
+s4d1,donor1,Plasma cell IGKC-,10
+s4d1,donor1,Plasmablast IGKC+,16
+s4d1,donor1,Plasmablast IGKC-,21
+s4d1,donor1,Proerythroblast,108
+s4d1,donor1,Reticulocyte,194
+s4d1,donor1,T reg,95
+s4d1,donor1,Transitional B,79
+s4d1,donor1,cDC2,98
+s4d1,donor1,gdT CD158b+,37
+s4d1,donor1,gdT TCRVD2+,20
+s4d1,donor1,pDC,46
+s4d8,donor8,B1 B IGKC+,72
+s4d8,donor8,B1 B IGKC-,46
+s4d8,donor8,CD14+ Mono,466
+s4d8,donor8,CD16+ Mono,31
+s4d8,donor8,CD4+ T activated,134
+s4d8,donor8,CD4+ T activated integrinB7+,49
+s4d8,donor8,CD4+ T naive,87
+s4d8,donor8,CD8+ T CD49f+,40
+s4d8,donor8,CD8+ T CD57+ CD45RA+,258
+s4d8,donor8,CD8+ T CD57+ CD45RO+,744
+s4d8,donor8,CD8+ T CD69+ CD45RA+,110
+s4d8,donor8,CD8+ T CD69+ CD45RO+,51
+s4d8,donor8,CD8+ T TIGIT+ CD45RA+,74
+s4d8,donor8,CD8+ T naive,193
+s4d8,donor8,Erythroblast,35
+s4d8,donor8,G/M prog,47
+s4d8,donor8,HSC,86
+s4d8,donor8,ILC1,18
+s4d8,donor8,Lymph prog,160
+s4d8,donor8,MAIT,71
+s4d8,donor8,MK/E prog,27
+s4d8,donor8,NK,268
+s4d8,donor8,Naive CD20+ B IGKC+,243
+s4d8,donor8,Naive CD20+ B IGKC-,133
+s4d8,donor8,Normoblast,23
+s4d8,donor8,Plasma cell IGKC+,7
+s4d8,donor8,Plasma cell IGKC-,4
+s4d8,donor8,Proerythroblast,172
+s4d8,donor8,Reticulocyte,50
+s4d8,donor8,T reg,26
+s4d8,donor8,Transitional B,130
+s4d8,donor8,cDC2,60
+s4d8,donor8,pDC,14
+s4d9,donor9,B1 B IGKC+,77
+s4d9,donor9,B1 B IGKC-,62
+s4d9,donor9,CD14+ Mono,110
+s4d9,donor9,CD16+ Mono,147
+s4d9,donor9,CD4+ T activated,676
+s4d9,donor9,CD4+ T activated integrinB7+,91
+s4d9,donor9,CD4+ T naive,470
+s4d9,donor9,CD8+ T CD49f+,87
+s4d9,donor9,CD8+ T CD57+ CD45RA+,49
+s4d9,donor9,CD8+ T CD57+ CD45RO+,257
+s4d9,donor9,CD8+ T CD69+ CD45RA+,38
+s4d9,donor9,CD8+ T CD69+ CD45RO+,175
+s4d9,donor9,CD8+ T TIGIT+ CD45RA+,90
+s4d9,donor9,CD8+ T TIGIT+ CD45RO+,87
+s4d9,donor9,CD8+ T naive,403
+s4d9,donor9,Erythroblast,154
+s4d9,donor9,G/M prog,165
+s4d9,donor9,HSC,210
+s4d9,donor9,ILC1,99
+s4d9,donor9,Lymph prog,355
+s4d9,donor9,MAIT,157
+s4d9,donor9,MK/E prog,138
+s4d9,donor9,NK,605
+s4d9,donor9,NK CD158e1+,143
+s4d9,donor9,Naive CD20+ B IGKC+,718
+s4d9,donor9,Naive CD20+ B IGKC-,372
+s4d9,donor9,Normoblast,61
+s4d9,donor9,Plasma cell IGKC+,20
+s4d9,donor9,Plasma cell IGKC-,5
+s4d9,donor9,Proerythroblast,341
+s4d9,donor9,Reticulocyte,127
+s4d9,donor9,T reg,60
+s4d9,donor9,Transitional B,348
+s4d9,donor9,cDC2,41
+s4d9,donor9,gdT CD158b+,395
+s4d9,donor9,pDC,32
