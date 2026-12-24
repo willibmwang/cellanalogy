@@ -1,0 +1,40 @@
+"""Run from repository root with python -m evaluation."""
+
+import argparse
+from pathlib import Path
+
+from alpha.episodes import SEED
+from .worker import METHODS
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    run = sub.add_parser("run", help="collect predictions without grading")
+    run.add_argument("path", type=Path)
+    run.add_argument("--suite", choices=["pilot", "full", "donor"], default="pilot")
+    run.add_argument("--visibility", choices=["named", "masked"], default="named")
+    run.add_argument("--context", choices=["ab", "b"], default="ab")
+    run.add_argument("--c-cells", type=int, choices=[1, 4, 8, 16], default=16)
+    run.add_argument("--seed", type=int, default=SEED, help="built-in comparator seed")
+    run.add_argument("--method", choices=["baselines", *METHODS], default="baselines")
+    run.add_argument("--name", help="external system and version")
+    run.add_argument("--timeout", type=int, default=60, help="seconds per external phase")
+    run.add_argument("--adapter", nargs=argparse.REMAINDER, help="trusted adapter command, place last")
+    score = sub.add_parser("score", help="check and score a sealed prediction log")
+    score.add_argument("path", type=Path)
+    args = vars(parser.parse_args())
+    if args.pop("command") == "run":
+        from .runner import collect
+
+        if args["adapter"] == [] or args["timeout"] <= 0:
+            parser.error("The adapter needs a command and a positive timeout")
+        collect(**args)
+    else:
+        from .scoring import score_run
+
+        score_run(**args)
+
+
+if __name__ == "__main__":
+    main()
