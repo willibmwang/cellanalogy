@@ -1,4 +1,5 @@
 """Construct matched population generation tasks from prequalified measured cells."""
+
 from collections import defaultdict, deque
 from hashlib import sha256
 from itertools import combinations
@@ -40,23 +41,34 @@ def unique_donors(units):
 
 def templates(panels, limit):
     """Cycle targets so an abundant type cannot consume the template budget."""
+
     def compatible(target, anchors):
-        options = [x for x in anchors if x != target and all(
-            unique_donors(p[target, 16] & p[x, 10]) >= MIN_DONORS for p in panels)]
+        options = [
+            x
+            for x in anchors
+            if x != target and all(unique_donors(p[target, 16] & p[x, 10]) >= MIN_DONORS for p in panels)
+        ]
         rng("anchors", target).shuffle(options)
         for triple in combinations(options, 3):
             for small in sorted(triple):
                 order = sorted(x for x in triple if x != small) + [small]
-                units = [p[target, 16].intersection(*(p[x, n] for x, n in zip(order, QUOTAS)))
-                         for p in panels]
+                units = [
+                    p[target, 16].intersection(*(p[x, n] for x, n in zip(order, QUOTAS))) for p in panels
+                ]
                 if all(unique_donors(u) >= MIN_DONORS for u in units):
                     yield target, order, units
                     break
 
     def common(n):
-        return sorted(set.intersection(*[
-            {x for (x, k), u in p.items() if k == n and unique_donors(u) >= MIN_DONORS}
-            for p in panels]))
+        return sorted(
+            set.intersection(
+                *[
+                    {x for (x, k), u in p.items() if k == n and unique_donors(u) >= MIN_DONORS}
+                    for p in panels
+                ]
+            )
+        )
+
     anchors = common(10)
     queue = deque(compatible(target, anchors) for target in common(16))
     while queue and limit:
@@ -83,8 +95,7 @@ def make_tasks(pools, names, paired, limit):
     """Yield both directions. Each template exercises every supporting donor."""
     panels = [support(pools, name) for name in names]
     for target, anchors, candidates in templates(panels, limit):
-        selected = [select_units(name, target, anchors, units)
-                    for name, units in zip(names, candidates)]
+        selected = [select_units(name, target, anchors, units) for name, units in zip(names, candidates)]
         for i in range(max(map(len, selected))):
             units = [choices[i % len(choices)] for choices in selected]
             for reverse in (False, True):
@@ -94,12 +105,17 @@ def make_tasks(pools, names, paired, limit):
                     mods.reverse()
 
                 def sample(unit):
-                    return [row for x, n in zip(anchors, QUOTAS)
-                            for row in pools[unit + (x,)][0][:n]]
+                    return [row for x, n in zip(anchors, QUOTAS) for row in pools[unit + (x,)][0][:n]]
 
-                yield dict(track="modality" if paired else "species",
-                           giver=giver[0], receiver=receiver[0], modalities=mods,
-                           target=target, anchors=anchors,
-                           A=sample(giver), B=sample(receiver),
-                           C=pools[giver + (target,)][0][:16],
-                           D=pools[receiver + (target,)][1])
+                yield dict(
+                    track="modality" if paired else "species",
+                    giver=giver[0],
+                    receiver=receiver[0],
+                    modalities=mods,
+                    target=target,
+                    anchors=anchors,
+                    A=sample(giver),
+                    B=sample(receiver),
+                    C=pools[giver + (target,)][0][:16],
+                    D=pools[receiver + (target,)][1],
+                )

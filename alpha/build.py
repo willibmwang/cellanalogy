@@ -1,4 +1,5 @@
 """Build a versioned local alpha from staged, measured count matrices."""
+
 import argparse
 from collections import defaultdict
 from hashlib import sha256
@@ -16,6 +17,7 @@ from scipy import sparse
 from . import ROOT
 from .episodes import SEED, split, make_tasks
 from .verify import verify
+from .export import package
 
 OBS = ["species", "tissue", "donor", "batch", "cell_type", "assay"]
 LABELS = json.loads((Path(__file__).parents[1] / "cross_species/ontology.json").read_text())
@@ -32,9 +34,13 @@ def checksum(path):
 def counts(x):
     x = sparse.csr_matrix(x)
     x.eliminate_zeros()
-    if (not np.isfinite(x.data).all() or (x.data < 0).any()
-            or not np.equal(x.data, np.floor(x.data)).all()
-            or np.any(np.diff(x.indptr) == 0) or x.data.max() > np.iinfo("int32").max):
+    if (
+        not np.isfinite(x.data).all()
+        or (x.data < 0).any()
+        or not np.equal(x.data, np.floor(x.data)).all()
+        or np.any(np.diff(x.indptr) == 0)
+        or x.data.max() > np.iinfo("int32").max
+    ):
         raise ValueError("Expected nonempty cells with nonnegative integer counts")
     return x.astype("int32")
 
@@ -47,10 +53,17 @@ def read_source(path):
         raise ValueError(f"Missing metadata or duplicate IDs in {name}")
     for col in OBS:
         obs[col] = obs[col].astype(str)
-        if obs[col].str.strip().str.lower().isin(("", "unknown", "nan", "na", "pooled", "unassigned")).any():
+        if (
+            obs[col]
+            .str.strip()
+            .str.lower()
+            .isin(("", "unknown", "nan", "na", "pooled", "unassigned"))
+            .any()
+        ):
             raise ValueError(f"Unresolved {col} in {name}")
     if obs.donor.str.contains("/", regex=False).any() or any(
-            obs[k].nunique() != 1 for k in ("species", "tissue", "assay")):
+        obs[k].nunique() != 1 for k in ("species", "tissue", "assay")
+    ):
         raise ValueError(f"Check donors, tissue or assay in {name}")
     obs.index = name + "/" + obs.index.astype(str)
     obs.index.name = None
@@ -121,7 +134,7 @@ def combine(sources, obs, pools, tasks):
         result.obs["has_" + mod] = mask
         offset = int(np.flatnonzero(mask)[0])
         before = sparse.csr_matrix((offset, len(columns)), dtype="int32")
-        after = sparse.csr_matrix((len(obs)-offset-matrix.shape[0], len(columns)), dtype="int32")
+        after = sparse.csr_matrix((len(obs) - offset - matrix.shape[0], len(columns)), dtype="int32")
         result.obsm[mod] = sparse.vstack([before, matrix, after], format="csr")
         result.uns[mod + "_features"] = np.asarray(columns, dtype=str)
     return result
@@ -130,8 +143,14 @@ def combine(sources, obs, pools, tasks):
 def build(root, version, names, limit=512):
     if not re.fullmatch(r"alpha-[0-9]{3,}", version):
         raise ValueError("Use a version such as alpha-001")
-    if not names or len(set(names)) != len(names) or any(not re.fullmatch(r"[a-z0-9_]+", n) for n in names):
+    if (
+        not names
+        or len(set(names)) != len(names)
+        or any(not re.fullmatch(r"[a-z0-9_]+", n) for n in names)
+    ):
         raise ValueError("Pass unique staged source stems")
+    if limit <= 0:
+        raise ValueError("Expected a positive template cap")
     releases = root / "releases"
     releases.mkdir(parents=True, exist_ok=True)
     final = releases / version
@@ -153,11 +172,18 @@ def build(root, version, names, limit=512):
     studies = {}
     for n, (source, mod) in sources.items():
         part = data.obs[data.obs.source == n]
-        studies[n] = dict(staged_sha256=checksum(paths[n]), staged_cells=source.n_obs,
-                          cells=len(part), donors=part.donor.nunique(), types=part.cell_type.nunique(),
-                          species=part.species.iloc[0], tissue=part.tissue.iloc[0],
-                          assay=part.assay.iloc[0], rna_features=source.n_vars,
-                          extra_features={mod: source.obsm[mod].shape[1]} if mod else {})
+        studies[n] = dict(
+            staged_sha256=checksum(paths[n]),
+            staged_cells=source.n_obs,
+            cells=len(part),
+            donors=part.donor.nunique(),
+            types=part.cell_type.nunique(),
+            species=part.species.iloc[0],
+            tissue=part.tissue.iloc[0],
+            assay=part.assay.iloc[0],
+            rna_features=source.n_vars,
+            extra_features={mod: source.obsm[mod].shape[1]} if mod else {},
+        )
     with tempfile.TemporaryDirectory(dir=releases) as tmp:
         work = Path(tmp) / version
         work.mkdir()
@@ -174,10 +200,21 @@ def build(root, version, names, limit=512):
                     raise ValueError("Round-trip verification failed")
         finally:
             saved.file.close()
-        card = dict(version=version, status="development", seed=SEED,
-                    max_templates_per_pair=limit, sources=studies, cells=data.n_obs,
-                    reserved_cells=int((data.obs.partition == "reference").sum()),
-                    files={p.name: checksum(p) for p in (atlas, index)}, **summary)
+        if package(work) != len(tasks):
+            raise ValueError("Incomplete model stream")
+        stream = work / "model_inputs" / "inputs.jsonl.gz"
+        card = dict(
+            version=version,
+            status="development",
+            seed=SEED,
+            model_features=64,
+            max_templates_per_pair=limit,
+            sources=studies,
+            cells=data.n_obs,
+            reserved_cells=int((data.obs.partition == "reference").sum()),
+            files={str(p.relative_to(work)): checksum(p) for p in (atlas, index, stream)},
+            **summary,
+        )
         (work / "manifest.json").write_text(json.dumps(card, indent=2) + "\n")
         work.rename(final)
         link = Path(tmp) / "current"
