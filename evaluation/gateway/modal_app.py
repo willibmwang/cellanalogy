@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 from tempfile import TemporaryDirectory
 
 from alpha.verify import require
@@ -76,7 +77,15 @@ def session(plan, targets, auth):
 
 def probe(remote, slug):
     """A models listing checks transport and identity without a generation."""
-    require(remote.remote(slug, -1, None) == {"available": True}, "Model unavailable")
+    # The control plane can report a live endpoint while the GPU is still loading.
+    deadline = time.monotonic() + 1200
+    while True:
+        result = remote.remote(slug, -1, None)
+        if result == {"available": True}:
+            return
+        require(result == {"available": False, "transient": True}, "Model unavailable")
+        require(time.monotonic() < deadline, "Model startup timed out")
+        time.sleep(15)
 
 
 def collect(folder, slug, info, remote):

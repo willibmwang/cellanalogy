@@ -110,6 +110,8 @@ def invoke(spec, slug, index, body, claims, auth):
     host = target["host"]
     if index == -1 and body is None:
         status, reply, _ = exchange(host, auth)
+        if status in (429, 502, 503, 504):
+            return {"available": False, "transient": True}
         return {"available": status == 200 and any(
             m["id"] == target["alias"] for m in reply["data"]
         )}

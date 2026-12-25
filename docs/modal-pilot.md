@@ -37,7 +37,7 @@ For an existing run, use only the status command. Verify the roster, profile, en
 
 After approval use one authenticated [shared Model API](https://modal.com/docs/guide/model-apis) or [dedicated endpoint](https://modal.com/docs/guide/endpoints) per panel entry. Use the exact repository ID. Name the endpoint `ca-59-` followed by the panel key. In Modal CLI 1.7.1, shared models require `--shared`. For dedicated models use zero minimum containers, one maximum, no buffer and a 60-second scale-down window. Keep proxy credentials out of Git and logs.
 
-Set `MODAL_PROXY_TOKEN_ID` and `MODAL_PROXY_TOKEN_SECRET` for the approved environment only. Pass one or more panel keys in a single command to group them in one App. The example uses a single key in `slug`. The optional `--probe` checks the model listing from the App and can wake a dedicated GPU. **The live command sends billable inference requests.**
+Set `MODAL_PROXY_TOKEN_ID` and `MODAL_PROXY_TOKEN_SECRET` for the approved environment only. Pass one or more panel keys in a single command to group them in one App. The example uses a single key in `slug`. The optional `--probe` checks the model listing from the App and can wake a dedicated GPU. A live endpoint can still be loading weights. The App retries the model listing every 15 seconds for up to 20 minutes on HTTP 429, 502, 503 or 504. This check runs before reserving a generation. A credential or model mismatch stops the launch. **The live command sends billable inference requests.**
 
 ```sh
 source .venv/bin/activate

@@ -89,6 +89,32 @@ class AppTests(unittest.TestCase):
         claims.put.assert_called_with("a/0", True, skip_if_exists=True)
         self.network.assert_not_called()
 
+    def test_cold_start_retries_only_the_model_listing(self):
+        targets, claims, remote = self.manifest(), Mock(), Mock()
+        remote.remote.side_effect = lambda *args: worker.invoke(targets, *args, claims, "fixture")
+        listing = {"data": [{"id": "ca-a"}]}
+        with patch.object(worker, "exchange", side_effect=[
+            (503, None, 0), (200, listing, 0)
+        ]) as send, patch.object(app.time, "sleep") as wait:
+            app.probe(remote, "a")
+            wait.assert_called_once_with(15)
+            self.assertEqual(send.call_count, 2)
+            self.assertTrue(all(c.args == ("a.modal.direct", "fixture") for c in send.call_args_list))
+        claims.put.assert_not_called()
+        self.assertFalse(list(self.directory.iterdir()))
+
+    def test_probe_stops_on_bad_credentials_wrong_identity_or_expired_wait(self):
+        targets, claims, remote = self.manifest(), Mock(), Mock()
+        remote.remote.side_effect = lambda *args: worker.invoke(targets, *args, claims, "fixture")
+        for reply in [(403, None, 0), (200, {"data": [{"id": "other"}]}, 0), (503, None, 0)]:
+            with patch.object(worker, "exchange", return_value=reply) as send, \
+                    patch.object(app.time, "monotonic", side_effect=[0, 1200]), \
+                    patch.object(app.time, "sleep") as wait, self.assertRaises(ValueError):
+                app.probe(remote, "a")
+            send.assert_called_once_with("a.modal.direct", "fixture")
+            wait.assert_not_called()
+        claims.put.assert_not_called()
+
     def test_only_unsent_indices_move_and_original_failure_counts(self):
         self.save_timeout()
         remote = Mock()
