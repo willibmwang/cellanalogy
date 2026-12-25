@@ -1,4 +1,6 @@
-# Ankh Labs MTS next steps
+<a name="ankh-labs-mts-next-steps"></a>
+
+# MTS Next Steps
 
 **First pull requests due December 29, 2026 · Team review December 30**
 
