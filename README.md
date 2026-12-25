@@ -1,10 +1,10 @@
 # CellAnalogy
 
-**[Live leaderboard ↗](https://willibmwang.github.io/cellanalogy/)** · **[Overleaf project ↗](https://www.overleaf.com/project/6b2e013e75e6ed117c8ce451)** (team access)
+**[Live leaderboard ↗](https://willibmwang.github.io/cellanalogy/)** · **[Overleaf project ↗](https://www.overleaf.com/project/6b2e013e75e6ed117c8ce451)** (team access) · **[Ankh Labs MTS next steps](https://github.com/willibmwang/cellanalogy?tab=contributing-ov-file#ankh-labs-mts-next-steps)**
 
 **CellAnalogy tests whether models can generate single-cell measurements across species, donors and assays.** Does observing an animal cell population help predict its counterpart in a human donor? Can RNA measurements reveal how a missing population would look on a surface-protein panel? We also test whether feedback on the observed populations improves predictions at fixed cost.
 
-[How the task works](#a-is-to-b-as-c-is-to-d) · [Cross-modal translation](#how-do-we-translate-across-modalities) · [Pilot results](#most-recent-results-live) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
+[How the task works](#a-is-to-b-as-c-is-to-d) · [Cross-modal translation](#how-do-we-translate-across-modalities) · [Pilot results](#most-recent-results-live) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
 
 ## Main benchmark
 
