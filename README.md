@@ -50,6 +50,8 @@ These collections overlap or use different units. Their counts cannot be summed 
 
 ## Ankh Labs MTS next steps
 
+**First tasks and pull requests due December 29, 2026.** The next team meeting is **December 30, 2026**. See the [deliverables and meeting agenda](#first-joint-check).
+
 **Anshul and Minjun own day-to-day execution and review each other’s work.** Will sets the research direction, approves major changes and spending, and signs off on the paper’s central claims.
 
 | Owner | Responsibility | Deliverable |
@@ -88,9 +90,14 @@ Will decides whether to change the study scope or definition of success, approve
 
 ### First joint check
 
-**By Dec 27**, Anshul opens a pull request with the paired grader, synthetic tests and a replayable A/B trajectory. Minjun opens one with the cortex matching script, biological rationale and reproducible eligibility counts. They review each other’s pull requests. December work runs offline.
+**By Dec 29**, complete the first tasks and open both pull requests for review.
 
-**On Dec 29**, trace one [cortex comparison](docs/reconstructed-tasks.md#cortex-giver-comparison) together. The candidate set contains 18 matched comparisons across six target contrasts and three human receivers. Each uses one marmoset → human and one rhesus → human pair. That gives 36 pairs and 72 distinct direct-generation requests before biological review. Count agent turns separately.
+- [ ] **Anshul** submits the paired grader, synthetic tests and a replayable A/B trajectory.
+- [ ] **Minjun** submits the cortex matching script, biological rationale and reproducible eligibility counts.
+
+**At the Dec 30 team meeting**, Anshul and Minjun share their reviews of each other’s pull requests and walk Will through one [cortex comparison](docs/reconstructed-tasks.md#cortex-giver-comparison). December work runs offline.
+
+The candidate set contains 18 matched comparisons across six target contrasts and three human receivers. Each uses one marmoset → human and one rhesus → human pair. That gives 36 pairs and 72 distinct direct-generation requests before biological review. Count agent turns separately.
 
 1. **Minjun prepares the tasks.** Keep the private mapping on the organizer host with `comparison_id`, `giver`, `split`, `first` and `second` in target order. Give Anshul the [index](#reproduce-the-index) checksum, expected counts and a command that serves the selected inputs without exposing D.
 2. **Anshul runs the offline comparison.** Run the blind and feedback conditions, then hand Minjun the locked outputs, failure log, decision traces and checksums. Keep the mapping, C and D out of the selector’s observations.
