@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the CellAnalogy pilot. Compare single-cell generation across species, donors and assays.">
+  <title>CellAnalogy Leaderboard · Ankh Labs</title>
+  <link rel="icon" type="image/svg+xml" href="ankh.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><img src="ankh.svg" alt="" width="24" height="27">Ankh Labs<span>Leaderboard</span></div>
+      <nav>
+        <a href="https://github.com/willibmwang/cellanalogy/blob/main/docs/paired-batch.md#reading-the-scorecard">Scoring</a>
+        <a href="https://github.com/willibmwang/cellanalogy">GitHub
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M3 13 13 3 M4 3h9v9"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>CellAnalogy</h1>
+        <p>Single-cell generation across species, donors and assays.</p>
+        <p id="stats" role="status"><span id="counts"></span><time></time></p>
+      </div>
+      <canvas id="helix" width="1100" height="360" aria-hidden="true"></canvas>
+    </div>
+
+    <div id="panel" hidden>
+      <div class="controls">
+        <div role="group" aria-label="Transfer">
+          <button type="button" data-scope="overall" aria-pressed="true">Overall</button>
+          <button type="button" data-scope="animal-human" aria-pressed="false">Animal → human</button>
+          <button type="button" data-scope="human-human" aria-pressed="false">Human → human</button>
+          <button type="button" data-scope="cross-assay" aria-pressed="false">Cross-assay</button>
+        </div>
+        <label class="filter">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18"><path d="M2 5h4m4 0h6M2 13h7m4 0h3"/><circle cx="8" cy="5" r="2"/><circle cx="11" cy="13" r="2"/></svg>
+          <select id="route" aria-label="Model group">
+            <option value="all">All models</option>
+            <option value="native">Native APIs</option>
+            <option value="modal">Modal</option>
+            <option value="eligible">Rank eligible</option>
+          </select>
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg>
+        </label>
+      </div>
+      <div id="axis">
+        <div class="labels columns" aria-label="Sort results">
+          <button data-sort="name">Model</button>
+          <button data-sort="valid">Valid outputs</button>
+          <button data-sort="solved">Pairs solved</button>
+          <button data-sort="score">Pass rate</button>
+        </div>
+      </div>
+      <section id="results" aria-label="Model performance"></section>
+      <div class="notes">
+        <div>
+          <p id="coverage"></p>
+          <time></time>
+          <p>Invalid outputs fail the pair. Native APIs used 4,096 output tokens at most. Modal used provider defaults.</p>
+        </div>
+        <a href="results.json" download="cellanalogy-results.json">Results JSON
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>
+        </a>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to explore the <a href="results.json">results</a>.</noscript>
+    <p id="error" hidden>Scores unavailable. <a href="./">Reload</a> or <a href="https://github.com/willibmwang/cellanalogy#most-recent-results-live">view the pilot</a>.</p>
+  </main>
+  <template id="row">
+    <details>
+      <summary>
+        <span class="place"></span>
+        <span class="values">
+          <span class="columns">
+            <span class="model"></span>
+            <span class="valid"></span>
+            <span class="solved"></span>
+            <strong class="score"></strong>
+          </span>
+          <span aria-hidden="true" class="bar"><span></span></span>
+        </span>
+        <svg aria-hidden="true" class="plus" width="14" height="14" viewBox="0 0 16 16"><path d="M2 8h12"/><path d="M8 2v12"/></svg>
+      </summary>
+      <div class="more"></div>
+    </details>
+  </template>
+</body>
+</html>

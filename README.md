@@ -1,8 +1,10 @@
 # CellAnalogy
 
+**[Live leaderboard ↗](https://willibmwang.github.io/cellanalogy/)** · **[Overleaf project ↗](https://www.overleaf.com/project/6b2e013e75e6ed117c8ce451)** (team access)
+
 **Can a model use the same three anchor populations to predict two different missing cell types in a particular receiver?** CellAnalogy tests generalization across species and assays. Our primary question is whether animal measurements help a model predict a human donor's cells. Our secondary question is whether feedback on the anchors improves a scientific agent's predictions at fixed cost.
 
-[Most recent results (live)](#most-recent-results-live) · [A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
+[A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Pilot results](#most-recent-results-live) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
 
 ## Main benchmark
 
@@ -51,11 +53,20 @@ These collections overlap or use different units. Their counts cannot be summed 
 
 ## Most recent results (live)
 
+[Explore the interactive leaderboard](https://willibmwang.github.io/cellanalogy/) · [Download aggregate results](https://willibmwang.github.io/cellanalogy/results.json) · [Scoring rules](docs/paired-batch.md#reading-the-scorecard)
+
 **December 25, 2026 · 19 models · 59 pairs per model · One trial.** GPT-6.3 Astra solved 33 pairs (55.93%), followed by Claude Opus 5.6 with 20 (33.90%). GPT-OSS 120B and Muse Spark Open 816B tied with 13 each (22.03%).
 
-![CellAnalogy pilot results by pair pass rate, with valid outputs out of 118 and pairs solved out of 59 for each of the 19 models.](docs/figures/performance-comparison.png)
+The leaderboard orders models by observed pass rate. Only Astra met the [ranking requirement](docs/paired-batch.md#reading-the-scorecard) of at least 95% valid outputs in every transfer direction. Astra and Opus had a 4,096-token output limit. The 17 Modal models used provider defaults.
 
-The chart orders models by observed pass rate. Only Astra met the [ranking requirement](docs/paired-batch.md#reading-the-scorecard) of at least 95% valid outputs in every transfer direction. Astra and Opus had a 4,096-token output limit. The 17 Modal models used provider defaults.
+<details>
+<summary>How to update the leaderboard</summary>
+
+Preview the [site](leaderboard/) at <http://localhost:8000/> with `python3 -m http.server 8000 --bind 127.0.0.1 --directory leaderboard`. A checkout includes the published aggregates.
+
+On the organizer host, rebuild this pilot with `python3 -m tools.export_leaderboard` and verify it with `python3 -m tools.export_leaderboard --check`. Review [results.json](leaderboard/results.json) before committing. For a new trial or roster, update the [exporter](tools/export_leaderboard.py), [checks](tests/test_export_leaderboard.py), date and pilot summary together. [GitHub Pages](.github/workflows/leaderboard.yml) publishes only `leaderboard/` after changes there reach `main`. Keep all individual predictions and scorecards private.
+
+</details>
 
 ## Ankh Labs MTS next steps
 

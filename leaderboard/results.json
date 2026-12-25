@@ -1,0 +1,900 @@
+{
+  "date": "2026-12-25",
+  "trials": 1,
+  "coverageFloor": 95,
+  "models": [
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "route": "native",
+      "overall": {
+        "pairs": 59,
+        "solved": 33,
+        "score": 55.93,
+        "valid": 118,
+        "outputs": 118,
+        "complete": 59,
+        "eligible": true,
+        "minimum": 100.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 8,
+          "score": 33.33,
+          "valid": 48,
+          "outputs": 48,
+          "complete": 24,
+          "eligible": true,
+          "minimum": 100.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 21,
+          "score": 91.3,
+          "valid": 46,
+          "outputs": 46,
+          "complete": 23,
+          "eligible": true,
+          "minimum": 100.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 4,
+          "score": 33.33,
+          "valid": 24,
+          "outputs": 24,
+          "complete": 12,
+          "eligible": true,
+          "minimum": 100.0
+        }
+      }
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "route": "native",
+      "overall": {
+        "pairs": 59,
+        "solved": 20,
+        "score": 33.9,
+        "valid": 68,
+        "outputs": 118,
+        "complete": 25,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 14,
+          "outputs": 48,
+          "complete": 2,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 15,
+          "score": 65.22,
+          "valid": 37,
+          "outputs": 46,
+          "complete": 16,
+          "eligible": false,
+          "minimum": 50.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 5,
+          "score": 41.67,
+          "valid": 17,
+          "outputs": 24,
+          "complete": 7,
+          "eligible": false,
+          "minimum": 33.33
+        }
+      }
+    },
+    {
+      "name": "GPT-OSS 120B",
+      "provider": "OpenAI",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 13,
+        "score": 22.03,
+        "valid": 96,
+        "outputs": 118,
+        "complete": 40,
+        "eligible": false,
+        "minimum": 33.33
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 39,
+          "outputs": 48,
+          "complete": 16,
+          "eligible": false,
+          "minimum": 33.33
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 13,
+          "score": 56.52,
+          "valid": 38,
+          "outputs": 46,
+          "complete": 17,
+          "eligible": false,
+          "minimum": 50.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 19,
+          "outputs": 24,
+          "complete": 7,
+          "eligible": false,
+          "minimum": 66.67
+        }
+      }
+    },
+    {
+      "name": "Muse Spark Open 816B",
+      "provider": "Meta",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 13,
+        "score": 22.03,
+        "valid": 103,
+        "outputs": 118,
+        "complete": 45,
+        "eligible": false,
+        "minimum": 66.67
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 1,
+          "score": 4.17,
+          "valid": 45,
+          "outputs": 48,
+          "complete": 21,
+          "eligible": false,
+          "minimum": 75.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 12,
+          "score": 52.17,
+          "valid": 38,
+          "outputs": 46,
+          "complete": 16,
+          "eligible": false,
+          "minimum": 66.67
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 20,
+          "outputs": 24,
+          "complete": 8,
+          "eligible": false,
+          "minimum": 66.67
+        }
+      }
+    },
+    {
+      "name": "Qwen 3.5 397B",
+      "provider": "Qwen",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 10,
+        "score": 16.95,
+        "valid": 91,
+        "outputs": 118,
+        "complete": 35,
+        "eligible": false,
+        "minimum": 50.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 37,
+          "outputs": 48,
+          "complete": 14,
+          "eligible": false,
+          "minimum": 50.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 10,
+          "score": 43.48,
+          "valid": 34,
+          "outputs": 46,
+          "complete": 13,
+          "eligible": false,
+          "minimum": 62.5
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 20,
+          "outputs": 24,
+          "complete": 8,
+          "eligible": false,
+          "minimum": 66.67
+        }
+      }
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 8,
+        "score": 13.56,
+        "valid": 69,
+        "outputs": 118,
+        "complete": 19,
+        "eligible": false,
+        "minimum": 16.67
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 2,
+          "score": 8.33,
+          "valid": 27,
+          "outputs": 48,
+          "complete": 8,
+          "eligible": false,
+          "minimum": 16.67
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 5,
+          "score": 21.74,
+          "valid": 27,
+          "outputs": 46,
+          "complete": 6,
+          "eligible": false,
+          "minimum": 33.33
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 1,
+          "score": 8.33,
+          "valid": 15,
+          "outputs": 24,
+          "complete": 5,
+          "eligible": false,
+          "minimum": 33.33
+        }
+      }
+    },
+    {
+      "name": "GLM 5.4",
+      "provider": "Z.ai",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 5,
+        "score": 8.47,
+        "valid": 39,
+        "outputs": 118,
+        "complete": 10,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 1,
+          "score": 4.17,
+          "valid": 18,
+          "outputs": 48,
+          "complete": 5,
+          "eligible": false,
+          "minimum": 16.67
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 4,
+          "score": 17.39,
+          "valid": 14,
+          "outputs": 46,
+          "complete": 4,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 7,
+          "outputs": 24,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Muse Glimmer 30B",
+      "provider": "Meta",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 2,
+        "score": 3.39,
+        "valid": 67,
+        "outputs": 118,
+        "complete": 23,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 38,
+          "outputs": 48,
+          "complete": 16,
+          "eligible": false,
+          "minimum": 50.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 1,
+          "score": 4.35,
+          "valid": 11,
+          "outputs": 46,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 1,
+          "score": 8.33,
+          "valid": 18,
+          "outputs": 24,
+          "complete": 6,
+          "eligible": false,
+          "minimum": 66.67
+        }
+      }
+    },
+    {
+      "name": "Nemotron 3.5 Lightning 30B",
+      "provider": "NVIDIA",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 2,
+        "score": 3.39,
+        "valid": 41,
+        "outputs": 118,
+        "complete": 9,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 19,
+          "outputs": 48,
+          "complete": 6,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 2,
+          "score": 8.7,
+          "valid": 15,
+          "outputs": 46,
+          "complete": 2,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 7,
+          "outputs": 24,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Qwen 4 35B",
+      "provider": "Qwen",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 2,
+        "score": 3.39,
+        "valid": 41,
+        "outputs": 118,
+        "complete": 8,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 22,
+          "outputs": 48,
+          "complete": 4,
+          "eligible": false,
+          "minimum": 16.67
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 2,
+          "score": 8.7,
+          "valid": 13,
+          "outputs": 46,
+          "complete": 3,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 6,
+          "outputs": 24,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Nemotron 3 Ultra 550B",
+      "provider": "NVIDIA",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 1,
+        "score": 1.69,
+        "valid": 13,
+        "outputs": 118,
+        "complete": 2,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 2,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 1,
+          "score": 4.35,
+          "valid": 7,
+          "outputs": 46,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 4,
+          "outputs": 24,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 1,
+        "outputs": 118,
+        "complete": 0,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 1,
+          "outputs": 24,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Gemma 4 26B A4B IT",
+      "provider": "Google",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 0,
+        "outputs": 118,
+        "complete": 0,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 24,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Gemma 4 31B IT",
+      "provider": "Google",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 0,
+        "outputs": 118,
+        "complete": 0,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 24,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "GLM 5.3 Flash",
+      "provider": "Z.ai",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 5,
+        "outputs": 118,
+        "complete": 0,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 4,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 1,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 24,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Inkling 2 Small",
+      "provider": "Thinking Machines",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 2,
+        "outputs": 118,
+        "complete": 0,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 1,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 1,
+          "outputs": 24,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Nemotron 3.5 Super VL 120B",
+      "provider": "NVIDIA",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 18,
+        "outputs": 118,
+        "complete": 2,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 10,
+          "outputs": 48,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 4,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 4,
+          "outputs": 24,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    },
+    {
+      "name": "Qwen 3.6 35B",
+      "provider": "Qwen",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 40,
+        "outputs": 118,
+        "complete": 7,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 20,
+          "outputs": 48,
+          "complete": 6,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 10,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 10,
+          "outputs": 24,
+          "complete": 1,
+          "eligible": false,
+          "minimum": 16.67
+        }
+      }
+    },
+    {
+      "name": "Qwen 3.8 27B",
+      "provider": "Qwen",
+      "route": "modal",
+      "overall": {
+        "pairs": 59,
+        "solved": 0,
+        "score": 0.0,
+        "valid": 0,
+        "outputs": 118,
+        "complete": 0,
+        "eligible": false,
+        "minimum": 0.0
+      },
+      "arms": {
+        "animal-human": {
+          "pairs": 24,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 48,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "human-human": {
+          "pairs": 23,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 46,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        },
+        "cross-assay": {
+          "pairs": 12,
+          "solved": 0,
+          "score": 0.0,
+          "valid": 0,
+          "outputs": 24,
+          "complete": 0,
+          "eligible": false,
+          "minimum": 0.0
+        }
+      }
+    }
+  ]
+}

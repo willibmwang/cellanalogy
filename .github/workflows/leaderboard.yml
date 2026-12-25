@@ -1,0 +1,46 @@
+name: Publish leaderboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'leaderboard/**'
+      - '.github/workflows/leaderboard.yml'
+      - 'tools/export_leaderboard.py'
+      - 'tests/test_export_leaderboard.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leaderboard-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the public results
+        run: |
+          node --check leaderboard/board.js
+          python3 -m unittest discover -s tests -p 'test_export_leaderboard.py'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: leaderboard
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
