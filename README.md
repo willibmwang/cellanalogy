@@ -2,11 +2,11 @@
 
 **Can a model use the same three anchor populations to predict two different missing cell types in a particular receiver?** CellAnalogy tests generalization across species and assays. Our primary question is whether animal measurements help a model predict a human donor's cells. Our secondary question is whether feedback on the anchors improves a scientific agent's predictions at fixed cost.
 
-[A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
+[Most recent results (live)](#most-recent-results-live) · [A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
 
 ## Main benchmark
 
-**10,556 paired development tasks** are indexed from the [alpha-003 release](alpha/releases/alpha-003.json). Each task contains two isolated generation requests on identical anchors. The same request can appear in several pairs. The [offline index builder](tools/paired_core.py) verified **15,804 distinct serialized inputs** across 21,112 slots. The paired model evaluation is pending.
+**10,556 paired development tasks** are indexed from the [alpha-003 release](alpha/releases/alpha-003.json). Each task contains two isolated generation requests on identical anchors. The same request can appear in several pairs. The [offline index builder](tools/paired_core.py) verified **15,804 distinct serialized inputs** across 21,112 slots. Evaluation of the full core is pending.
 
 | Transfer | Directions | Target contrasts | Paired tasks | Distinct inputs |
 |---|---:|---:|---:|---:|
@@ -43,11 +43,19 @@ A frozen model gets one A/B/C packet and returns an 8 × 64 matrix of nonnegativ
 | [Development atlas](alpha/metadata/README.md#task-atlas) | 49,837 cells and nuclei, 62 study donors, 79 cell-type labels and 24,190 single-query episodes across 24 directions. This is the source pool. |
 | [Original frontier pilot](docs/frontier-pilot.md) | Completed for six retained models on 101 single-query tasks each. It contains no fixed-anchor target pairs. |
 | [Reconstructed preview](docs/paired-batch.md) | Astra 6.3 and Opus 5.6 completed one development trial each on 59 pairs, including 23 human donor controls outside the core. The [scorecard](docs/paired-batch.md#reading-the-scorecard) reanalyzes the same 118 inputs per model. |
-| [Modal open-weight pilot](docs/modal-pilot.md#find-a-running-pilot) | Find `cellanalogy` in [Modal Apps](https://modal.com/apps). Seven shared models and ten dedicated endpoints use the same 59 pairs with provider-default output limits. Report this trial separately. |
+| [Modal open-weight pilot](docs/modal-pilot.md) | Seven shared models and ten dedicated models completed the same 59 pairs with provider-default output limits. |
 | [Extensions](docs/reconstructed-tasks.md#two-separate-extensions) | Human lung across cohorts (9,762 possible rotations) and two-anchor prostate (18). Report separately. Chemistry changes with lung cohort, and prostate changes the anchor budget. |
 | [Spleen confirmation](docs/spleen.md) | 36 mouse → human single-query episodes and 36 reverse episodes in previously unused donors. Keep sealed through method selection. |
 
 These collections overlap or use different units. Their counts cannot be summed into a sample size. Previous [baseline results](evaluation/results/mmd/README.md) and [feedback experiments](evaluation/rehearsal/V2.md) describe earlier designs.
+
+## Most recent results (live)
+
+**December 25, 2026 · 19 models · 59 pairs per model · One trial.** GPT-6.3 Astra solved 33 pairs (55.93%), followed by Claude Opus 5.6 with 20 (33.90%). GPT-OSS 120B and Muse Spark Open 816B tied with 13 each (22.03%).
+
+![CellAnalogy pilot results by pair pass rate, with valid outputs out of 118 and pairs solved out of 59 for each of the 19 models.](docs/figures/performance-comparison.png)
+
+The chart orders models by observed pass rate. Only Astra met the [ranking requirement](docs/paired-batch.md#reading-the-scorecard) of at least 95% valid outputs in every transfer direction. Astra and Opus had a 4,096-token output limit. The 17 Modal models used provider defaults.
 
 ## Ankh Labs MTS next steps
 
