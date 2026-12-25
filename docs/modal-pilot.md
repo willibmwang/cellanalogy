@@ -6,22 +6,25 @@ This **single trial** uses the [same 59 pairs, 118 prompts and paired pass rule]
 
 ## Find a running pilot
 
-The organizer's computer sends requests to Modal and grades the predictions locally. Keep that computer awake and online until collection finishes. This workflow does not deploy a CellAnalogy runner to the Apps tab.
+Select the launch workspace and environment in [Modal Apps](https://modal.com/apps). Open **cellanalogy** or follow the dashboard link printed at launch. The [private App](../evaluation/gateway/modal_app.py) runs the inference calls and logs the model, assignment index and status. Each launch creates an [ephemeral App](https://modal.com/docs/guide/apps) that stops when the command exits. A short connectivity check has its own entry.
 
-Select the workspace and environment used at launch, then look for names beginning with `ca-59-`. The seven shared models appear under [Model APIs](https://modal.com/model-apis) and the ten dedicated GPU services under [Endpoints](https://modal.com/endpoints). A stopped endpoint drops off the active list. A live endpoint confirms service availability. Check the local records for completed assignments and timeouts.
+**Keep the organizer computer online until collection finishes.** It schedules work, saves terminal outcomes and grades predictions against measured D. For the first provider-default pilot, the App took over unsent work partway through collection. Earlier requests and active local queues remain in the same local results folder. Use local status for totals across both routes.
 
-Both commands below are read-only. Set `profile` and `env_name` to the launch profile and environment for the second command.
+The underlying services have names beginning with `ca-59-`. The seven shared models appear under [Model APIs](https://modal.com/model-apis) and the ten dedicated GPU services under [Endpoints](https://modal.com/endpoints). A stopped endpoint drops off the active list. A live endpoint confirms service availability. Check the local records for completed assignments and timeouts.
+
+These commands are read-only. Set `profile` and `env_name` to the launch profile and environment for the CLI checks.
 
 ```sh
 .venv/bin/python -m evaluation.gateway.modal_pilot status sealed/alpha003-modal-open-output
-modal endpoint list --profile "$profile" --env "$env_name"
+.venv/bin/modal app list --profile "$profile" --env "$env_name"
+.venv/bin/modal endpoint list --profile "$profile" --env "$env_name"
 ```
 
 Each model has 118 assignments. A lock records all outcomes, including failures. An `ok` response passed the format checks. Only the offline grader determines whether a pair passed the biological criteria. The client waits up to 900 seconds for a network read even when the output token limit is omitted.
 
 ## Organizer workflow
 
-Use the alpha Python environment, a reviewed native preview stage and a fresh private folder. The [preparation command](../evaluation/gateway/modal_pilot.py) is offline and defaults to no release or spending approval.
+Use the alpha Python environment with `modal==1.7.1`, a reviewed native preview stage and a fresh private folder. The [preparation command](../evaluation/gateway/modal_pilot.py) is offline and defaults to no release or spending approval.
 
 ```sh
 stage=sealed/alpha003-modal-open-output
@@ -34,13 +37,17 @@ For an existing run, use only the status command. Verify the roster, profile, en
 
 After approval use one authenticated [shared Model API](https://modal.com/docs/guide/model-apis) or [dedicated endpoint](https://modal.com/docs/guide/endpoints) per panel entry. Use the exact repository ID. Name the endpoint `ca-59-` followed by the panel key. In Modal CLI 1.7.1, shared models require `--shared`. For dedicated models use zero minimum containers, one maximum, no buffer and a 60-second scale-down window. Keep proxy credentials out of Git and logs.
 
-The live command below **sends requests and can incur charges**. Set `MODAL_PROXY_TOKEN_ID` and `MODAL_PROXY_TOKEN_SECRET` for the approved environment only. Pass a single panel key as `slug`. The runner verifies the endpoint and model before the first measured request. Stop each temporary endpoint by its own ID after collection and remove any temporary credentials.
+Set `MODAL_PROXY_TOKEN_ID` and `MODAL_PROXY_TOKEN_SECRET` for the approved environment only. Pass one or more panel keys in a single command to group them in one App. The example uses a single key in `slug`. The optional `--probe` checks the model listing from the App and can wake a dedicated GPU. **The live command sends billable inference requests.**
 
 ```sh
-.venv/bin/python -m evaluation.gateway.modal_pilot run "$stage" "$slug" --live
+source .venv/bin/activate
+python -m evaluation.gateway.modal_pilot run "$stage" "$slug" --probe
+python -m evaluation.gateway.modal_pilot run "$stage" "$slug" --live
 ```
 
-The transport validates the first response path before dispatching the remaining assignments. It uses at most 12 concurrent shared requests or 24 dedicated requests per model. Rate rejections wait for backoff. Ambiguous transport failures count as misses. An interrupted reservation blocks repeat submission until reconciled. Never repair an invalid matrix or retry an answer for quality. Do not enable tools or pass previous completions to a later request.
+The [worker](../evaluation/gateway/modal_worker.py) receives a single approved request at a time. The App mounts only the transport code, routing information and checksums. Temporary Modal Secrets provide the endpoint credential. Each assignment requires a local reservation and an atomic claim in a temporary [Modal Dict](https://modal.com/docs/reference/modal.Dict). Keep a single organizer in charge of a model. When resuming, first confirm the previous sender exited and reconcile any pending reservations. Preserve completed records, including timeouts. Stop each temporary endpoint by its own ID after collection and remove any temporary credentials. Closing the App alone does not stop separately provisioned endpoints.
+
+The transport validates the first response path before dispatching the remaining assignments. It uses at most 12 concurrent shared requests or 24 dedicated requests per model. Rate rejections wait for backoff. Recorded inference timeouts and transport errors count as misses. An interrupted reservation blocks repeat submission until reconciled. Never repair an invalid matrix or retry an answer for quality. Do not enable tools or pass previous completions to a later request.
 
 ## Offline scoring
 

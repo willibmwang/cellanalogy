@@ -1,20 +1,18 @@
 """One authenticated Modal Chat Completions attempt per frozen preview request."""
 
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
-from http.client import HTTPException, HTTPSConnection
 import json
 from pathlib import Path
-import random
 import time
 from urllib.parse import urlsplit
 
 from alpha.build import checksum
 from alpha.verify import require
 from ..protocol import digest, encode
-from . import adapter, modal_api, modal_grade
+from . import modal_api, modal_grade, modal_worker
 from . import paired_batch as batch
 from .batch_pilot import stamp, write
+from .modal_worker import exchange
 
 
 def checked(folder, model):
@@ -62,65 +60,42 @@ def served_model(plan, model, info):
     return plan["models"][model]["repo"]
 
 
-def exchange(host, authorization, body=None):
-    """No redirects, tool calls, prompt logging, or reasoning retention."""
-    headers = {"Authorization": authorization, "Content-Type": "application/json"}
-    with closing(HTTPSConnection(host, timeout=900, context=adapter.tls_context())) as conn:
-        if body is None:
-            conn.request("GET", "/v1/models", headers=headers)
-        else:
-            conn.request("POST", "/v1/chat/completions", encode(body), headers)
-        res = conn.getresponse()
-        delay = res.getheader("Retry-After", "0")
-        if res.status != 200:
-            return res.status, None, int(delay) if delay.isdigit() else 0
-        raw = res.read(adapter.LIMIT + 1)
-        require(len(raw) <= adapter.LIMIT, "Response too long")
-        return res.status, json.loads(raw), 0
-
-
-def attempt(path, body, host, authorization, deadline):
+def attempt(path, body, host, authorization, deadline, *, submit=None):
     """Reserve before sending. Only an explicit rate rejection permits reattempt."""
     result = path.with_suffix(".json")
-    if result.exists():
+
+    def existing():
         record = batch._load(result)
         require(record["body_sha256"] == digest(body), "Changed completed request")
         return record
+
+    if result.exists():
+        return existing()
     record = dict(body_sha256=digest(body), started=stamp())
     pending = path.with_suffix(".pending")
     write(pending, record, new=True)
-    retries = 0
-    while True:
-        if time.monotonic() >= deadline:
-            pending.unlink()
+    # A competing process may have published after the first check and released its claim.
+    if result.exists():
+        pending.unlink()
+        return existing()
+    if submit is None:
+        outcome = modal_worker.request(host, authorization, body, deadline, exchange)
+    elif time.monotonic() >= deadline:
+        outcome = {"rejected": "deadline"}
+    else:
+        outcome = submit(int(path.name), body)
+    if "rejected" in outcome:
+        pending.unlink()
+        if outcome["rejected"] == "deadline":
             raise TimeoutError("Trial time budget reached")
-        usage = {}
-        try:
-            status, reply, wait = exchange(host, authorization, body)
-        except (OSError, HTTPException, ValueError, RecursionError) as exc:
-            # The remote may have already generated a response. Never replay.
-            trace = {"error": "timeout" if isinstance(exc, TimeoutError) else "transport_error"}
-            status = None
-            break
-        if status == 429:
-            retries += 1
-            time.sleep(max(wait, random.uniform(1, min(45, 2 ** min(retries, 6)))))
-            continue
-        if status in (400, 401, 403, 404, 405, 413, 422):
-            pending.unlink()
-            raise ValueError(f"Rejected before inference (HTTP {status})")
-        if status == 200:
-            trace, usage = modal_api.decode(body["model"], reply)
-        else:
-            trace = {"error": f"http_{status}"}
-        break
-    record.update(trace=trace, usage=usage, finished=stamp(), rate_retries=retries, http=status)
+        raise ValueError(f"Rejected before inference (HTTP {outcome['rejected']})")
+    record.update(outcome, finished=stamp())
     modal_grade._publish(result, encode(record) + b"\n")
     pending.unlink()
     return record
 
 
-def run(folder, model, info, authorization, *, concurrency=12, seconds=1800):
+def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, submit=None):
     """Record the first request as part of the pilot and then process the rest."""
     plan, bodies = checked(folder, model)
     host = service_host(plan, model, info)
@@ -129,15 +104,19 @@ def run(folder, model, info, authorization, *, concurrency=12, seconds=1800):
     where = folder / model
     where.mkdir(mode=0o700, exist_ok=True)
     batch._check_directory(where)
-    require(1 <= concurrency <= 32 and 0 < seconds <= 3600, "Invalid execution bounds")
+    limit = 10800 if submit is not None else 3600
+    require(1 <= concurrency <= 32 and 0 < seconds <= limit, "Invalid execution bounds")
     deadline = time.monotonic() + seconds
 
     def generate(index):
-        return attempt(where / f"{index:03d}", bodies[index], host, authorization, deadline)
+        return attempt(where / f"{index:03d}", bodies[index], host, authorization, deadline, submit=submit)
 
+    resumed = submit is not None and (where / "000.json").is_file()
     first = generate(0)
     print(model, "initial response", first["http"], first["trace"].get("error", "ok"), flush=True)
-    require(first["http"] == 200 and first["trace"].get("error") != "model_mismatch",
+    error = first["trace"].get("error")
+    require((first["http"] == 200 and error != "model_mismatch")
+            or (resumed and error in {"timeout", "transport_error"}),
             "Check first provider response before continuing")
     require((first["usage"].get("input_tokens") or 0) <= plan["input_bound"],
             "Exceeded planned prompt allowance")

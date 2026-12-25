@@ -34,8 +34,8 @@ class ModalRunTests(unittest.TestCase):
             service_url="https://" + self.host,
         )
         self.body = dict(model=self.job["repo"], messages=[], stream=False, max_tokens=4096)
-        self.connection = self.enterContext(patch.object(runner, "HTTPSConnection"))
-        self.enterContext(patch.object(runner.adapter, "tls_context"))
+        self.connection = self.enterContext(patch.object(runner.modal_worker, "HTTPSConnection"))
+        self.enterContext(patch.object(runner.modal_worker.adapter, "tls_context"))
         self.sleep = self.enterContext(patch.object(runner.time, "sleep"))
 
     def attempt(self, name="000", body=None):

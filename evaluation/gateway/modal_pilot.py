@@ -1,16 +1,15 @@
-"""Prepare, inspect and run the 17-model Modal preview. Offline except for run --live."""
+"""Prepare, inspect and run the 17-model Modal preview. Only the run subcommand connects to Modal."""
 
 import argparse
 from collections import Counter
 import json
-import os
 from pathlib import Path
 import subprocess
 
 from alpha.build import checksum
 from alpha.verify import require
 from ..protocol import digest
-from . import modal_api, modal_grade, modal_run, paired_batch
+from . import modal_api, modal_app, modal_grade, paired_batch
 from .batch_pilot import write
 
 
@@ -55,29 +54,6 @@ def status(folder):
               "locked" if locked else "unlocked")
 
 
-def run_existing(folder, slug):
-    """Use only a matching authenticated endpoint in the approved environment."""
-    plan, _ = modal_run.checked(folder, slug)
-    require(not (folder / f"{slug}.lock.json").exists(), "Model already locked")
-    command = [
-        "modal", "endpoint", "info", plan["endpoint_prefix"] + slug, "--json",
-        "--profile", plan["profile"], "--env", plan["environment"],
-    ]
-    info = json.loads(subprocess.check_output(command, timeout=60))
-    host = modal_run.service_host(plan, slug, info)
-    path = folder / f"{slug}.endpoint.json"
-    if not path.exists():
-        write(path, info, new=True)
-    require(paired_batch._load(path)["endpoint_id"] == info["endpoint_id"], "Changed deployment")
-    key, secret = (os.environ.get("MODAL_PROXY_TOKEN_" + k) for k in ("ID", "SECRET"))
-    require(key and secret, "Set the Modal proxy token environment variables")
-    auth = f"Bearer {key}.{secret}"
-    code, data, _ = modal_run.exchange(host, auth)
-    alias = modal_run.served_model(plan, slug, info)
-    require(code == 200 and any(m["id"] == alias for m in data["data"]), "Model unavailable")
-    modal_run.run(folder, slug, info, auth, concurrency=12 if info["serving_mode"] == "shared" else 24)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
@@ -89,8 +65,10 @@ def main():
     actions.add_parser("status").add_argument("folder", type=Path)
     run = actions.add_parser("run")
     run.add_argument("folder", type=Path)
-    run.add_argument("slug")
-    run.add_argument("--live", action="store_true", required=True)
+    run.add_argument("slugs", nargs="+")
+    mode = run.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--live", action="store_true", help="Run inference through the CellAnalogy App")
+    mode.add_argument("--probe", action="store_true", help="Check model listings from the App only")
     args = parser.parse_args()
     try:
         if args.action == "prepare":
@@ -98,8 +76,8 @@ def main():
         elif args.action == "status":
             status(args.folder)
         else:
-            run_existing(args.folder, args.slug)
-    except (ValueError, OSError, KeyError, subprocess.SubprocessError) as err:
+            modal_app.launch(args.folder, args.slugs, live=args.live)
+    except (ValueError, OSError, KeyError, ImportError, subprocess.SubprocessError) as err:
         parser.exit(1, f"{err}\n")
 
 
