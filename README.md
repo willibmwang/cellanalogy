@@ -426,3 +426,33 @@ Use the full and B+C conditions to measure the added value of A on the same case
 **Scope.** Retrospective research benchmark under development. Human data are observational and the scientific task is population-level generation. Clinical conclusions and prospective validation are outside this screen. The [earlier evidence-revision pilot](docs/evidence-pilot.md) remains separate.
 
 </details>
+
+## Reach Goals / Future Work
+
+The first six tracks ask **what changes a model can generalize across**. CellAnalogy-Agent can run on top of any of them and asks a second question. **Can an AI co-scientist design a useful comparison, learn from the result and improve its prediction?**
+
+| Track | Generalization challenge | Where it stands |
+|---|---|---|
+| **CellAnalogy-Species** | Mouse → human or rhesus macaque → human. Which features of a cell population transfer across species? | [Core tasks](alpha/metadata/paired_core.csv). Compare animal sources while holding the human receiver fixed. |
+| **CellAnalogy-Modality** | RNA ↔ surface protein and RNA ↔ chromatin accessibility. Can relationships observed in the anchors predict a new cell state? | [Four marrow directions](#how-do-we-translate-across-modalities) in the core. |
+| **CellAnalogy-Donor** | Individual → individual. Does the prediction fit the intended donor better than another person? | [Pilot control](docs/paired-batch.md#offline-checks-on-the-selected-pairs). Test specificity by [swapping receiver anchors](docs/mts-minjun.md#m2). |
+| **CellAnalogy-Tissue** | Tissue → tissue. Can the model predict how the same cell type changes between organs? | Proposed. The [spleen holdout](docs/spleen.md) tests species transfer within a new tissue. Here the giver and receiver would be different organs. |
+| **CellAnalogy-Disease** | Healthy → diseased populations. Can changes observed in the anchors predict the disease-associated profile of a withheld cell type? | Proposed. Requires comparable groups matched on tissue, assay and other relevant donor characteristics. |
+| **CellAnalogy-Perturbation** | Untreated → treated populations. Can the model predict the response of a cell type for which it sees only untreated cells? | Proposed. Requires measured controls and treated references under the same intervention conditions across cell types. |
+| **CellAnalogy-Agent** | Can an agent use feedback over multiple turns to improve predictions on hidden cells at fixed cost? | [Scripted pilot](evaluation/rehearsal/V2.md) complete. [Model comparison](docs/mts-anshul.md#a3) planned. |
+
+New biological tracks must meet the same [eligibility rules](docs/design-space.md). At least three distinct donors in each domain must jointly support all anchors and targets after filtering.
+
+### CellAnalogy-Agent and AI co-scientist capabilities
+
+**Can an agent tell when a better practice score is misleading?** A rule that ignores C and returns the same typical receiver cells for every query can achieve low average error. It will always tie on the [paired assignment test](#what-does-a-passing-score-establish). An AI co-scientist should be able to spot this risk, choose a comparison that exposes it and revise its method before seeing the answer.
+
+The [scripted pilot](evaluation/rehearsal/V2.md) illustrates the challenge. Across 738 single-query tasks, practice MMD² improved from **0.45149 to 0.41784** between the first and fourth probes. On hidden cells, the feedback policy scored **0.34738** versus **0.34697** without feedback. Lower is better. We saw no clear improvement on hidden cells.
+
+**The next experiment** tests one part of that capability with the existing eight prediction rules.
+
+1. **Test a method.** Using A and B only, the agent chooses a rule. The environment holds out each anchor population in turn and reports how well the rule predicts it.
+2. **Revise and commit.** The agent tries four distinct rules. Record its preferred rule after 1, 2 and 4 probes. Lock all choices before either target query C appears.
+3. **Measure transfer.** Apply each chosen rule to both queries separately. Compare hidden MMD² and paired pass rate against the same model choosing without feedback under the same budget. D stays private throughout.
+
+**The longer-term goal is to test experimental judgment.** Give the agent a limited budget to propose a hypothesis, choose a control and state what result would change its decision. For example, if it claims to capture donor biology, let it request a donor swap on practice data. Does it revise that claim when the swap makes no difference? Evaluate the decision against held-out evidence and report it separately from generation quality.
