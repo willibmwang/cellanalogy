@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [Anshul · MTS 1](#anshul) | [A1 · Audit scoring and replay](docs/mts-anshul.md#a1). Account for every failed pair and demonstrate one reproducible four-probe run. | Minjun checks the scoring math. | [Environment and evaluation playbook](docs/mts-anshul.md) |
 | [Minjun · MTS 2](#minjun) | [M1 · Match cortex tasks and test copying](docs/mts-minjun.md#m1). Hold the human receiver fixed across both animal sources and measure the copying shortcut on the separate pilot. | Anshul checks the joins and data isolation. | [Biological validation playbook](docs/mts-minjun.md) |
-| [Will · Research lead](#will) | Decide which scientific claims the evidence supports and which comparisons to fund. | Both MTS bring a joint recommendation. | [Study decisions](docs/translation-study.md) |
+| Will · Research lead | Decide which scientific claims the evidence supports and which comparisons to fund. | Both MTS bring a joint recommendation. | [Study decisions](docs/translation-study.md) |
 
 [Setup](#start-from-a-clean-checkout) · [Anshul’s agent prompt](#anshul) · [Minjun’s agent prompt](#minjun) · [Handoff and meeting](#first-joint-check) · [PR checklist](#pull-request-checklist) · [January plan](#joint-review-and-decision-to-scale) · [Reporting rules](#reporting-rules-to-freeze-before-the-paired-run) · [Reproduce the index](#reproduce-the-index)
 
@@ -88,10 +88,6 @@ Paste the output into a new agent session. Ask it to show a diff and test result
 - **Separate the coding agent from the evaluated model.** Give a coding agent the checkout, a prompt below and synthetic examples. Keep credentials, private inputs, cell rows, linkage files, predictions and logs out of its context and out of Git. Use the [organizer workflow](#reproduce-the-index) for measured data. Return reviewed aggregates only.
 - **If you lack the private files**, ship the code, synthetic tests, expected counts and one organizer command. Label measured checks `pending`. The public CSV cannot prove a row-level match. A skipped test is not a pass.
 - **Scope for both first PRs.** Work offline on development tasks. Preserve the original runs, packet order, scorer and [spleen confirmation split](docs/spleen.md). No API submissions, cloud deployments, new cohorts or model training. Existing commands are labeled in the playbooks. Proposed commands become acceptance tests for the code you write.
-
-## Will
-
-The primary question is whether animal observations help predict a human donor’s cells across tissues and cohorts. The second question is whether feedback improves hidden performance at fixed cost. Anshul and Minjun own implementation, daily decisions, cross-review, analysis and first drafts. Escalate a change to scope, success criteria, spending or scientific claims with one recommendation, supporting evidence and its cost. Will makes those decisions and signs off on the paper.
 
 ## Anshul
 

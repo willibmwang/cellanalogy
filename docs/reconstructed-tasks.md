@@ -86,7 +86,7 @@ All four directions reuse the same three people. The assays sample different cel
 
 ### Proposing another task
 
-In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. [Minjun](../CONTRIBUTING.md#minjun) reviews biological validity and statistical assumptions. [Anshul](../CONTRIBUTING.md#anshul) reviews agent observations, actions and scoring code. Bring changes to the study scope, definition of success or spending limits to [Will](../CONTRIBUTING.md#will).
+In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. [Minjun](../CONTRIBUTING.md#minjun) reviews biological validity and statistical assumptions. [Anshul](../CONTRIBUTING.md#anshul) reviews agent observations, actions and scoring code. Bring changes to the study scope, definition of success or spending limits to Will.
 
 ## Two separate extensions
 
