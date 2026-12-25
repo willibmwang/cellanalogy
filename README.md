@@ -2,9 +2,9 @@
 
 **[Live leaderboard ↗](https://willibmwang.github.io/cellanalogy/)** · **[Overleaf project ↗](https://www.overleaf.com/project/6b2e013e75e6ed117c8ce451)** (team access)
 
-**Can a model use the same three anchor populations to predict two different missing cell types in a particular receiver?** CellAnalogy tests generalization across species and assays. Our primary question is whether animal measurements help a model predict a human donor's cells. Our secondary question is whether feedback on the anchors improves a scientific agent's predictions at fixed cost.
+**CellAnalogy tests whether models can generate single-cell measurements across species, donors and assays.** Does observing an animal cell population help predict its counterpart in a human donor? Can RNA measurements reveal how a missing population would look on a surface-protein panel? We also test whether feedback on the observed populations improves predictions at fixed cost.
 
-[A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Pilot results](#most-recent-results-live) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
+[How the task works](#a-is-to-b-as-c-is-to-d) · [Cross-modal translation](#how-do-we-translate-across-modalities) · [Pilot results](#most-recent-results-live) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
 
 ## Main benchmark
 
@@ -22,21 +22,62 @@ A **contrast** is one transfer direction and one unordered pair of target labels
 
 ### A is to B as C is to D
 
-![The model sees 32 mouse anchor cells in A, 32 human anchor cells in B and 16 mouse T cells in C. It generates eight human T-cell profiles in D. Only the evaluator sees the eight real human T cells.](docs/figures/abcd.png)
+**Given mouse T cells, can a model generate T-cell profiles that resemble those of one particular human donor?** In the diagram, the model can compare B cells, natural killer cells and monocytes across both species. It must decide which differences between mouse and human also apply to T cells.
 
-The diagram illustrates **one request**. A paired task keeps A and B fixed and repeats the request with a different target cell type in C. The model sees each request in isolation. [Vector PDF](docs/figures/abcd.pdf) · [Editable source](tools/abcd.py)
+![The model sees 32 mouse anchor cells in A, 32 human anchor cells in B and 16 mouse T cells in C. It generates eight human T-cell profiles. Only the evaluator sees the eight real human T cells.](docs/figures/abcd.png)
 
-For example, one adipose task uses macrophages, monocytes and endothelial cells as anchors. Given mouse adipocytes in one request and mouse preadipocytes in another, can the model predict both populations in the same human donor?
+The diagram shows one request. [Vector PDF](docs/figures/abcd.pdf) · [Editable source](tools/abcd.py)
 
-| One paired task | Giver | Receiver |
+| Population | Giver · where the target is observed | Receiver · where the target is missing |
 |---|---|---|
-| Shared context | **A** · 32 cells across three anchor types | **B** · 32 cells of the same types |
-| First independent request | **C₁** · 16 cells of a fourth type | Generate eight profiles for comparison with **D₁** |
-| Second independent request | **C₂** · 16 cells of a fifth type | Generate eight profiles for comparison with **D₂** |
+| Three shared populations called **anchors** | **A** · 32 cells in blocks of 11, 11 and 10 | **B** · 32 cells in the same population order |
+| One new population | **C** · 16 cells of a fourth type | The model generates eight profiles. The evaluator compares them with **D**, eight hidden real cells. |
 
-Split each anchor block 11/11/10. Both targets and all three anchors require at least three jointly eligible donors per side. Each D has eight held-out cells and at least eight additional unused cells for calibration. In cross-assay transfers A and B use paired measurements of the same cells. C and D are disjoint. [How pairs are reconstructed](docs/reconstructed-tasks.md)
+Each **paired task** contains two independent requests with identical A and B. Only C changes. In one adipose tissue task, the anchors are macrophages, monocytes and endothelial cells. The first request supplies mouse adipocytes and the second supplies mouse preadipocytes. Can the model generate both populations for the same human donor?
 
-A frozen model gets one A/B/C packet and returns an 8 × 64 matrix of nonnegative integer counts. Keep D, cell-type labels, donor identifiers, the other query and earlier predictions outside the model's context. A fitted method may learn from A/B only and must commit before C. These restrictions describe the episode. Pretraining exposure to public atlases is unknown.
+The [model input](evaluation/protocol.py) includes tissue, species, assay, feature names and anchor block sizes. Cell-type labels, donor identifiers and D stay hidden. A frozen model receives A/B/C together. A fitted method learns from A/B alone and commits before seeing C. The target is unseen on the receiver side **within the task**. Pretraining exposure is unknown.
+
+#### How do we translate across modalities?
+
+Across species, A and B correspond by cell type. There is no individual human cell paired with a particular mouse cell. In [human bone marrow](https://proceedings.mlr.press/v176/lance22a.html), each row of A and the corresponding row of B measure **the same cell in two different ways**.
+
+| Assay | Translation in both directions | [Pairs per direction](alpha/metadata/paired_core.csv) |
+|---|---|---:|
+| [CITE-seq](https://www.nature.com/articles/nmeth.4380) | RNA transcript counts ↔ antibody tag counts measuring surface proteins | 1,008 |
+| Multiome | RNA transcript counts ↔ ATAC counts measuring accessibility of DNA regions | 180 |
+
+**For example, predict surface proteins from RNA.** In one marrow task, A contains RNA profiles from 11 CD14+ monocytes, 11 natural killer cells and 10 transitional B cells. B contains the protein measurements for those same 32 cells. Now change only C.
+
+| Request | RNA shown in C | What to generate using B’s protein panel |
+|---|---|---|
+| 1 | 16 activated CD4+ T cells | Eight activated CD4+ T-cell profiles |
+| 2 | 16 naive CD4+ T cells | Eight naive CD4+ T-cell profiles |
+
+The labels above are for the reader. **Neither CD4+ state appears in the anchors.** All cells in this task come from one donor and batch, but C and D contain different cells. The model predicts a fresh sample from the target population. There is no row-by-row answer key for C.
+
+Both assays also run in reverse, with RNA as the output. [CITE-seq and Multiome](alpha/README.md#sampling-and-interpretation) sample different cells from the same three people, so the core excludes direct protein ↔ accessibility transfer.
+
+[Task eligibility](docs/reconstructed-tasks.md#capacity-under-the-real-cell-eligibility-rule) requires at least three donors per side who each support all three anchors and both targets. Each target also needs eight unused receiver cells for real-cell comparisons.
+
+#### What generalization gap must the model overcome?
+
+**The missing piece is the combination of population and domain.** B shows how the receiver looks for other populations. C shows the target in the giver. The model must use the relationship between A and B to decide which differences in C should survive the transfer.
+
+- **A perfect fit on the anchors can fail on a new cell type.** A relationship between RNA and protein counts that holds for monocytes, natural killer cells and B cells may change in T cells. Which differences between activated and naive T cells will still be detectable on this donor’s protein panel?
+- **The columns change meaning.** A and C share 64 features. B, the generated profiles and D use the [receiver’s 64 features](alpha/export.py) in the same order. We select features from the anchors alone, so a marker specific to the target can be missing. Even for RNA → RNA, animal and human panels in the pilot shared a median of just 14 feature names after ignoring case.
+- **The average cell can be misleading.** Suppose half the cells have counts (8, 0) for two markers and half have (0, 8). Generating (4, 4) in every row gets both means exactly right but invents co-expression in every cell. Eight generated cells must capture variation, and the eight real cells are themselves a small sample.
+
+#### What does a passing score establish?
+
+The evaluator compares each generated **8 × 64 matrix of nonnegative integer counts** with both hidden populations using [squared maximum mean discrepancy (MMD²)](evaluation/mmd.py). Lower values indicate closer agreement between sets of cells. Row order does not matter.
+
+A [pair passes](docs/paired-batch.md#reading-the-scorecard) when both outputs are valid, the correct assignment has lower average MMD² than swapping them, and **each** prediction beats a fixed draw of eight cells from B. Identical predictions tie on the swap test and fail. We also compare that loss with the MMD² between two real samples of the same population.
+
+**What the [pilot](leaderboard/results.json) showed.** GPT-6.3 Astra returned valid outputs for every request. It solved **21/23** human donor pairs, **8/24** animal → human pairs and **4/12** cross-assay pairs. Tissues, targets and feature alignment differ across groups, so these scores alone cannot isolate the effect of changing species or assay.
+
+On the human donor tasks, both sides use the same genes in the same order. Simply copying the first eight cells of C solved [19/23 pairs](#minjun) without looking at the receiver.
+
+**Does the model learn something specific to this person?** That is the question for personalized medicine. The [planned donor test](docs/mts-minjun.md#m2) keeps the giver, target and hidden reference fixed. We swap in another donor’s anchors and measure whether the prediction gets worse.
 
 ### What belongs in each evaluation?
 
