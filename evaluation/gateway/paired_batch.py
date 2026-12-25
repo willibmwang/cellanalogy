@@ -12,7 +12,7 @@ import secrets
 from alpha.export import Reader
 from alpha.build import checksum
 from alpha.verify import require
-from .. import paired, paired_score
+from .. import paired, paired_report, paired_score
 from ..protocol import digest
 from . import batch_pilot as pilot
 from .adapter import KEYS, cost
@@ -95,16 +95,44 @@ def plan(raw, ids, models, controls):
     )
 
 
-def prepare(folder, models=DEFAULT_MODELS):
+def prepare(folder, models=DEFAULT_MODELS, *, trials=1):
     """Build and audit locally. Only frozen wire messages enter the provider payloads."""
+    require(trials in (1, paired_report.TRIALS), "Expected a pilot or three trials")
     if folder.exists():
         raise FileExistsError("Choose a new paired stage")
     reader = Reader()
     pairs = paired.build(reader)
     raw = paired.serialize(pairs)
     controls = paired_score.controls(reader, pairs)["summary"]
-    ids = [secrets.token_hex(16) for _ in range(paired.N)]
-    manifest = plan(raw, ids, models, controls)
+    ids = [[secrets.token_hex(16) for _ in range(paired.N)] for _ in range(trials)]
+    plans = [plan(raw, keys, models, controls) for keys in ids]
+    if trials == 1:
+        _write_trial(folder, plans[0], ids[0], raw, controls)
+        return plans[0]
+    folder.mkdir(parents=True, mode=0o700, exist_ok=False)
+    (folder / ".gitignore").write_text("*\n")
+    series = _series(plans)
+    for path, manifest, keys in zip(_trial_dirs(folder), plans, ids, strict=True):
+        _write_trial(path, dict(manifest, series_sha256=digest(series)), keys, raw, controls)
+    pilot.write(folder / "series.json", series, new=True)
+    return series
+
+
+def _trial_dirs(folder):
+    return [folder / f"trial-{n + 1}" for n in range(paired_report.TRIALS)]
+
+
+def _series(plans):
+    """Bind the three stages and reporting rule before results are available."""
+    return dict(
+        schema=paired_report.SCHEMA,
+        report_sha256=checksum(Path(paired_report.__file__)),
+        plans_sha256=[digest(p) for p in plans],
+        reserved_micro=sum(p["reserved_micro"] for p in plans),
+    )
+
+
+def _write_trial(folder, manifest, ids, raw, controls):
     folder.mkdir(parents=True, mode=0o700, exist_ok=False)
     (folder / ".gitignore").write_text("*\n")
     with (folder / "requests.jsonl").open("xb") as stream:
@@ -122,7 +150,6 @@ def prepare(folder, models=DEFAULT_MODELS):
         ),
         new=True,
     )
-    return manifest
 
 
 def verify(folder, *, authorize=False, retrieval=False):
@@ -134,6 +161,11 @@ def verify(folder, *, authorize=False, retrieval=False):
     require(not (folder / "requests.jsonl").is_symlink(), "Invalid request path")
     raw = (folder / "requests.jsonl").read_bytes()
     expected = plan(raw, ids, list(manifest["models"]), controls)
+    if "series_sha256" in manifest:
+        if retrieval and not authorize:
+            expected["series_sha256"] = manifest["series_sha256"]
+        else:
+            expected["series_sha256"] = digest(_load(folder.parent / "series.json"))
     if retrieval and not authorize:
         # Retrieving expiring results must not depend on having the old grader checked out.
         expected["grader_sha256"] = manifest["grader_sha256"]
@@ -208,6 +240,9 @@ def _collect(folder, client, info, receipt, manifest, ids):
 def run(folder, action, client):
     """Provider calls are limited to a reviewed stage and a single named provider."""
     require(action in ("submit", "status", "collect"), "Unknown provider operation")
+    if action == "submit" and (folder.parent / "series.json").exists():
+        require(folder in _trial_dirs(folder.parent), "Unexpected trial directory")
+        _verify_trials(folder.parent)
     raw, ids, manifest = verify(folder, authorize=action == "submit", retrieval=action != "submit")
     jobs = {m: j for m, j in manifest["models"].items() if j["provider"] == client.provider}
     require(jobs, "No planned jobs for that provider")
@@ -258,11 +293,17 @@ def _locked(folder, ids, manifest):
 
 
 def grade(folder):
+    """Original standalone entry point. A series is always graded together."""
     raw, ids, manifest = verify(folder)
+    require("series_sha256" not in manifest, "Use the series root for scoring")
     locked = _locked(folder, ids, manifest)
     reader = Reader()
     pairs = paired.build(reader)
     require(paired.serialize(pairs) == raw, "Grading roster differs from submission")
+    return _grade_trial(folder, raw, manifest, locked, reader, pairs)
+
+
+def _grade_trial(folder, raw, manifest, locked, reader, pairs):
     keys = [sha256(line).hexdigest() for line in raw.splitlines()]
     scores = {}
     for model, run_data in locked.items():
@@ -283,6 +324,53 @@ def grade(folder):
     return scores
 
 
+def _verify_trials(folder, *, locked=False):
+    """Check the complete panel before any trial is graded against hidden targets."""
+    _check_directory(folder)
+    require(not (folder.parent / "series.json").exists(), "Use the series root for scoring")
+    series = (folder / "series.json").exists()
+    paths = _trial_dirs(folder) if series else [folder]
+    plans, inputs = [], []
+    request_ids, batch_ids = set(), set()
+    for path in paths:
+        raw, ids, manifest = verify(path)
+        require(("series_sha256" in manifest) == series, "Expected a complete series")
+        if plans:
+            require(manifest["models"].keys() == plans[0]["models"].keys(), "Different model panels")
+            require(manifest["controls_sha256"] == plans[0]["controls_sha256"], "Different controls")
+        require(request_ids.isdisjoint(ids), "Repeated request IDs across trials")
+        request_ids.update(ids)
+        plans.append(manifest)
+        if locked:
+            predictions = _locked(path, ids, manifest)
+            for name, data in predictions.items():
+                key = (manifest["models"][name]["provider"], data["batch_id"])
+                require(key[1] and key not in batch_ids, "Missing or repeated provider batch")
+                batch_ids.add(key)
+            inputs.append((path, raw, manifest, predictions))
+    if series:
+        base_plans = [{k: v for k, v in p.items() if k != "series_sha256"} for p in plans]
+        require(_load(folder / "series.json") == _series(base_plans), "Trial plan or reporter changed")
+    return inputs, plans
+
+
+def report(folder):
+    """Regrade locked predictions offline. Never replace an earlier score artifact."""
+    inputs, plans = _verify_trials(folder, locked=True)
+    reader = Reader()
+    pairs = paired.build(reader)
+    raw = paired.serialize(pairs)
+    require(all(t[1] == raw for t in inputs), "Grading roster differs from submission")
+    card = paired_report.scorecard([_grade_trial(*trial, reader, pairs) for trial in inputs])
+    card["release"] = plans[0]["release"]
+    path = folder / "scorecard.json"
+    if path.exists():
+        require(_load(path) == card, "Refusing to overwrite a different scorecard")
+    else:
+        pilot.write(path, card, new=True)
+    return card
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -290,46 +378,35 @@ def main():
     )
     parser.add_argument("folder", type=Path)
     parser.add_argument("--models", nargs="+", choices=tuple(PROVIDER), help="Only for prepare")
+    parser.add_argument("--trials", type=int, choices=(1, paired_report.TRIALS), help="Only for prepare")
     parser.add_argument("--provider", choices=pilot.PRICES)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     online = args.action in ("submit", "status", "collect")
     if online != args.live or online != bool(args.provider):
         parser.error("Specify --provider and --live only for submit, status or collect")
-    if args.models and args.action != "prepare":
-        parser.error("--models is only for prepare")
+    if (args.models or args.trials) and args.action != "prepare":
+        parser.error("--models and --trials are only for prepare")
     try:
         if online:
             token = os.environ.get(KEYS[args.provider])
             require(token, "Missing provider credential")
             run(args.folder, args.action, Client(args.provider, token))
         elif args.action == "score":
-            for model, report in grade(args.folder).items():
-                summary = report["summary"]
-                print(
-                    model,
-                    "solved",
-                    summary["solved"],
-                    "/",
-                    summary["pairs"],
-                    "weighted %",
-                    summary["weighted_pass_pct"],
-                    "rank eligible",
-                    summary["eligible_for_rank"],
-                )
+            paired_report.display(report(args.folder))
         else:
             if args.action == "prepare":
-                prepare(args.folder, args.models or DEFAULT_MODELS)
-            _, _, manifest = verify(args.folder)
+                prepare(args.folder, args.models or DEFAULT_MODELS, trials=args.trials or 1)
+            _, plans = _verify_trials(args.folder)
             print(
                 "Offline validation passed.",
-                paired.N,
+                len(plans), "trial(s),", paired.N * len(plans),
                 "requests per model.",
                 "Planned USD reservation:",
-                manifest["reserved_micro"] / 1e6,
+                sum(p["reserved_micro"] for p in plans) / 1e6,
             )
-            for model, job in manifest["models"].items():
-                print(model, "USD", job["reserved_micro"] / 1e6)
+            for model in plans[0]["models"]:
+                print(model, "USD", sum(p["models"][model]["reserved_micro"] for p in plans) / 1e6)
     except (ValueError, OSError, ProviderError) as err:
         parser.exit(1, f"{err}\n")
 

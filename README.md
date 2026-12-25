@@ -42,7 +42,7 @@ A frozen model gets one A/B/C packet and returns an 8 × 64 matrix of nonnegativ
 |---|---|
 | [Development atlas](alpha/metadata/README.md#task-atlas) | 49,837 cells and nuclei, 62 study donors, 79 cell-type labels and 24,190 single-query episodes across 24 directions. This is the source pool. |
 | [Original frontier pilot](docs/frontier-pilot.md) | Completed for six retained models on 101 single-query tasks each. It contains no fixed-anchor target pairs. |
-| [Reconstructed preview](docs/paired-batch.md) | 59 pairs, 118 inputs per model. All three arms passed offline validation, including 23 human donor controls outside the core. The paired OpenAI and Anthropic runs await approval. |
+| [Reconstructed preview](docs/paired-batch.md) | Astra 6.3 and Opus 5.6 completed one development trial each on 59 pairs, including 23 human donor controls outside the core. The [scorecard](docs/paired-batch.md#reading-the-scorecard) reanalyzes the same 118 inputs per model. |
 | [Extensions](docs/reconstructed-tasks.md#two-separate-extensions) | Human lung across cohorts (9,762 possible rotations) and two-anchor prostate (18). Report separately. Chemistry changes with lung cohort, and prostate changes the anchor budget. |
 | [Spleen confirmation](docs/spleen.md) | 36 mouse → human single-query episodes and 36 reverse episodes in previously unused donors. Keep sealed through method selection. |
 
@@ -137,7 +137,7 @@ The candidate set contains 18 matched comparisons across six target contrasts an
 | Proposed milestone | Anshul | Minjun |
 |---|---|---|
 | **Dec 31** | Deliver the tested scorer, offline replay, model recommendation and cost estimate. | Freeze task definitions, difficulty groups, donor splits, exclusions and analysis plan. Review the offline controls. |
-| **Jan 1–7** | Quote the [59-pair preview](docs/reconstructed-tasks.md#a-fixed-budget-candidate). After data and budget approval, run one OpenAI and one Anthropic model, 118 generations each. Lock outputs before grading. | Verify the 24 animal → human, 23 human donor and 12 cross-assay pairs before launch. Grade the pilot and report coverage and uncertainty. |
+| **Jan 1–7** | Reconcile the pilot and quote [three fresh trials](docs/paired-batch.md#prepare-on-the-organizer-host) at 354 generations per model. Run only after data and budget approval. | Review the 24 animal → human, 23 human donor and 12 cross-assay pairs. Check the failure counts, coverage and uncertainty in the pilot. |
 | **Jan 8–15** | Run approved comparisons, ablations and the separately approved feedback study. Track cost and completion. | Grade locked runs and compare tissues, cohorts, donors and assays. Check whether observed difficulty matches predictions. |
 | **Jan 16–19** | After method lock, collect authorized confirmation outputs before inspecting any results. Reproduce the feedback curves. | Report the three human spleen receivers individually. Describe the limits of confirmation within existing studies. |
 | **Jan 20–26** | Reproduce the run records and figures. Finish the methods and agent results. | Reproduce the leaderboard and biological analyses. Assemble the anonymous draft and check claims against the tables. |
@@ -148,8 +148,9 @@ Anshul checks submission requirements and flags any author actions early. Minjun
 
 ### Reporting rules to freeze before the paired run
 
-- **Fidelity first.** Rank valid predictions by raw MMD² against measured D. Lower is better. Count each distinct input once per model and seed for fidelity. Require at least 95% valid outputs in every contributing direction for an aggregate rank. Invalid predictions have no raw distance and fail their pair. Report unique-input coverage and pair coverage separately.
-- **Paired success.** Report solved pairs out of all assigned pairs and a donor-balanced percentage. Average repeats within pair, then pairs within receiver donor and target contrast, contrasts within donor, donors within direction and directions within transfer family. Lead with animal → human. The preview's 50/25/25 weights include a human donor arm absent from the core. The 40–60% design goal applies to the preview. Publish results wherever they land.
+- **Primary pass rate.** Every assigned pair counts equally. Divide passes by all pair attempts across three fresh trials. Missing or invalid generations fail the pair. The December preview has one trial. Its [new scorecard](evaluation/paired_report.py) is a post hoc analysis. Preserve the original 50/25/25 report for comparison.
+- **Donor-balanced pass rate.** Average repeats within pair, then pairs within receiver donor and target contrast, contrasts within donor, donors within direction and directions within transfer family. Weight families by their share of assigned pairs. Show animal → human separately. The preview has one target contrast per direction in each family. The full core reuses inputs and needs its own replay.
+- **Distributional fidelity and coverage.** Rank valid predictions by raw MMD² against measured D. Lower is better. Report the mean over valid generations and the mean over inputs valid for all models in the same trial. Count each distinct input once per model and trial for fidelity. Require at least 95% valid outputs in every contributing direction for an aggregate rank. Show valid generations and complete pairs separately.
 - **Real-cell comparison.** Separately report how often loss falls within 10% of mean real-redraw loss against the same D, plus the [direction-level statistical test](evaluation/README.md#ranking-and-statistical-decisions). Keep the donor as the unit of uncertainty. Show leave-one-donor-out ranges and treat groups with three to five receivers as descriptive. No percentage is a calibrated probability of patient benefit.
 
 ### Reproduce the index

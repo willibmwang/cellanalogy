@@ -131,6 +131,85 @@ class TransportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch.verify(self.folder)
 
+    def test_series_is_bound_to_three_fresh_plans(self):
+        root = self.folder.parent / "series"
+        manifest = batch.prepare(root, trials=3)
+        self.assertEqual(manifest["reserved_micro"], 3 * self.manifest["reserved_micro"])
+        trials = batch._trial_dirs(root)
+        self.assertEqual(len(batch._verify_trials(root)[1]), 3)
+        with self.assertRaisesRegex(ValueError, "series root"):
+            batch.grade(trials[0])
+        with self.assertRaisesRegex(ValueError, "series root"):
+            batch.report(trials[0])
+        client = fake_client(batch.DEFAULT_MODELS[0])
+        with self.assertRaisesRegex(ValueError, "approval"):
+            batch.run(trials[0], "submit", client)
+        approve_mock_stage(trials[0])
+        (root / "series.json").unlink()
+        with self.assertRaisesRegex(ValueError, "series.json"):
+            batch.run(trials[0], "submit", client)
+        with self.assertRaisesRegex(ValueError, "series.json"):
+            batch.report(trials[0])
+        client.create.assert_not_called()
+        with self.assertRaises(ValueError):
+            batch.prepare(root.parent / "two", trials=2)
+
+    def test_series_requires_all_locks_and_distinct_provider_jobs(self):
+        root = self.folder.parent / "series"
+        model = batch.DEFAULT_MODELS[0]
+        batch.prepare(root, [model], trials=3)
+        for i, trial in enumerate(batch._trial_dirs(root)):
+            approve_mock_stage(trial)
+            _, ids, _ = batch.verify(trial)
+            client = fake_client(model)
+            # Repeat the second job ID in the third trial.
+            job = "job_" + str(min(i, 1))
+            client.create.return_value["id"] = client.status.return_value["id"] = job
+            client.results.return_value = [response(client.provider, model, ids[0], 2)]
+            with redirect_stdout(io.StringIO()):
+                batch.run(trial, "submit", client)
+                batch.run(trial, "collect", client)
+            with patch.object(batch, "_grade_trial") as grade, self.assertRaisesRegex(
+                ValueError, "receipt" if i < 2 else "repeated provider batch"
+            ):
+                batch.report(root)
+            grade.assert_not_called()
+        self.assertFalse((root / "scorecard.json").exists())
+
+    def test_series_scores_all_trials_and_preserves_earlier_reports(self):
+        root = self.folder.parent / "series"
+        model = batch.DEFAULT_MODELS[0]
+        batch.prepare(root, [model], trials=3)
+        for i, trial in enumerate(batch._trial_dirs(root)):
+            approve_mock_stage(trial)
+            _, ids, _ = batch.verify(trial)
+            client = fake_client(model)
+            client.create.return_value["id"] = client.status.return_value["id"] = f"job_{i}"
+            client.results.return_value = [response(client.provider, model, ids[0], i)]
+            with redirect_stdout(io.StringIO()):
+                batch.run(trial, "submit", client)
+                batch.run(trial, "collect", client)
+
+        def fake_score(reader, pairs, predictions):
+            targets = [
+                dict(request_sha256=k, valid=False, status="missing", within_10pct=False)
+                for k in list(predictions)[:2]
+            ]
+            row = dict(pair=1, arm="test", direction="d", donor=1, passed=0, valid=False,
+                       targets=targets)
+            return dict(rows=[row])
+
+        with patch.object(batch.paired_score, "score", side_effect=fake_score), patch.object(
+            batch.paired_score, "add_ranks"
+        ):
+            card = batch.report(root)
+            self.assertEqual(card["trials"], 3)
+            self.assertEqual(card["models"][model]["overall"]["pair_attempts"], 3)
+            self.assertEqual(card, batch.report(root))
+            (root / "scorecard.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "different scorecard"):
+                batch.report(root)
+
     def test_interrupted_submit_not_retried(self):
         client = fake_client(batch.DEFAULT_MODELS[0])
         approve_mock_stage(self.folder)

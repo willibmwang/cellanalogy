@@ -12,13 +12,14 @@
 * [MMD² results and figure](../evaluation/results/mmd/README.md) report five local baselines, matched target and donor interventions, five-seed controls and the separate 10% margin calculation. The interval estimates quantify sampling across observed receiver donors conditional on the giver design. The system supplies no calibrated per-prediction confidence.
 * [Spleen](spleen.md) contains previously unused study donors and an unscored tissue slice from the existing studies. Its 36 primary mouse-to-human episodes test transfer to three people. Keep each donor visible in the organizer analysis. This small sample supports descriptive confirmation only.
 * [Frontier pilot](frontier-pilot.md) documents the six-model OpenAI and Anthropic comparison and approval gates. Fit only on A/B if fitting is allowed. For frozen direct generation, the host commits the A/B prefix and sends a single stateless request including C. It cannot undo pretraining. Keep the resulting tracks separate.
+* The [paired preview](paired-batch.md#reading-the-scorecard) has one trial per model for Astra 6.3 and Opus 5.6. Equal-pair aggregation and the task-proportional donor analysis were chosen after viewing the pilot. Preserve the original weighting and report this change. Use separate, prospectively specified trials for replication.
 
 ## Decision points before January 27
 
 | Target date | Deliverable or decision |
 |---|---|
 | Dec 24–31 | Review the measured study and verify author OpenReview profiles. Freeze MMD², eligibility, model versions, masking, output rules, feedback arms, costs and the donor exclusions before any paid evaluation. |
-| Jan 1–7 | Keep the completed 101-task pilot separate. After a new budget and data review, the proposed paired pilot uses 118 generations per model. Inspect all completion failures and token usage. The feedback study requires separate approval. |
+| Jan 1–7 | Keep the completed 101-task pilot separate. Review failures and usage from the paired preview. Three fresh trials on 59 pairs require 354 generations per model and new budget and data approval. The feedback study requires separate approval. |
 | Jan 8–15 | Decide on scale from observed costs and completion. Prioritize animal-to-human transfer across tissues and cohorts, then paired assay directions. Record exact model revisions, repeated seeds and failures. Avoid tuning the scorer or reallocating budget toward easy directions. |
 | Jan 16–19 | After method lock, collect all authorized confirmation outputs before inspecting any outcomes. Keep development and confirmation tables separate. Describe cohort and technical confounding, annotation compatibility and small donor counts. |
 | Jan 20–26 | Human authors check claims against tables, document AI assistance, prepare an anonymous workshop PDF, inspect appendices and verify reviewer and attendance obligations. Use only results actually collected. |
