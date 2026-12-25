@@ -4,6 +4,8 @@
 
 The original [101-task pilot](frontier-pilot.md) has one target per direction and no two queries on identical A/B. It cannot be rescored as this experiment. Keep its assignments, scores and failures intact. [Raw generated-versus-D MMD²](../evaluation/README.md#ranking-and-statistical-decisions) stays the primary fidelity measure. Keep the [10% real-cell comparison](../evaluation/results/mmd/README.md#a-descriptive-score-out-of-100) and formal direction-level inference separate. A paired pass makes a weaker claim than agreement with real-cell variation.
 
+The [reconstructed roster](reconstructed-tasks.md) explores a second way to select 59 pairs. The controls below refer to the first proposal only.
+
 ## What earns a pass
 
 One task contains two independent generations. Give the same model the same A and B in isolated calls with different query populations C₁ and C₂. Both types are absent from the anchors. Keep the tissue, donor on each side, ordered feature panels, anchor rows, instructions and budgets identical. The model sees only one query per call. Hide the pairing, order, cell-type labels, other answers and receiver samples D₁ and D₂. Keep the original frozen A/B prefix and named features. Any fitting in a separate fitted track must finish on A/B before C is visible.
