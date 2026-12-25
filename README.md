@@ -2,7 +2,7 @@
 
 **Can a model use a few anchor populations to generate the missing cells of a particular donor across species and assays?**
 
-[Measured MMD² results](evaluation/results/mmd/README.md) · [Study decisions](docs/translation-study.md) · [Paired pilot plan](docs/paired-pilot.md) · [Evaluation protocol](evaluation/README.md) · [Spleen confirmation](docs/spleen.md) · [Feedback experiment](evaluation/rehearsal/V2.md) · [Frontier pilot](docs/frontier-pilot.md)
+[Measured MMD² results](evaluation/results/mmd/README.md) · [Task atlas](alpha/metadata/README.md#task-atlas) · [Study decisions](docs/translation-study.md) · [Paired pilot plan](docs/paired-pilot.md) · [Evaluation protocol](evaluation/README.md) · [Spleen confirmation](docs/spleen.md) · [Feedback experiment](evaluation/rehearsal/V2.md) · [Frontier pilot](docs/frontier-pilot.md)
 
 The strongest of five local baselines by raw MMD² ignored the requested cell type. Resampling the receiver anchors scored 0.3406 on the **7,894 animal-to-human episodes** eligible for a paired real-cell comparison. Another eight real cells scored 0.0658. No baseline established the 10% margin. Changing the query while holding both anchors constant reveals whether a model actually follows the requested type.
 

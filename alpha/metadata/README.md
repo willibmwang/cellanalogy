@@ -4,6 +4,24 @@
 
 [Species](species.csv) · [Sources](sources.csv) · [Cell types](cell_types.csv) · [Donors](donors.csv) · [Human receiver templates](human_receiver_templates.csv) · [Summary](summary.json)
 
+## Task atlas
+
+**Lung and cortex account for 20,596 of 24,190 development episodes (85.1%).** The 101 single-query pilot tasks come from this pool. The proposed follow-up counts a pair of queries on the same anchors as one task. Its totals describe a separate design and should not be added to the release.
+
+| Tissue | Directions | Templates | Episodes | Of these, animal → human | Completed pilot per model | Proposed pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Lung | 10 | 2,132 | 11,380 | 5,395 | 48 | 29 |
+| Cortex (middle temporal gyrus) | 6 | 3,072 | 9,216 | 3,072 | 18 | 12 |
+| Bone marrow | 4 | 1,000 | 3,000 | 0 | 12 | 12 |
+| Adipose | 2 | 88 | 576 | 288 | 17 | 6 |
+| Prostate | 2 | 6 | 18 | 9 | 6 | 0 |
+| **Total** | **24** | **6,298** | **24,190** | **8,764** | **101** | **59** |
+
+- **Development.** Animal → human and the reverse each contribute 8,764 episodes. Another 3,662 transfer between animal species. All 3,000 cross-assay episodes come from three human marrow donors, with RNA ↔ protein and RNA ↔ chromatin accessibility. [Counts by direction](../releases/alpha-003.json)
+- **Completed pilot.** Each of the six retained models received one template per direction across its donor rotations. The 101 tasks consist of 29 animal → human, 43 human → animal, 17 animal → animal and 12 cross-assay generations. [Pilot protocol](../../docs/frontier-pilot.md)
+- **Proposed paired pilot.** The design has 24 animal → human, 23 human donor → human donor and 12 cross-assay pairs. Each model would generate 118 populations. Prostate has four shared labels, enough for three anchors and one target. A paired task needs a fifth label. [Selection and controls](../../docs/paired-pilot.md)
+- **Separate confirmation.** The [spleen holdout](../../docs/spleen.md) contains 36 mouse → human and 36 reverse episodes. Those data remain unscored and outside the development counts.
+
 ## Who and what is represented?
 
 | Species | Cells or nuclei | Study donors | Cell-type labels | Used as targets | Anchor only |
