@@ -9,13 +9,13 @@ from urllib.parse import urlsplit
 from alpha.build import checksum
 from alpha.verify import require
 from ..protocol import digest, encode
-from . import modal_api, modal_grade, modal_worker
+from . import modal_api, modal_format, modal_grade, modal_stream, modal_validation, modal_worker
 from . import paired_batch as batch
 from .batch_pilot import stamp, write
 from .modal_worker import exchange
 
 
-def checked(folder, model):
+def checked(folder, model, service=None):
     raw, plan = modal_grade._stage(folder)
     review = batch._load(folder / "approval.json")
     require(
@@ -24,9 +24,13 @@ def checked(folder, model):
         "Missing approval for this Modal plan",
     )
     require(plan["api_sha256"] == checksum(Path(modal_api.__file__)), "Changed API adapter")
+    policy = plan.get("output_policy", "provider_default")
+    if policy == modal_format.STREAM_POLICY:
+        check_stream_policy(plan)
+        modal_validation.check_trial(folder, plan, review, model, service)
     job = plan["models"][model]
     bodies = [
-        modal_api.make_body(job["repo"], json.loads(line), max_tokens=plan["max_tokens"])
+        modal_format.request_body(job["repo"], json.loads(line), policy, plan["max_tokens"])
         for line in raw.splitlines()
     ]
     require(
@@ -37,7 +41,16 @@ def checked(folder, model):
     return plan, bodies
 
 
+def check_stream_policy(plan):
+    require(plan["stream_sha256"] == checksum(Path(modal_stream.__file__))
+            and plan["concurrency"] == 2 and plan["max_tokens"] is None
+            and (plan["first_data_seconds"], plan["idle_seconds"], plan["wall_seconds"])
+            == (900, 600, 3600), "Changed streaming policy or transport")
+
+
 def service_host(plan, model, info):
+    if plan.get("output_policy") == modal_format.STREAM_POLICY:
+        check_stream_policy(plan)
     job = plan["models"][model]
     url = urlsplit(info["service_url"])
     require(
@@ -95,9 +108,14 @@ def attempt(path, body, host, authorization, deadline, *, submit=None):
     return record
 
 
+def stream_window(plan):
+    waves = 1 + (plan["requests"] - 1 + plan["concurrency"] - 1) // plan["concurrency"]
+    return waves * (plan["wall_seconds"] + 300)
+
+
 def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, submit=None):
     """Record the first request as part of the pilot and then process the rest."""
-    plan, bodies = checked(folder, model)
+    plan, bodies = checked(folder, model, info)
     host = service_host(plan, model, info)
     alias = served_model(plan, model, info)
     bodies = [dict(body, model=alias) for body in bodies]
@@ -105,6 +123,10 @@ def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, sub
     where.mkdir(mode=0o700, exist_ok=True)
     batch._check_directory(where)
     limit = 10800 if submit is not None else 3600
+    if plan.get("output_policy") == modal_format.STREAM_POLICY:
+        require(submit is not None and concurrency == plan["concurrency"], "Use the streaming App")
+        # The first request is serial. Leave room for one full wall budget per wave.
+        limit = stream_window(plan)
     require(1 <= concurrency <= 32 and 0 < seconds <= limit, "Invalid execution bounds")
     deadline = time.monotonic() + seconds
 
@@ -115,9 +137,14 @@ def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, sub
     first = generate(0)
     print(model, "initial response", first["http"], first["trace"].get("error", "ok"), flush=True)
     error = first["trace"].get("error")
-    require((first["http"] == 200 and error != "model_mismatch")
-            or (resumed and error in {"timeout", "transport_error"}),
-            "Check first provider response before continuing")
+    if plan.get("output_policy") == modal_format.STREAM_POLICY:
+        require(first["http"] == 200 and first["trace"].keys() == {"prediction"},
+                "Check first streaming response before continuing")
+        modal_grade.validate(first["trace"]["prediction"], 64)
+    else:
+        require((first["http"] == 200 and error != "model_mismatch")
+                or (resumed and error in {"timeout", "transport_error"}),
+                "Check first provider response before continuing")
     require((first["usage"].get("input_tokens") or 0) <= plan["input_bound"],
             "Exceeded planned prompt allowance")
     with ThreadPoolExecutor(max_workers=concurrency) as pool:

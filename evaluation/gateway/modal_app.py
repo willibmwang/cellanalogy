@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from alpha.verify import require
 from ..protocol import digest, encode
-from . import modal_grade, modal_run, modal_worker, paired_batch as batch
+from . import modal_format, modal_grade, modal_run, modal_worker, paired_batch as batch
 from .batch_pilot import write
 
 
@@ -21,7 +21,7 @@ def manifest(folder, services):
     _, plan = modal_grade._stage(folder)
     targets = {}
     for slug, info in services.items():
-        current, bodies = modal_run.checked(folder, slug)
+        current, bodies = modal_run.checked(folder, slug, info)
         require(current == plan, "Plan changed")
         host = modal_run.service_host(plan, slug, info)
         alias = modal_run.served_model(plan, slug, info)
@@ -61,15 +61,19 @@ def session(plan, targets, auth):
                  "evaluation/gateway/adapter.py", "evaluation/gateway/modal_api.py",
                  "evaluation/gateway/modal_worker.py"):
         image = image.add_local_file(source / file, "/root/" + file)
+    streaming = plan.get("output_policy") == modal_format.STREAM_POLICY
+    if streaming:
+        file = "evaluation/gateway/modal_stream.py"
+        image = image.add_local_file(source / file, "/root/" + file)
     with TemporaryDirectory() as tmp, modal.Dict.ephemeral(environment_name=env) as claims:
         path = Path(tmp) / "assignments.json"
         path.write_bytes(encode(targets))
         image = image.add_local_file(path, "/root/evaluation/gateway/assignments.json")
         secret = modal.Secret.from_dict({"CA_PROXY_AUTH": auth, "CA_CLAIM_ID": claims.object_id})
         remote = app.function(
-            image=image, secrets=[secret], retries=0, timeout=1900, allow_pickle=False,
+            image=image, secrets=[secret], retries=0, timeout=3900 if streaming else 1900, allow_pickle=False,
             min_containers=0, max_containers=2 * len(targets), scaledown_window=60,
-        )(modal.concurrent(max_inputs=12)(modal_worker.generate))
+        )(modal.concurrent(max_inputs=2 if streaming else 12)(modal_worker.generate))
         with app.run(environment_name=env):
             print("CellAnalogy App", app.get_dashboard_url(), flush=True)
             yield remote
@@ -93,10 +97,13 @@ def collect(folder, slug, info, remote):
     where = folder / slug
     require(not (folder / f"{slug}.lock.json").exists(), "Model already locked")
     require(not any(where.glob("*.pending")), "Reconcile active reservations before handoff")
+    plan, _ = modal_run.checked(folder, slug)
+    streaming = plan.get("output_policy") == modal_format.STREAM_POLICY
+    parallel = 12 if info["serving_mode"] == "shared" else 24
     probe(remote, slug)
     return modal_run.run(
-        folder, slug, info, None, seconds=10800,
-        concurrency=12 if info["serving_mode"] == "shared" else 24,
+        folder, slug, info, None, seconds=modal_run.stream_window(plan) if streaming else 10800,
+        concurrency=plan["concurrency"] if streaming else parallel,
         submit=lambda index, body: remote.remote(slug, index, body),
     )
 

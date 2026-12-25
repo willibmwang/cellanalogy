@@ -121,7 +121,11 @@ def invoke(spec, slug, index, body, claims, auth):
     if not claims.put(f"{slug}/{index}", True, skip_if_exists=True):
         raise RuntimeError("Assignment already claimed. Reconcile before proceeding.")
     print(slug, index, "sending", flush=True)
-    outcome = request(host, auth, body, time.monotonic() + 900, exchange)
+    if body.get("stream") is True:
+        from . import modal_stream
+        outcome = modal_stream.request(host, auth, body)
+    else:
+        outcome = request(host, auth, body, time.monotonic() + 900, exchange)
     print(slug, index, outcome.get("trace", {}).get("error", "rejected" if "rejected" in outcome else "ok"),
           flush=True)
     return outcome

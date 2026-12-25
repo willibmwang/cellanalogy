@@ -149,3 +149,19 @@ class ModalRunTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "approval"):
                     runner.run(self.folder, "a", self.info, "fixture-auth")
         self.connection.assert_not_called()
+
+    def test_stream_stops_after_invalid_first_assignment_even_on_resume(self):
+        self.plan.update(output_policy=runner.modal_format.STREAM_POLICY, concurrency=2,
+                         wall_seconds=3600)
+        for error in ("invalid", "not_sse", "timeout", "transport_error"):
+            first = dict(http=200, trace=dict(error=error), usage={})
+            with self.subTest(error=error), \
+                    patch.object(runner, "checked", return_value=(self.plan, [self.body] * 2)), \
+                    patch.object(runner, "service_host", return_value=self.host), \
+                    patch.object(runner, "attempt", return_value=first) as attempt, \
+                    redirect_stdout(StringIO()):
+                (self.folder / "a").mkdir(mode=0o700, exist_ok=True)
+                (self.folder / "a" / "000.json").touch()
+                with self.assertRaisesRegex(ValueError, "first streaming"):
+                    runner.run(self.folder, "a", self.info, None, concurrency=2, submit=object())
+                attempt.assert_called_once()

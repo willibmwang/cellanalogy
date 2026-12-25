@@ -1,4 +1,4 @@
-"""Unscored format controls for the CellAnalogy Modal worker. No network or measured cells."""
+"""Build synthetic format controls and the separately approved streaming requests offline."""
 
 import json
 import random
@@ -44,6 +44,45 @@ def packet(track):
     ]}
 
 
+STREAM_POLICY = "counts_object_stream_v1"
+
+
+def schema_format():
+    count = {"type": "integer", "minimum": 0, "maximum": 2**31 - 1}
+    schema = array(8, array(64, count))
+    return {
+        "type": "json_schema",
+        "json_schema": {"name": "count_matrix", "strict": True, "schema": schema},
+    }
+
+
+def streaming_body(body):
+    """Preserve prompts and provider reasoning defaults. No output token cap."""
+    if set(body) != {"model", "messages", "stream"} or body["stream"] is not False:
+        raise ValueError("Expected the original uncapped request")
+    system, user = body["messages"]
+    old = "Return only a JSON array of eight rows"
+    new = 'Return only a JSON object with exactly one key "counts" containing an array of eight rows'
+    if system["content"].count(old) != 1:
+        raise ValueError("Unknown matrix instruction")
+    instruction = dict(system, content=system["content"].replace(old, new))
+    matrix = schema_format()["json_schema"]["schema"]
+    schema = dict(type="object", required=["counts"], additionalProperties=False,
+                  properties={"counts": matrix})
+    fmt = dict(type="json_schema", json_schema=dict(name="cell_counts", strict=True, schema=schema))
+    return dict(body, messages=[instruction, user], response_format=fmt, stream=True,
+                stream_options={"include_usage": True})
+
+
+def request_body(repo, packet, policy, max_tokens=None):
+    body = make_body(repo, packet, max_tokens=max_tokens)
+    if policy == STREAM_POLICY:
+        return streaming_body(body)
+    if policy != "provider_default":
+        raise ValueError("Unknown Modal output policy")
+    return body
+
+
 def cases(alias):
     """Vary only the instruction or the provider's output constraint in each control."""
     for track in TRACKS:
@@ -52,10 +91,5 @@ def cases(alias):
             if condition == "explicit":
                 body["messages"][0]["content"] += EXPLICIT
             elif condition == "schema":
-                count = {"type": "integer", "minimum": 0, "maximum": 2**31 - 1}
-                schema = array(8, array(64, count))
-                body["response_format"] = {
-                    "type": "json_schema",
-                    "json_schema": {"name": "count_matrix", "strict": True, "schema": schema},
-                }
+                body["response_format"] = schema_format()
             yield track, condition, body

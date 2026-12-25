@@ -66,6 +66,36 @@ A third condition kept decoding unconstrained and explicitly requested 8 × 64 i
 
 The [worker](../evaluation/gateway/modal_worker.py) now records response structure, JSON parsing, row widths and count-type checks on strict rejections. It discards the rejected text, values and reasoning. These diagnostics stay outside the scoring trace.
 
+## Streaming validation and second pilot
+
+The first pilot used non-streaming requests and a 900-second socket timeout. Keep its records, timeouts and invalid answers intact. In a separate trial we change how answers are delivered, constrain the output format and limit simultaneous requests. A difference between trials could reflect any of those changes.
+
+### Five-model check
+
+Use [three synthetic controls](../evaluation/gateway/modal_format.py) each for DeepSeek V4.1 Flash 1214, GLM 5.3 Flash, Inkling 2 Small, Qwen3.8 27B and Nemotron Ultra. Start with the species transfer, then run donor and assay transfer concurrently. No measured cells, model reasoning or raw answers enter the control report. Earlier compatibility probes with a bare array stay outside this check. DeepSeek rejected that schema because the root had to be an object.
+
+All five models receive the same schema. The root must have exactly one key, `counts`, containing eight arrays of 64 nonnegative 32-bit signed integers. The [stream reader](../evaluation/gateway/modal_stream.py) rejects duplicate keys, extra fields, invalid counts and incomplete streams. It unwraps only the specified object. Models retain their default reasoning settings and receive no client output-token limit.
+
+The [offline check](../evaluation/gateway/modal_validation.py) reconstructs the three inputs for each service and checks their hashes and receipts. Require all 15 to return valid matrices before scaling up. A successful check establishes protocol compatibility on those examples. It does not estimate biological quality or guarantee a lower timeout rate.
+
+### Separate evaluation condition
+
+Prepare a fresh stage with the same paired source, then inspect the control receipts. These commands do not submit requests.
+
+```sh
+stage=sealed/alpha003-modal-stream-counts
+.venv/bin/python -m evaluation.gateway.modal_pilot prepare "$stage" --stream-counts \
+  --source sealed/alpha003-paired-preview --profile "$profile" --environment "$env_name"
+.venv/bin/python -m evaluation.gateway.modal_validation sealed/stream-smoke-01 "$stage"
+```
+
+The stage uses `ca-counts-59-` endpoints and a separate approval digest. Its raw 118 packets, ordered feature data and grader match the original condition. The generated request changes the response instruction to specify the object and includes the schema. The control check exits with a nonzero status until all 15 pass. Include `"control_directory": "stream-smoke-01"` in the approved stage's private approval file to identify the sibling directory containing the checks. The launcher rechecks those receipts and compares reported revisions for the five tested models. Shared APIs may omit a revision. Use the same `run` and `status` commands above with this stage.
+
+- Run at most two requests per model. Validate the served model before the first generation. Each model must return a valid first matrix before dispatching its other 117 assignments. Preserve any failed first answer for investigation. Never silently switch a model to a different output contract.
+- Wait up to 15 minutes for the first data event, 10 minutes between events and 60 minutes in total. The 65-minute Modal Function budget leaves time for cleanup.
+- Save time to first data, time to first answer content, maximum event gap, total duration, usage when available, and timeout phase. The first event may carry only a role. Separate reasoning fields count as activity and are discarded.
+- Retry only an explicit HTTP 429 with backoff. Keep ambiguous failures and interrupted reservations out of the retry queue. Compare coverage, validity, latency and paired scores separately by condition.
+
 ## Offline scoring
 
 With all 17 prediction locks in place, run the [grader](../evaluation/gateway/modal_grade.py) locally.

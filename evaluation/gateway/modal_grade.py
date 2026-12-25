@@ -134,6 +134,8 @@ def grade(folder):
     scores = batch._grade_trial(folder, raw, plan, locked, reader, pairs)
     card = paired_report.scorecard([scores])
     card["release"] = plan["release"]
+    if plan.get("stream_sha256"):
+        card["output_policy"] = plan["output_policy"]
     _publish(folder / "scorecard.json", encode(card) + b"\n")
     return card
 

@@ -71,6 +71,28 @@ class FormatTests(unittest.TestCase):
         self.assertNotIn("diagnostic", outcome(text))
 
     @unittest.skipIf(anndata is None, "Install alpha/requirements.txt")
+    def test_streaming_condition_is_distinct_and_preserves_observations(self):
+        from evaluation.gateway import modal_format as fmt
+        for track in fmt.TRACKS:
+            packet = fmt.packet(track)
+            original = fmt.request_body(ALIAS, packet, "provider_default")
+            updated = fmt.request_body(ALIAS, packet, fmt.STREAM_POLICY)
+            self.assertEqual(original["messages"], packet["messages"])
+            self.assertFalse(original["stream"])
+            self.assertEqual(original["messages"][1], updated["messages"][1])
+            self.assertIn('"counts"', updated["messages"][0]["content"])
+            self.assertTrue(updated["stream"] and updated["stream_options"]["include_usage"])
+            spec = updated["response_format"]["json_schema"]["schema"]
+            self.assertEqual(spec["required"], ["counts"])
+            self.assertFalse(spec["additionalProperties"])
+            self.assertEqual(spec["properties"]["counts"], fmt.schema_format()["json_schema"]["schema"])
+            self.assertFalse({"max_tokens", "max_completion_tokens", "reasoning_effort"} & updated.keys())
+            with self.assertRaises(ValueError):
+                fmt.request_body(ALIAS, packet, fmt.STREAM_POLICY, 4096)
+            with self.assertRaises(ValueError):
+                fmt.request_body(ALIAS, packet, "unknown")
+
+    @unittest.skipIf(anndata is None, "Install alpha/requirements.txt")
     def test_controls_vary_one_factor_and_use_only_synthetic_inputs(self):
         from evaluation.gateway import modal_format
 

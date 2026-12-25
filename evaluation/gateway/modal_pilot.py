@@ -9,25 +9,30 @@ import subprocess
 from alpha.build import checksum
 from alpha.verify import require
 from ..protocol import digest
-from . import modal_api, modal_app, modal_grade, paired_batch
+from . import modal_api, modal_app, modal_format, modal_grade, modal_stream, paired_batch
 from .batch_pilot import write
 
 
-def prepare(folder, source, profile, environment):
+def prepare(folder, source, profile, environment, *, streaming=False):
     """Copy only the frozen worker packets from an already reviewed paired stage."""
     raw, _, original = paired_batch.verify(source)
     models = paired_batch._load(Path(__file__).with_name("modal_panel.json"))
+    policy = modal_format.STREAM_POLICY if streaming else "provider_default"
     for job in models.values():
-        bodies = [modal_api.make_body(job["repo"], json.loads(line)) for line in raw.splitlines()]
+        bodies = [modal_format.request_body(job["repo"], json.loads(line), policy) for line in raw.splitlines()]
         job["body_sha256"] = digest(bodies)
     plan = dict(
         stage="modal-paired-preview-v1", release=original["release"],
         roster_sha256=original["roster_sha256"], packets_sha256=original["packets_sha256"],
         grader_sha256=original["grader_sha256"], controls_sha256=original["controls_sha256"],
         models=models, profile=profile, environment=environment, trials=1, max_tokens=None,
-        requests=118, input_bound=22000, output_policy="provider_default",
+        requests=118, input_bound=22000, output_policy=policy,
         endpoint_prefix="ca-59-", api_sha256=checksum(Path(modal_api.__file__)),
     )
+    if streaming:
+        plan.update(endpoint_prefix="ca-counts-59-", concurrency=2,
+                    stream_sha256=checksum(Path(modal_stream.__file__)),
+                    first_data_seconds=900, idle_seconds=600, wall_seconds=3600)
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     (folder / ".gitignore").write_text("*\n")
     (folder / "requests.jsonl").write_bytes(raw)
@@ -62,6 +67,8 @@ def main():
     create.add_argument("--source", type=Path, required=True)
     create.add_argument("--profile", required=True)
     create.add_argument("--environment", required=True)
+    create.add_argument("--stream-counts", action="store_true",
+                        help="Prepare a separate streaming, schema-constrained trial")
     actions.add_parser("status").add_argument("folder", type=Path)
     run = actions.add_parser("run")
     run.add_argument("folder", type=Path)
@@ -72,7 +79,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            prepare(args.folder, args.source, args.profile, args.environment)
+            prepare(args.folder, args.source, args.profile, args.environment, streaming=args.stream_counts)
         elif args.action == "status":
             status(args.folder)
         else:
