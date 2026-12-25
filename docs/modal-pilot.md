@@ -49,6 +49,23 @@ The [worker](../evaluation/gateway/modal_worker.py) receives a single approved r
 
 The transport validates the first response path before dispatching the remaining assignments. It uses at most 12 concurrent shared requests or 24 dedicated requests per model. Rate rejections wait for backoff. Recorded inference timeouts and transport errors count as misses. An interrupted reservation blocks repeat submission until reconciled. Never repair an invalid matrix or retry an answer for quality. Do not enable tools or pass previous completions to a later request.
 
+## Gemma format check
+
+On December 25, 2026, both Gemma models returned HTTP 200 for all 118 pilot requests each. We verified each request digest, the model aliases and both prediction locks. The strict decoder recorded 236 invalid outputs. The original records omit response text and specific rejection reasons, so we cannot reconstruct individual failures. All 236 configurations passed a local test with known-valid synthetic replies.
+
+We ran [unscored synthetic controls](../evaluation/gateway/modal_format.py) on the same model revisions. Each model received one artificial species, donor and assay transfer packet per condition. Each packet used 32 A, 32 B and 16 C rows. We kept the original system instruction and user input fixed between the original and [JSON schema](https://docs.sglang.io/docs/advanced_features/structured_outputs) conditions. Only the latter constrained decoding to eight rows of 64 nonnegative integers. The controls used no measured D and received no biological score. We left every original pilot result unchanged.
+
+| Model and revision | Original prompt, valid | Same prompt with schema, valid | Original failures |
+|---|---:|---:|---|
+| Gemma 4 26B A4B IT (`20da991ab4af`) | 0/3 | 3/3 | One valid matrix inside a Markdown fence. Two replies still failed JSON parsing after removing the outer fence. |
+| Gemma 4 31B IT (`3548789868c5`) | 0/3 | 3/3 | One valid matrix inside a Markdown fence. Two matrices each had one row of 65 counts. |
+
+All six original-prompt outputs used Markdown fences. Accepting a single fence would have recovered two synthetic cases. Padding or dropping counts could change which feature each column represents. Keep the original scores intact and report any future schema-constrained comparison separately, under consistent rules for all participating models. A valid shape alone says nothing about MMD² against measured D.
+
+A third condition kept decoding unconstrained and explicitly requested 8 × 64 integers without Markdown. The 31B model passed two of three controls and returned 66 columns on the third. For 26B, one response had 62 columns, one reached the provider length limit at 249,301 output tokens and one result was unavailable after Modal preempted a worker. The replay guard blocked a duplicate submission. The six schema controls used 1,556–1,561 output tokens each. These small samples support a format check only.
+
+The [worker](../evaluation/gateway/modal_worker.py) now records response structure, JSON parsing, row widths and count-type checks on strict rejections. It discards the rejected text, values and reasoning. These diagnostics stay outside the scoring trace.
+
 ## Offline scoring
 
 With all 17 prediction locks in place, run the [grader](../evaluation/gateway/modal_grade.py) locally.

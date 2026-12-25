@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import time
 
 from . import adapter, modal_api
@@ -27,6 +28,49 @@ def exchange(host, authorization, body=None):
         raw = res.read(adapter.LIMIT + 1)
         adapter.check(len(raw) <= adapter.LIMIT)
         return res.status, json.loads(raw), 0
+
+
+def invalid_details(reply):
+    """Describe a rejection without saving model text, cell values or reasoning.
+
+    This runs only after a strict rejection. Never pass an extracted array to the grader.
+    """
+    choices = reply.get("choices") if isinstance(reply, dict) else None
+    if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
+        return {"envelope": "choices"}
+    choice = choices[0]
+    msg = choice.get("message")
+    if not isinstance(msg, dict):
+        return {"envelope": "message"}
+    details = {
+        "stop": choice.get("finish_reason") == "stop",
+        "assistant": msg.get("role", "assistant") == "assistant",
+        "tools": bool(msg.get("tool_calls") or msg.get("function_call")),
+    }
+    text = msg.get("content")
+    if not isinstance(text, str):
+        return dict(details, content="parts" if isinstance(text, list) else "missing_or_nontext")
+    text = text.strip()
+    if not text:
+        return dict(details, content="empty")
+    fence = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*)\r?\n[ \t]*```", text, re.I | re.S)
+    details["fenced"] = bool(fence)
+    try:
+        value = json.loads(fence.group(1) if fence else text)
+    except (ValueError, RecursionError):
+        return dict(details, content="not_json", starts_array=text.startswith("["),
+                    ends_array=text.endswith("]"), has_code_block="```" in text)
+    if not isinstance(value, list):
+        return dict(details, content="object" if isinstance(value, dict) else "scalar")
+    details.update(content="array", rows=len(value))
+    if not all(isinstance(row, list) for row in value):
+        return dict(details, counts="not_rows")
+    details["widths"] = [len(row) for row in value[:8]]
+    if any(type(v) is not int for row in value for v in row):
+        return dict(details, counts="not_integers")
+    if any(v < 0 or v > 2**31 - 1 for row in value for v in row):
+        return dict(details, counts="out_of_range")
+    return dict(details, counts="in_range")
 
 
 def request(host, authorization, body, deadline, send):
@@ -54,7 +98,10 @@ def request(host, authorization, body, deadline, send):
         else:
             trace = {"error": f"http_{status}"}
         break
-    return dict(trace=trace, usage=usage, rate_retries=retries, http=status)
+    outcome = dict(trace=trace, usage=usage, rate_retries=retries, http=status)
+    if status == 200 and trace == {"error": "invalid"}:
+        outcome["diagnostic"] = invalid_details(reply)
+    return outcome
 
 
 def invoke(spec, slug, index, body, claims, auth):
