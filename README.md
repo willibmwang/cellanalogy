@@ -2,7 +2,7 @@
 
 **Can a model use the same three anchor populations to predict two different missing cell types in a particular receiver?** CellAnalogy tests generalization across species and assays. Our primary question is whether animal measurements help a model predict a human donor's cells. Our secondary question is whether feedback on the anchors improves a scientific agent's predictions at fixed cost.
 
-[Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
+[A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
 
 ## Main benchmark
 
@@ -20,7 +20,11 @@ A **contrast** is one transfer direction and one unordered pair of target labels
 
 ### A is to B as C is to D
 
-In one adipose task, the model sees macrophages, monocytes and endothelial cells from a mouse and a human donor. Given mouse adipocytes in one request and mouse preadipocytes in another, can it predict the corresponding human populations? The evaluator checks both predictions against the same donor's measured cells.
+![The model sees 32 mouse anchor cells in A, 32 human anchor cells in B and 16 mouse T cells in C. It generates eight human T-cell profiles in D. Only the evaluator sees the eight real human T cells.](docs/figures/abcd.png)
+
+The diagram illustrates **one request**. A paired task keeps A and B fixed and repeats the request with a different target cell type in C. The model sees each request in isolation. [Vector PDF](docs/figures/abcd.pdf) · [Editable source](tools/abcd.py)
+
+For example, one adipose task uses macrophages, monocytes and endothelial cells as anchors. Given mouse adipocytes in one request and mouse preadipocytes in another, can the model predict both populations in the same human donor?
 
 | One paired task | Giver | Receiver |
 |---|---|---|
