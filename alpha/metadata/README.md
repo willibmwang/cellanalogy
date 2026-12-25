@@ -6,7 +6,9 @@
 
 ## Task atlas
 
-**Lung and cortex account for 20,596 of 24,190 development episodes (85.1%).** The 101 single-query pilot tasks come from this pool. The proposed follow-up counts a pair of queries on the same anchors as one task. Its totals describe a separate design and should not be added to the release.
+The [paired core inventory](paired_core.csv) covers **10,556 paired tasks** from this atlas. The [current plan](../../README.md#ankh-labs-mts-next-steps) explains what to verify before scoring. Each paired task holds the anchors fixed and changes the query. The final column below describes the smaller 59-pair pilot proposal.
+
+**Lung and cortex account for 20,596 of 24,190 development episodes (85.1%).** The 101 single-query pilot tasks come from this pool. The paired counts reuse these data and should be reported separately.
 
 | Tissue | Directions | Templates | Episodes | Of these, animal → human | Completed pilot per model | Proposed pairs |
 |---|---:|---:|---:|---:|---:|---:|
@@ -20,7 +22,7 @@
 - **Development.** Animal → human and the reverse each contribute 8,764 episodes. Another 3,662 transfer between animal species. All 3,000 cross-assay episodes come from three human marrow donors, with RNA ↔ protein and RNA ↔ chromatin accessibility. [Counts by direction](../releases/alpha-003.json)
 - **Completed pilot.** Each of the six retained models received one template per direction across its donor rotations. The 101 tasks consist of 29 animal → human, 43 human → animal, 17 animal → animal and 12 cross-assay generations. [Pilot protocol](../../docs/frontier-pilot.md)
 - **Proposed paired pilot.** The design has 24 animal → human, 23 human donor → human donor and 12 cross-assay pairs. Each model would generate 118 populations. Prostate has four shared labels, enough for three anchors and one target. A paired task needs a fifth label. [Selection and controls](../../docs/paired-pilot.md)
-- **[Reconstructed candidate](../../docs/reconstructed-tasks.md).** Matching both targets before rotating donors expands the real-cell eligible pool from 123 to 228 distinct combinations of direction and target pair. The offline preview covers 20 target labels with the same 118 generations per model.
+- **[Reconstructed core](../../docs/reconstructed-tasks.md).** Matching both targets before rotating donors expands the real-cell eligible pool from 123 to 228 distinct combinations of direction and target pair. The separate offline preview covers 20 target labels with the same 118 generations per model.
 - **Separate confirmation.** The [spleen holdout](../../docs/spleen.md) contains 36 mouse → human and 36 reverse episodes. Those data remain unscored and outside the development counts.
 
 ## Who and what is represented?

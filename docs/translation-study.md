@@ -4,7 +4,7 @@
 
 **Secondary question** — At the same four-probe budget, does A/B feedback help an agent choose a transfer method that improves hidden D? A result in the [scripted study](../evaluation/rehearsal/V2.md) is evidence about the policy tested. A stronger general claim would need replicated gains against both feedback-blind and fixed controls, with comparable completion and improved paired assignments. No policy training or gradient updates form part of this study.
 
-The [paired pilot plan](paired-pilot.md) tests whether two different queries on identical anchors produce two correctly matched populations that each improve on Resample B. It includes offline controls and a proposed 59-pair development sample.
+[Ankh Labs MTS next steps](../README.md#ankh-labs-mts-next-steps) covers the 10,556-pair [development core](reconstructed-tasks.md). Test whether two different queries on identical anchors produce two correctly matched populations that each improve on Resample B. The [initial pilot plan](paired-pilot.md) gives offline control results specific to its 59-pair sample.
 
 ## What has been measured
 

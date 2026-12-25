@@ -1,6 +1,6 @@
 # Frontier pilot
 
-The [active direct pilot](#openai-and-anthropic-pilot-estimates) compares three OpenAI and three Anthropic models on 101 tasks each. The [50-model candidate panel](model-panel.md) remains a historical planning catalog. Live execution remains limited to the approved configuration.
+The [completed direct pilot](#openai-and-anthropic-pilot-estimates) retained three OpenAI and three Anthropic models on 101 tasks each. The batch commands here apply to that original pilot only. See [Ankh Labs MTS next steps](../README.md#ankh-labs-mts-next-steps) for the paired benchmark. The [50-model candidate panel](model-panel.md) remains a historical planning catalog.
 
 **Offline by default.** The repository contains candidate models and dated price estimates. Credentials, actual approvals and private results stay on the organizer host. From the repository root, print counts without contacting a provider.
 
@@ -55,11 +55,11 @@ A rehearsal model sees only A/B, instructions and its own arm’s history. It se
 | Animal-to-human direct | 8,764 | 8,764 | 26,292 | 52,584 |
 | Full direct | 24,190 | 24,190 | 72,570 | 145,140 |
 
-Only the direct pilot is active. The synchronous gateway quotes one model per provider, including Google. The six-model column covers OpenAI and Anthropic. Suites overlap. Rehearsal counts assume three arms, four probes plus one commitment, one seed and no paired diagnostic tasks. Failures can terminate a trajectory early. Re-run the offline quote when the release changes.
+Only the direct pilot ran. The synchronous gateway quotes one model per provider, including Google. The six-model column covers OpenAI and Anthropic. Suites overlap. Rehearsal counts assume three arms, four probes plus one commitment, one seed and no paired diagnostic tasks. Failures can terminate a trajectory early. Re-run the offline quote when the release changes.
 
 ## OpenAI and Anthropic pilot estimates
 
-**Alpha-003 · December 24, 2026**. The active comparison covers **606 assignments** across 24 transfer directions. The 202 Astra and Opus assignments are included. These USD estimates exclude Gemini, scoring and additional seeds.
+**Alpha-003 · December 24, 2026**. The retained comparison covers **606 assignments** across 24 transfer directions. The 202 Astra and Opus assignments are included. These USD estimates exclude Gemini, scoring and additional seeds.
 
 **Change after launch.** We submitted 808 requests across eight models. After reviewing early completion and validity counts, we narrowed the pilot to six models, excluding the two lightweight models GPT-6 Luna and Claude Haiku 5.5. Preserve their attempts and any charges in the original submission records only. Report this change alongside the six-model results. The estimates below use the planning assumptions, independent of observed usage.
 
