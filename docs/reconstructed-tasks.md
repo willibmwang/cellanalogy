@@ -55,6 +55,39 @@ The [offline builder](../tools/reconstruct_pairs.py) preserves the original prop
 
 The 23 same-study human controls reuse the receiver B, D and feature panel from the animal-to-human comparisons. The giver is a different human from the same study. The proposal's 50% animal-to-human, 25% donor-transfer and 25% assay weights remain available. Repeat the control audit and freeze a roster before any model comparison. The earlier control percentages do not transfer to this sample.
 
+## Biological comparisons to review
+
+These are candidate analyses of existing core pairs for [MTS 2](../README.md#mts-2-designs-biological-tasks-and-extensions). The counts below come from matching the [private core index](../README.md#reproduce-the-index) before reviewing annotation equivalence. They add no new donors or generations to the core. No model scores informed the matching.
+
+### Cortex giver comparison
+
+**Question.** For the same human donor and target types, how much do the predictions change when the source switches between marmoset and rhesus macaque?
+
+1. Join each pair to its two components by the ordered `first` and `second` request digests. Restrict the receiver to `mtg_human`. Match `mtg_marmoset` to `mtg_rhesus` on the ordered anchor labels, exact human B rows, ordered target labels and the two human D row sets. Check equality of the 64 receiver features in order. Do not match on expression distances.
+2. Check the study's consensus labels for both sources and the receiver. For each retained comparison, document possible annotation, donor or sampling differences. Verify that each contrast still has three distinct donors per species after exclusions.
+3. Group the two existing pairs under one private comparison ID. Give [MTS 1](../README.md#first-joint-check) the mapping and counts. Compare mean MMD² across the two targets and paired pass within each human receiver. Report the three receivers individually. Animal donors differ between conditions, so a difference cannot establish a causal effect of species.
+
+The six candidate target contrasts are **L2/3 IT_1 vs L5 IT_2**, **L2/3 IT_1 vs Oligo_1**, **L2/3 IT_3 vs Sst_5**, **L5 IT_2 vs OPC_2**, **L5 IT_2 vs Oligo_1** and **L5 IT_2 vs Vip_2**. Each currently covers three marmosets, three rhesus macaques and the same three humans. The expected total is 18 matches across 36 pairs and 72 distinct requests. Document every change to these counts.
+
+### Marrow cell state comparison
+
+**Question.** Can the model distinguish the dataset's naive and activated CD4 T-cell labels as reliably as it distinguishes naive CD4 T cells from a different cell type?
+
+Use the exact same naive CD4 request in two pairs with identical A/B rows and assay direction. In one pair the other target is activated CD4. In the other it is a CD14 monocyte for CITE-seq or a CD8 T cell for multiome. Compare assignment accuracy, joint pass and per-target MMD² within donor and direction. If a joint pass gap comes only from failing to beat Resample B, a cell-state recognition claim would be premature.
+
+| Direction | Matched anchor templates | Donors per template | Matched comparisons |
+|---|---:|---:|---:|
+| RNA → protein | 35 | 3 | 105 |
+| Protein → RNA | 35 | 3 | 105 |
+| RNA → accessibility | 4 | 3 | 12 |
+| Accessibility → RNA | 4 | 3 | 12 |
+
+All four directions reuse the same three people. The assays sample different cells and the comparison type differs by assay. Review how the original labels were assigned before interpreting the contrast. Keep results descriptive and separate by direction.
+
+### Proposing another task
+
+In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. If the task needs a new worker input, action or scoring rule, agree on a separate protocol with MTS 1 before implementation.
+
 ## Two separate extensions
 
 - **[Human lung across cohorts](../tools/audit_lung_bridge.py).** Matching exact Cell Ontology labels on already exposed context cells and existing hidden targets yields 15 eligible contrasts from Tabula Sapiens to Travaglini (3,270 rotations) and 34 in reverse (6,492 rotations). The screen enumerates anchor choices without the original template cap. Study and chemistry change together, and donor codes are study-local. Review annotation equivalence and possible overlap before use. These are feasibility counts only.

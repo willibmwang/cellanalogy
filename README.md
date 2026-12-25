@@ -50,40 +50,74 @@ These collections overlap or use different units. Their counts cannot be summed 
 
 ## Ankh Labs MTS next steps
 
-**By December 31, 2026**, reproduce the core index and test whether the paired grader can distinguish a generator that ignores C from genuine target cells. Work on data and evaluation in parallel. Review both outputs before requesting any model budget.
+**MTS 1 owns the environment and scoring code. MTS 2 owns task design and biological validity.** The paper leads with animal-to-human generalization. The secondary experiment asks whether feedback improves predictions at fixed cost.
 
-### 1. Biological coverage and generalization
+| Owner | First pull request by Dec 27 | What to bring to the Dec 31 review |
+|---|---|---|
+| [MTS 1 · RL environment and evaluation](#mts-1-builds-the-environment-and-grader) | Paired grader with synthetic pass, fail and missing-output tests | Reproducible offline replay, control results and a trace showing what the agent saw at each turn |
+| [MTS 2 · Biology and extensions](#mts-2-designs-biological-tasks-and-extensions) | Matched cortex comparisons with a biological rationale and donor checks | Reviewed task list, exclusions, coverage by direction and one new task proposal |
 
-**Why this comes first.** Lung accounts for **4,083 of 4,292 animal-to-human pairs**. Adipose contributes 152 and cortex 57. All 2,376 cross-assay pairs come from three people. A pooled average could mostly reflect lung performance and repeated measurements. [Squair et al.](https://www.nature.com/articles/s41467-021-25960-2) demonstrate the risks of ignoring biological replicates in single-cell analysis.
+Start independently and **meet on Dec 29** for the [first joint check](#first-joint-check). The dates are proposed milestones. December work runs offline. The project lead reviews the final task list, scoring rules and budget before any paid run.
 
-- [ ] **Audit the 22 directions.** Start with the [direction inventory](alpha/metadata/paired_core.csv) and [cell-type inventory](alpha/metadata/cell_types.csv). Check the mapping of both targets and the three anchors, tissue, study, chemistry and modality. Flag ambiguous cell-type matches, pooled donors, and any direction where site or chemistry changes with biology. Record decisions and reasons before looking at scores.
-- [ ] **Trace every shared input.** Rebuild the private index twice. Check identical A/B within each pair, different C and D populations, donor and assay pairing, spare-cell exclusion, and zero hidden rows in visible inputs. The 101-task pilot shares **43 exact inputs affecting 62 core pairs** and 59 hidden row sets. Quantify sensitivity to that overlap and recheck donor eligibility after exclusions. Treat the core as retrospective development data.
-- [ ] **Test transfer to a different tissue or cohort.** Adapt the [existing splits](evaluation/README.md#retrospective-generalization-splits) to whole pairs. Hold out lung, cortex and adipose in turn. Within lung, hold out one human cohort and its assigned mice. Group biological donors across roles, libraries and assays, including both marrow datasets. Show counts after each exclusion. Drop a comparison if either side falls below three jointly eligible donors and log why. Keep the separate [spleen holdout](docs/spleen.md) sealed.
-- [ ] **Select for diversity before seeing results.** In a limited run, cover all three animal-to-human tissues and seven directions first. Add different target contrasts before repeating anchor combinations or rotating more donors. Compare the selected sample with the full inventory by tissue, direction, donor and target. Keep all required donor rotations together for each chosen template.
+### MTS 1 builds the environment and grader
 
-**Deliverable.** A reviewed table with one row per direction, mapping decisions, counts before and after exclusions, and a donor-overlap report. Commit aggregates and the reproducing command. Keep assignments and donor-level joins private.
+Build on the [existing multi-turn environment](evaluation/rehearsal/) and [isolation tests](tests/test_rehearsal_v2.py). Evaluate frozen agents in January. Reserve RL training for follow-up.
 
-### 2. Scoring, controls and model execution
+- [ ] **Grade one pair.** Start with the [existing pass criteria](tools/audit_paired_plan.py) and [MMD² implementation](evaluation/mmd.py). Test a perfect match, exchanged answers, identical answers, a win on only one target, malformed output and a missing response. Make these tests runnable without the private matrices.
+- [ ] **Replay the reviewed tasks.** Join predictions to requests by digest. Start with the cortex example below, then reconcile all 15,804 distinct inputs to 10,556 core pairs. Return per-pair results privately and publish aggregate coverage, control scores and failure counts.
+- [ ] **Adapt the [eight-choice environment](evaluation/rehearsal/V2.md#protocol) to the reviewed pairs.** Give the agent four distinct probes on A/B. Compare two conditions using the same tasks, seeds and budget. Both see A/B and action history. Only one sees practice scores. Commit to one tried rule before either C, then apply it separately to both queries. Keep D out of feedback. Log choices at probes 1, 2 and 4.
 
-**Why two checks matter.** A generator can ignore C and still produce realistic receiver cells. In the [first pilot design](docs/paired-pilot.md#what-we-checked-offline), independent draws from B matched the correct animal-to-human assignment 50.12% of the time but passed both checks on only 17.57%. Repeat the controls on the selected core before interpreting a model score. For a related example of why simple comparators matter, see [Ahlmann-Eltze et al.](https://www.nature.com/articles/s41592-025-02772-6) on perturbation prediction.
+**Paper output.** Show how hidden MMD² and paired success change with feedback relative to blind selection and a fixed rule. Report completion and cost alongside gains. Improved practice loss alone is insufficient.
 
-- [ ] **Implement the paired grader.** Join the two predictions to a pair by request digest. Compute all four generated-to-real MMD² distances using the same [B-derived bandwidth](evaluation/mmd.py). A pass requires two valid outputs, lower mean MMD² for the correct assignment than for the swapped one, and lower loss than the same seeded Resample B on **each** target. Ties within 10⁻¹² fail the joint pass. Test a perfect match, exchanged answers, identical answers, a one-target win, malformed output and a missing response.
-- [ ] **Run the controls.** Compare fixed Resample B, two independent B draws, Poisson ABC and unused real target draws on the same roster. Shuffle anchor correspondence for methods that use it. Exchange forecasts for every method. Report assignment, both baseline wins, joint pass and reversed pass separately. Test [receiver swaps](alpha/donor_controls.py) before making any claim about personalization.
-- [ ] **Build an offline replay.** One proposed policy is to generate once per distinct input, model revision, configuration and seed. Map that outcome, including any failure, to every linked pair. Across the core this would avoid 5,308 duplicate generations per model and seed. Verify that shuffled response order gives identical scores, a conflicting duplicate is rejected and a missing output fails every affected pair. Never reuse an earlier pilot answer as a fresh prediction.
+### MTS 2 designs biological tasks and extensions
 
-**Deliverable.** A tested paired scorer, an aggregate control table and a replay report reconciling 15,804 inputs to all 10,556 pair outcomes. The existing [paired suite](evaluation/targets.py) matches original rotations. Add a separate core path and leave the [101-task launcher](evaluation/gateway/batch_pilot.py) pinned to its original requests. The human donor preview needs explicit gateway support, its own analysis label and the [aligned receiver panel](tools/reconstruct_pairs.py).
+Work in [alpha](alpha/), the [task builders](tools/reconstruct_pairs.py) and [biological comparison notes](docs/reconstructed-tasks.md#biological-comparisons-to-review). Choose comparisons before viewing model results.
 
-### 3. Joint review and decision to scale
+- [ ] **Design the first matched comparison.** Ask whether changing the animal giver changes the prediction for the same human cortex sample. Write a matching script, review the six candidate label pairs and check donor replication. Publish the aggregate counts and exclusion reasons. Give MTS 1 the private mapping described below.
+- [ ] **Review generalization across tissues and cohorts.** Audit the [22 directions](alpha/metadata/paired_core.csv) and [cell labels](alpha/metadata/cell_types.csv). Lung supplies 4,083 of 4,292 animal-to-human pairs. Protect cortex and adipose coverage by selecting across all three tissues and seven directions before adding more lung rotations. Adapt the [donor-disjoint splits](evaluation/README.md#retrospective-generalization-splits) to whole pairs.
+- [ ] **Propose one new biological test.** Start with [naive and activated CD4 T cells](docs/reconstructed-tasks.md#marrow-cell-state-comparison) or propose a different comparison under matched anchors. Specify the hypothesis, what changes, what stays fixed, the control, eligible donors and what would weaken the claim. Use existing alpha studies only. Review [lung across cohorts and two-anchor prostate](docs/reconstructed-tasks.md#two-separate-extensions) as separate extensions.
 
-**Pause before paid evaluation** if any hidden row reaches a worker, replay misses an assigned pair or the identical B forecasts earn a joint pass. In each planned transfer family, compare unused real draws with independent B draws and with exchanged real draws. If the real draws fail to beat either control on joint pass rate, inspect panel choice, label matching and donor coverage before scaling. Record weak directions alongside strong ones. Freeze the roster and rules before seeing model scores.
+**Paper output.** A table of eligible donors, target contrasts and exclusions by direction, plus an interpretation of which tissue, cohort or assay shifts the comparisons can isolate. Test [receiver swaps](alpha/donor_controls.py) before drawing conclusions about donor specificity.
 
-| Target | Decision and evidence |
-|---|---|
-| **Dec 25–31** | Review the coverage and replay reports together. Freeze the roster hash, prompt, model versions, output budget, failure rules, aggregation, seeds and costs. Keep the original pilot intact. |
-| **Jan 1–7** | Quote the reconstructed preview of 24 animal → human, 23 human donor transfer and 12 cross-assay pairs. After data and spending approval, test one OpenAI and one Anthropic model first, 118 generations each. Lock outputs before grading. Separate refusals, truncations and invalid arrays from biological error. |
-| **Jan 8–15** | Expand only after control separation, adequate coverage and a cost review. Prioritize animal → human across all three tissues. Compare feedback and blind selection at the same four-probe budget using the [eight-choice environment](evaluation/rehearsal/V2.md). Test improvement on hidden D. Reserve policy training for follow-up. |
-| **Jan 16–19** | After method lock, collect approved confirmation outputs before viewing results. Report the three human receivers individually. This tests a new tissue and new donors within existing studies. |
-| **Jan 20–26** | Reproduce tables from a clean checkout. Prepare an anonymous [TACoS Track 1 submission](https://tacos-workshop.github.io/cfp.html) for **January 27, 2027 AoE**. Document retrospective validation, uncertainty, AI assistance and the path to independent measurement. Verify author profiles and reviewing commitments early. |
+### First joint check
+
+The [cortex screen](docs/reconstructed-tasks.md#biological-comparisons-to-review) found **18 matched comparisons** across six target contrasts and three human donors. Each comparison uses two existing core pairs, one marmoset → human and one rhesus → human. This gives **36 pairs and 72 distinct requests** before biological review.
+
+1. **MTS 2 → MTS 1.** Provide one private row per pair with `comparison_id`, `giver`, `split`, `first` and `second`. Use the [core index](#reproduce-the-index) request digests in target order. Supply the index checksum, expected counts and exclusions alongside the file.
+2. **MTS 1 → MTS 2.** Replay local controls and return one private row per pair with validity, both target losses, assignment, baseline wins and joint pass. Account for every submitted pair, including failures. Keep all matching keys outside the worker.
+3. **Review together.** Pick one comparison and trace it from the original rows to the two scores. MTS 2 verifies the human side stayed fixed. MTS 1 verifies each worker saw a single request and no D. Resolve discrepancies before expanding to the full core.
+
+<details>
+<summary>Acceptance checks for the December review</summary>
+
+**MTS 1 checks scoring and replay**
+
+- Use the same B-derived bandwidth for all four prediction-to-reference distances. Require two valid outputs, a lower mean MMD² for the correct assignment than for the swapped one, and lower loss than a single seeded Resample B draw on **each** target. All three improvements must exceed 10⁻¹².
+- Compare fixed Resample B, independent B draws, Poisson ABC and unused real target draws on the same roster. Exchange forecasts and shuffle anchor correspondence where applicable. In the [first proposal](docs/paired-pilot.md#what-we-checked-offline), independent B draws matched 50.12% of animal-to-human assignments and passed 17.57% of pairs. Recompute these controls for the selected roster. [Ahlmann-Eltze et al.](https://www.nature.com/articles/s41592-025-02772-6) discuss simple baselines in a related prediction task.
+- For direct generation, reuse a result only for an identical request, model revision, configuration and seed within the run. This would avoid 5,308 duplicate generations per model and seed. Shuffling response order must preserve scores. Reject conflicting duplicates and fail every pair linked to a missing prediction. Never import previous pilot answers.
+- Add a separate path for the reconstructed pairs. The [existing paired suite](evaluation/targets.py) uses earlier rotations. Leave the [101-task launcher](evaluation/gateway/batch_pilot.py) unchanged. Before running the human donor preview, add gateway support, a separate analysis label and the [aligned receiver panel](tools/reconstruct_pairs.py).
+
+**MTS 2 checks eligibility and interpretation**
+
+- [Rebuild the index](#reproduce-the-index) twice. Check identical A/B within pairs, different target populations, correct assay pairing, spare-cell exclusion and no hidden rows in visible inputs. The earlier pilot shares 43 exact inputs affecting 62 pairs. It also shares 59 hidden row sets. Report sensitivity to that overlap.
+- Require at least three distinct donors per side who each support all three anchors and both targets after exclusions. Keep all required donor rotations for each chosen template together. Check ambiguous labels, pooled donors and chemistry changes. Keep each donor in one split across roles, libraries and assays. Check for documented overlap across studies. Both marrow assays share three people. [Squair et al.](https://www.nature.com/articles/s41467-021-25960-2) discuss replication in single-cell analysis.
+- Hold out lung, cortex and adipose in turn. Within lung, hold out one human cohort and its assigned mice. Report losses of eligibility and counts after each exclusion. Keep the [spleen confirmation set](docs/spleen.md) sealed through method selection.
+
+</details>
+
+### Joint review and decision to scale
+
+**Pause before paid evaluation** if any hidden row reaches a worker, replay misses a pair or identical B forecasts earn a joint pass. Within each planned transfer family, unused real draws should beat independent B draws and exchanged real draws on joint pass rate. Investigate failures before scaling. Preserve weak directions in the report.
+
+| Target | MTS 1 | MTS 2 |
+|---|---|---|
+| **Dec 31** | Freeze scorer, prompts, seeds, output limits, failure rules and cost estimate. | Freeze task list, split definitions, exclusions and reporting weights. |
+| **Jan 1–7** | Quote the 59-pair preview. After data and budget approval, run one OpenAI and one Anthropic model, 118 generations each. Lock outputs before grading. | Verify the 24 animal → human, 23 human donor and 12 cross-assay pairs. Review coverage and distinguish invalid outputs from biological misses. |
+| **Jan 8–15** | After a cost and coverage review, run approved comparisons and the fixed-budget feedback study. | Lead the tissue and cohort analysis. Keep extensions separate from the main score. |
+| **Jan 16–19** | After method lock, collect authorized confirmation outputs before inspecting results. | Report the three human spleen receivers individually and describe the limits of confirmation within existing studies. |
+| **Jan 20–26** | Reproduce scores and write the environment, controls and feedback results. | Reproduce counts and write the task design, generalization results and limitations. |
+
+Prepare an anonymous [TACoS Track 1 submission](https://tacos-workshop.github.io/cfp.html) for **January 27, 2027 AoE**. Verify author profiles and reviewing commitments early. Document retrospective validation, AI assistance and the path to independent measurement.
 
 ### Reporting rules to freeze before the paired run
 
