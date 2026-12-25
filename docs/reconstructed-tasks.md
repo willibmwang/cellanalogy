@@ -1,6 +1,6 @@
 # More cell-type comparisons from the same donors
 
-**Indexed for alpha-003 development, December 25, 2026.** The [paired core](../alpha/metadata/paired_core.csv) contains 10,556 rotations with 15,804 distinct inputs. See [Ankh Labs MTS next steps](../README.md#ankh-labs-mts-next-steps) for the review and scoring plan. The smaller 59-pair preview remains a candidate. Reconstruction uses the existing [task atlas](../alpha/metadata/README.md#task-atlas) and preserves the original pilot and confirmation partition.
+**Indexed for alpha-003 development, December 25, 2026.** The [paired core](../alpha/metadata/paired_core.csv) contains 10,556 rotations with 15,804 distinct inputs. See [MTS Next Steps](../CONTRIBUTING.md#mts-next-steps) for the review and scoring plan. The smaller 59-pair preview remains a candidate. Reconstruction uses the existing [task atlas](../alpha/metadata/README.md#task-atlas) and preserves the original pilot and confirmation partition.
 
 ## What the first design missed
 
@@ -57,7 +57,7 @@ The 23 same-study human controls reuse the receiver B, D and feature panel from 
 
 ## Biological comparisons to review
 
-These are candidate analyses of existing core pairs for [Minjun](../README.md#minjun). The counts below come from matching the [private core index](../README.md#reproduce-the-index) before reviewing annotation equivalence. They add no new donors or generations to the core. No model scores informed the matching.
+These are candidate analyses of existing core pairs for [Minjun](../CONTRIBUTING.md#minjun). The counts below come from matching the [private core index](../CONTRIBUTING.md#reproduce-the-index) before reviewing annotation equivalence. They add no new donors or generations to the core. No model scores informed the matching.
 
 ### Cortex giver comparison
 
@@ -65,7 +65,7 @@ These are candidate analyses of existing core pairs for [Minjun](../README.md#mi
 
 1. Join each pair to its two components by the ordered `first` and `second` request digests. Restrict the receiver to `mtg_human`. Match `mtg_marmoset` to `mtg_rhesus` on the ordered anchor labels, exact human B rows, ordered target labels and the two human D row sets. Check equality of the 64 receiver features in order. Do not match on expression distances.
 2. Check the study's consensus labels for both sources and the receiver. For each retained comparison, document possible annotation, donor or sampling differences. Verify that each contrast still has three distinct donors per species after exclusions.
-3. Group the two existing pairs under one private comparison ID. For the [first joint check](../README.md#first-joint-check), Minjun keeps the mapping private and gives Anshul the roster checksum and counts. Anshul runs the approved tasks and locks the outputs. Minjun grades them and compares mean MMD² across the two targets and paired pass within each human receiver. Report the three receivers individually. Animal donors differ between conditions, so a difference cannot establish a causal effect of species.
+3. Group the two existing pairs under one private comparison ID. For the [first joint check](../CONTRIBUTING.md#first-joint-check), Minjun keeps the mapping private and gives Anshul the roster checksum and counts. Anshul runs the approved tasks and locks the outputs. Minjun grades them and compares mean MMD² across the two targets and paired pass within each human receiver. Report the three receivers individually. Animal donors differ between conditions, so a difference cannot establish a causal effect of species.
 
 The six candidate target contrasts are **L2/3 IT_1 vs L5 IT_2**, **L2/3 IT_1 vs Oligo_1**, **L2/3 IT_3 vs Sst_5**, **L5 IT_2 vs OPC_2**, **L5 IT_2 vs Oligo_1** and **L5 IT_2 vs Vip_2**. Each currently covers three marmosets, three rhesus macaques and the same three humans. The expected total is 18 matches across 36 pairs and 72 distinct requests. Document every change to these counts.
 
@@ -86,7 +86,7 @@ All four directions reuse the same three people. The assays sample different cel
 
 ### Proposing another task
 
-In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. [Minjun](../README.md#minjun) reviews biological validity and statistical assumptions. [Anshul](../README.md#anshul) reviews agent observations, actions and scoring code. Bring changes to the study scope, definition of success or spending limits to [Will](../README.md#will).
+In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. [Minjun](../CONTRIBUTING.md#minjun) reviews biological validity and statistical assumptions. [Anshul](../CONTRIBUTING.md#anshul) reviews agent observations, actions and scoring code. Bring changes to the study scope, definition of success or spending limits to [Will](../CONTRIBUTING.md#will).
 
 ## Two separate extensions
 
@@ -95,7 +95,7 @@ In the pull request, give the biological question, the one variable to change, w
 
 ## Reproduction
 
-Follow the [core index instructions](../README.md#reproduce-the-index) for all 10,556 pairs. For the preview and extensions below, run from the repository root with local alpha-003 development data. Choose a new private output directory for each invocation.
+Follow the [core index instructions](../CONTRIBUTING.md#reproduce-the-index) for all 10,556 pairs. For the preview and extensions below, run from the repository root with local alpha-003 development data. Choose a new private output directory for each invocation.
 
 ```sh
 .venv/bin/python -m tools.reconstruct_pairs runs/diverse-preview

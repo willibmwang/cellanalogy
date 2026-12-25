@@ -30,8 +30,8 @@ def agent_prompt(role, task):
     if not end or not body.strip():
         raise ValueError(f"Incomplete prompt for {task} in {guide}")
     return (
-        f"Work from the CellAnalogy repository root. Read README.md under Ankh Labs MTS "
-        f"next steps and {guide} section {task}. Do {task} only.\n"
+        f"Work from the CellAnalogy repository root. Read CONTRIBUTING.md for MTS Next Steps "
+        f"and {guide} section {task}. Do {task} only.\n"
         "Use synthetic fixtures and checked-in metadata. Leave private inputs, logs, "
         "credentials and confirmation data alone. Work offline. Preserve existing changes. "
         "Leave commits and submission to the reviewer.\n\n" + body

@@ -19,6 +19,7 @@ class StarterTests(TestCase):
                 ), patch("sys.argv", ["mts_start", role, "--prompt", task]):
                     mts_start.main()
                     prompt = output.getvalue()
+                    self.assertIn("CONTRIBUTING.md", prompt)
                     self.assertIn(f"docs/mts-{role}.md section {task}", prompt)
                     self.assertNotIn("```", prompt)
                     self.assertTrue(prompt.split("\n\n", 1)[1].strip())

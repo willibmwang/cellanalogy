@@ -6,7 +6,7 @@
 
 ## Task atlas
 
-The [paired core inventory](paired_core.csv) covers **10,556 paired tasks** from this atlas. The [current plan](../../README.md#ankh-labs-mts-next-steps) explains what to verify before scoring. Each paired task holds the anchors fixed and changes the query. The final column below describes the smaller 59-pair pilot proposal.
+The [paired core inventory](paired_core.csv) covers **10,556 paired tasks** from this atlas. The [current plan](../../CONTRIBUTING.md#mts-next-steps) explains what to verify before scoring. Each paired task holds the anchors fixed and changes the query. The final column below describes the smaller 59-pair pilot proposal.
 
 **Lung and cortex account for 20,596 of 24,190 development episodes (85.1%).** The 101 single-query pilot tasks come from this pool. The paired counts reuse these data and should be reported separately.
 

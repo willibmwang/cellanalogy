@@ -2,7 +2,7 @@
 
 **Start with one question.** If the human receiver, anchors and two missing populations stay fixed, does changing the animal source improve either prediction? A model could tell two cell types apart by copying C and still miss everything specific to the receiver. M1 measures that shortcut. M2 tests the receiver, M3 tests the gene panels and M4 tests whether the conclusions generalize.
 
-[First joint check and private interface](../README.md#first-joint-check) · [M1 · Cortex and shortcuts](#m1) · [M2 · Receiver specificity](#m2) · [M3 · Gene panels](#m3) · [M4 · Generalization](#m4)
+[First joint check and private interface](../CONTRIBUTING.md#first-joint-check) · [M1 · Cortex and shortcuts](#m1) · [M2 · Receiver specificity](#m2) · [M3 · Gene panels](#m3) · [M4 · Generalization](#m4)
 
 Work from the repository root. All work here is offline. **Existing** commands run against the checkout or the prepared organizer host. **Proposed** commands describe interfaces to implement in your PRs. Use fresh directories for each run. Keep the alpha release, grader, original pilots and [spleen confirmation](spleen.md) unchanged.
 
@@ -38,11 +38,11 @@ Expect 8 contrasts and 24 marmoset pairs, 11 contrasts and 33 rhesus pairs, each
 
 **Proposed files** are `tools/mts_minjun_cortex.py`, `tests/test_mts_minjun_cortex.py` and a short public `docs/mts-minjun-cortex-review.md` with the rationale, inclusion decisions, exclusions and aggregate counts. Start with [the core writer](../tools/paired_core.py) and [the matching tests](../tests/test_reconstruct_pairs.py).
 
-1. **Validate the inputs.** On the organizer host, rebuild the index twice with the [existing commands](../README.md#reproduce-the-index) using two fresh directories. Compare both coverage files with the checked-in CSV and both sets of file checksums with each other. Check each manifest against the verified alpha-003 snapshot. Reject duplicate or unresolved request keys. Join `pairs.jsonl` fields `first` and `second` to `components.jsonl` by `request_sha256` and read the nested `task`.
+1. **Validate the inputs.** On the organizer host, rebuild the index twice with the [existing commands](../CONTRIBUTING.md#reproduce-the-index) using two fresh directories. Compare both coverage files with the checked-in CSV and both sets of file checksums with each other. Check each manifest against the verified alpha-003 snapshot. Reject duplicate or unresolved request keys. Join `pairs.jsonl` fields `first` and `second` to `components.jsonl` by `request_sha256` and read the nested `task`.
 2. **Verify each pair.** Keep RNA → RNA from `mtg_marmoset` or `mtg_rhesus` to `mtg_human`. Within a pair require identical ordered A and B rows, the same 11/11/10 anchor blocks and two distinct targets outside the anchors. Verify donor consistency of A/C and B/D, 16 C cells per query, eight hidden D cells per target and no visible row overlapping any hidden row. Use [pools](../evaluation/calibration.py) across the **entire** development release for the eight spare cells required per receiver target.
 3. **Match across species.** Use the receiver source and donor, ordered anchor codes, exact ordered B rows, ordered target codes, each target’s D row set and ordered receiver feature IDs as the join key. With an initialized reader, unpack `spec, _, _ = reader.panel(task, 1, 64)` and compare all 64 entries of `spec["feature_ids"]` in order. Preserve the original first/second orientation. Reject ambiguous many-to-many matches. Human B and D must coincide across species. Animal A and C change. Matching uses annotations and row membership, with feature selection from visible anchors only.
 4. **Review biology before grading.** For every candidate, record whether all five labels refer to comparable populations under the source annotations. For example, compare the two IT groups separately from IT versus oligodendrocyte. Predict which contrast should be easier and what result would contradict that prediction. Check label granularity, mixed annotations, technical strata, pooled donors and repeated individuals. Use [donor_key](../alpha/coverage.py) and documented identity links. Recount the intersection supporting **both targets and all anchors together**. Retain each template only with at least three distinct marmosets, three rhesus macaques and three shared humans after exclusions.
-5. **Write the private mapping.** Follow the [shared contract](../README.md#first-joint-check) exactly. Emit two rows per comparison in `comparison.jsonl` with `comparison_id,giver,split,first,second`. Use one stable comparison ID and split across the two givers. Preserve the request hashes in target order. Check deterministic output on shuffled input. The pre-review expectation is **6 contrasts × 3 human receivers = 18 matches, 36 pairs and 72 distinct requests**. Explain every difference. Never relax eligibility to hit the expected number.
+5. **Write the private mapping.** Follow the [shared contract](../CONTRIBUTING.md#first-joint-check) exactly. Emit two rows per comparison in `comparison.jsonl` with `comparison_id,giver,split,first,second`. Use one stable comparison ID and split across the two givers. Preserve the request hashes in target order. Check deterministic output on shuffled input. The pre-review expectation is **6 contrasts × 3 human receivers = 18 matches, 36 pairs and 72 distinct requests**. Explain every difference. Never relax eligibility to hit the expected number.
 
 In the PR, tabulate stage, reason, unit, entering count, excluded count and retained count. Separate unmatched pairs from dropped matched comparisons and templates lost after the donor check. Count one primary exclusion per unit and list overlapping concerns in notes. Keep individual evidence private. A corrupted manifest, duplicate link or exposure of D is a failed build, never a biological exclusion.
 
@@ -95,9 +95,10 @@ For task-proportional results, average `passed` in the individual control rows w
 On mts/minjun-cortex, implement M1 in docs/mts-minjun.md. Limit edits to
 tools/mts_minjun_{cortex,controls}.py, corresponding tests/test_mts_minjun_*.py
 and docs/mts-minjun-cortex-review.md. Start with the three-receiver toy join.
-Verify the private interface in README. Implement sampled and first-eight C
-separately. Run offline tests. Give me commands, actual counts, exclusions and
-pending checks. Use synthetic fixtures and checked-in metadata only. No provider
+Verify the private interface in CONTRIBUTING.md under “First joint check”.
+Implement sampled and first-eight C separately. Run offline tests. Give me
+commands, actual counts, exclusions and pending checks. Use synthetic fixtures
+and checked-in metadata only. No provider
 calls, private files, confirmation data, commits or pushes.
 ```
 

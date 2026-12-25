@@ -1,8 +1,8 @@
 # Anshul’s guide to evaluation and the agent environment
 
-**Start with [A1](#a1) on `mts/anshul-replay`.** The December 29 PR and December 30 demo run offline on synthetic inputs. Follow the [shared handoff](../README.md#first-joint-check) with Minjun. A2 and A3 are follow-up PRs. A4 is an optional design review.
+**Start with [A1](#a1) on `mts/anshul-replay`.** The December 29 PR and December 30 demo run offline on synthetic inputs. Follow the [shared handoff](../CONTRIBUTING.md#first-joint-check) with Minjun. A2 and A3 are follow-up PRs. A4 is an optional design review.
 
-From a clean checkout, start with `python3 -m tools.mts_start anshul`. With the [alpha environment activated](../README.md#start-from-a-clean-checkout), run `python -m tools.mts_start anshul --full` for the existing two-feature demo. Run the focused checks below from the repository root. The commands under **Run now** use existing code. Files named `mts_anshul*` and commands under **After implementation** are proposed additions. Keep private records on the organizer host. Never give an agent credentials, private directories, provider access or the confirmation data.
+From a clean checkout, start with `python3 -m tools.mts_start anshul`. With the [alpha environment activated](../CONTRIBUTING.md#start-from-a-clean-checkout), run `python -m tools.mts_start anshul --full` for the existing two-feature demo. Run the focused checks below from the repository root. The commands under **Run now** use existing code. Files named `mts_anshul*` and commands under **After implementation** are proposed additions. Keep private records on the organizer host. Never give an agent credentials, private directories, provider access or the confirmation data.
 
 [A1 · Score and replay](#a1) · [A2 · Reliability](#a2) · [A3 · Feedback](#a3) · [A4 · Future design](#a4)
 
@@ -13,8 +13,9 @@ From a clean checkout, start with `python3 -m tools.mts_start anshul`. With the 
 **Agent prompt for A1**
 
 ```text
-Read docs/mts-anshul.md A1 and the README first joint check. Work offline on
-mts/anshul-replay. Add tools/mts_anshul_replay.py, tests/test_mts_anshul_replay.py
+Read docs/mts-anshul.md A1 and “First joint check” in CONTRIBUTING.md.
+Work offline on mts/anshul-replay. Add tools/mts_anshul_replay.py,
+tests/test_mts_anshul_replay.py
 and docs/mts-anshul-audit.md with commands and aggregate evidence.
 Build a test-only independent MMD² and pass oracle, a mutually exclusive failure
 waterfall, and one scripted four-probe replay using synthetic inputs. Compare
@@ -159,9 +160,10 @@ Give Will a comparison table by model revision, output policy, reasoning setting
 **Agent prompt for A3**
 
 ```text
-Read docs/mts-anshul.md A3, evaluation/rehearsal/V2.md and the shared README
-handoff. Extend A1 with tools/mts_anshul_feedback.py and tools/mts_anshul_core.py
-and matching tests/test_mts_anshul_*.py. Use synthetic fixtures only. Keep the
+Read docs/mts-anshul.md A3, evaluation/rehearsal/V2.md and the handoff in
+CONTRIBUTING.md under “First joint check”. Extend A1 with
+tools/mts_anshul_feedback.py, tools/mts_anshul_core.py and matching tests in
+tests/test_mts_anshul_*.py. Use synthetic fixtures only. Keep the
 existing eight choices and preview checks intact. Compare locked 1/2/4 checkpoints
 on matched blind and distribution trajectories. Add negative controls for
 leakage and a shared-request replay test. Return aggregate examples, test commands,
@@ -204,7 +206,7 @@ python -m unittest discover -s tests -p 'test_mts_anshul_feedback.py' -v
 python -m unittest discover -s tests -p 'test_mts_anshul_core.py' -v
 ```
 
-**Ready for review** when replay is order-independent, every missing response propagates, and isolation tests fail on deliberate leakage. Use the [joint check](../README.md#first-joint-check) before any expansion. Minjun keeps `comparison.jsonl` private. Verify counts and checksums, then return locked predictions, decisions and failure logs. The initial cortex candidate has 18 comparisons, 36 pairs and 72 direct inputs before exclusions. Reconcile the reviewed roster before interpreting results.
+**Ready for review** when replay is order-independent, every missing response propagates, and isolation tests fail on deliberate leakage. Use the [joint check](../CONTRIBUTING.md#first-joint-check) before any expansion. Minjun keeps `comparison.jsonl` private. Verify counts and checksums, then return locked predictions, decisions and failure logs. The initial cortex candidate has 18 comparisons, 36 pairs and 72 direct inputs before exclusions. Reconcile the reviewed roster before interpreting results.
 
 **Paper handoff.** Supply reproducible methods, a failure table and checkpoint curves split by transfer family. Show the animal-to-human result first. Include model versions, seeds, checksums, budgets, coverage and the control comparisons. Discuss the [copy-C shortcut](paired-batch.md#offline-checks-on-the-selected-pairs) with Minjun before making donor-specific claims. Keep feedback secondary. A null result is informative.
 
