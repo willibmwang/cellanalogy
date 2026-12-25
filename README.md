@@ -2,7 +2,7 @@
 
 **Can a model use the same three anchor populations to predict two different missing cell types in a particular receiver?** CellAnalogy tests generalization across species and assays. Our primary question is whether animal measurements help a model predict a human donor's cells. Our secondary question is whether feedback on the anchors improves a scientific agent's predictions at fixed cost.
 
-[A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
+[A/B/C/D diagram](#a-is-to-b-as-c-is-to-d) · [Ankh Labs MTS next steps](#ankh-labs-mts-next-steps) · [Manuscript](#manuscript) · [Core inventory](alpha/metadata/paired_core.csv) · [Reproduce the index](#reproduce-the-index) · [Study decisions](docs/translation-study.md) · [Evaluation protocol](evaluation/README.md)
 
 ## Main benchmark
 
@@ -169,6 +169,20 @@ diff -u alpha/metadata/paired_core.csv runs/paired-core-review/coverage.csv
 ```
 
 The [index builder](tools/paired_core.py) makes no provider calls. Only `coverage.csv` is for publication. Keep `components.jsonl`, `pairs.jsonl`, the run manifest, measured data, keys and prediction logs on the organizer host. A worker receives one isolated input.
+
+## Manuscript
+
+The [TACoS manuscript](paper/iclr2027_tacos_workshop.tex) and [bibliography](paper/iclr2027_conference.bib) live in [paper/](paper/). The [sync helper](tools/sync-paper) maps this folder to the root of the Overleaf project. Sync is manual.
+
+On a new clone, add the project's Git URL once with `git remote add overleaf <project-git-url>`. Use the URL from Overleaf's Git integration and keep credentials out of the URL. The original organizer checkout already has this remote.
+
+| Goal | From the repository root |
+|---|---|
+| Compare the two copies | `./tools/sync-paper status` |
+| Bring Overleaf edits to GitHub | Run `./tools/sync-paper pull`, review the merge, then push the current branch to GitHub as usual. |
+| Send local manuscript edits to Overleaf | Commit the files under `paper/` separately, check status, then run `./tools/sync-paper push`. |
+
+Start with a clean working tree. Resolve any merge conflicts before pushing. Only committed manuscript files and their Git history go to Overleaf. Keep private inputs, results and credentials out of the manuscript folder and commit messages.
 
 ## Data and prior results
 

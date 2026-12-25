@@ -1,0 +1,46 @@
+#!/bin/sh
+# Sync the Overleaf main branch with the manuscript subtree only.
+set -eu
+cd "$(dirname "$0")/.."
+
+case "${1:-}" in
+    status|pull|push) ;;
+    *) echo "Usage: tools/sync-paper {status|pull|push}" >&2; exit 2 ;;
+esac
+if ! git remote get-url overleaf >/dev/null 2>&1; then
+    echo "Add the project Git URL as the overleaf remote. See README.md under Manuscript." >&2
+    exit 1
+fi
+if [ "$1" != status ] && [ -n "$(git status --porcelain)" ]; then
+    echo "Commit or set aside local changes before syncing." >&2
+    exit 1
+fi
+
+# A fresh GitHub clone lacks the unsquashed commits referenced by the subtree.
+git fetch --no-tags overleaf refs/heads/main
+upstream=$(git rev-parse FETCH_HEAD)
+paper=$(git subtree split --quiet --prefix=paper HEAD)
+test "$(git rev-parse "${paper}^{tree}")" = "$(git rev-parse HEAD:paper)"
+
+case "$1" in
+    status)
+        git status --short -- paper/
+        git rev-list --left-right --count "$upstream...$paper" |
+            awk '{ print "Overleaf-only commits:", $1, " Local paper-only commits:", $2 }'
+        git diff --stat "$upstream" "$paper"
+        ;;
+    pull)
+        if git merge-base --is-ancestor "$upstream" "$paper"; then
+            echo "No new Overleaf commits."
+        else
+            git subtree merge --squash --prefix=paper "$upstream"
+        fi
+        ;;
+    push)
+        if ! git merge-base --is-ancestor "$upstream" "$paper"; then
+            echo "Overleaf has new commits. Pull and review them first." >&2
+            exit 1
+        fi
+        git push --no-follow-tags overleaf "${paper}:refs/heads/main"
+        ;;
+esac
