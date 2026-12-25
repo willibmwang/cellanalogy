@@ -65,7 +65,7 @@ These are candidate analyses of existing core pairs for [MTS 2](../README.md#mts
 
 1. Join each pair to its two components by the ordered `first` and `second` request digests. Restrict the receiver to `mtg_human`. Match `mtg_marmoset` to `mtg_rhesus` on the ordered anchor labels, exact human B rows, ordered target labels and the two human D row sets. Check equality of the 64 receiver features in order. Do not match on expression distances.
 2. Check the study's consensus labels for both sources and the receiver. For each retained comparison, document possible annotation, donor or sampling differences. Verify that each contrast still has three distinct donors per species after exclusions.
-3. Group the two existing pairs under one private comparison ID. Give [MTS 1](../README.md#first-joint-check) the mapping and counts. Compare mean MMD² across the two targets and paired pass within each human receiver. Report the three receivers individually. Animal donors differ between conditions, so a difference cannot establish a causal effect of species.
+3. Group the two existing pairs under one private comparison ID. Give the [research lead](../README.md#first-joint-check) the mapping and counts for private grading. Compare mean MMD² across the two targets and paired pass within each human receiver. Report the three receivers individually. Animal donors differ between conditions, so a difference cannot establish a causal effect of species.
 
 The six candidate target contrasts are **L2/3 IT_1 vs L5 IT_2**, **L2/3 IT_1 vs Oligo_1**, **L2/3 IT_3 vs Sst_5**, **L5 IT_2 vs OPC_2**, **L5 IT_2 vs Oligo_1** and **L5 IT_2 vs Vip_2**. Each currently covers three marmosets, three rhesus macaques and the same three humans. The expected total is 18 matches across 36 pairs and 72 distinct requests. Document every change to these counts.
 
@@ -86,7 +86,7 @@ All four directions reuse the same three people. The assays sample different cel
 
 ### Proposing another task
 
-In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. If the task needs a new worker input, action or scoring rule, agree on a separate protocol with MTS 1 before implementation.
+In the pull request, give the biological question, the one variable to change, what stays matched, the negative control, the eligible donor counts on each side, and a result that would weaken the hypothesis. Include a command that rebuilds the aggregate counts and a list of exclusions with reasons. Review changes to agent observations and actions with [MTS 1](../README.md#mts-1-builds-the-agent-environment). Agree on any change to the scoring protocol with the [research lead](../README.md#research-lead) before implementation.
 
 ## Two separate extensions
 
