@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CellAnalogy • Performance comparison</title>
+<style>
+/* FONTS */
+* { box-sizing:border-box }
+:root {
+  color:#111; background:white; font:15px Geist, -apple-system, Arial, sans-serif;
+  --mono:GeistMono, Menlo, Consolas, monospace;
+  --gutter:48px; --columns:minmax(0,1fr) 138px 110px 100px;
+}
+body,h1,h2,p { margin:0 }
+main { width:100%; max-width:792px; padding:32px 36px 28px; margin:auto }
+header, .heading, nav { display:flex; align-items:center; justify-content:space-between; gap:12px }
+h1 { font-size:34px; letter-spacing:-1.5px; font-weight:600; line-height:1.2 }
+#summary { font-size:15px; color:#535353; font-weight:400; font-variant-numeric:tabular-nums }
+nav { margin:18px 0 20px; flex-wrap:wrap; font-size:14px }
+select,button,label,input { cursor:pointer; font:inherit; color:inherit }
+select { border:1px solid #ccc; padding:6px 8px; background:white; border-radius:5px }
+label { display:inline-flex; gap:7px; align-items:center }
+input { accent-color:#151515; width:16px; height:16px; margin:0 }
+.heading { margin:22px 0 12px }
+h2 { font-size:15px; font-weight:550; text-transform:uppercase; letter-spacing:.045em }
+#scale { font-size:14px; color:#515151 }
+.columns,.caption { display:grid; grid-template-columns:var(--columns); align-items:baseline; text-align:right }
+.columns { border-block:1px solid #e5e5e5; padding:8px 0 8px var(--gutter); font-size:13px; color:#505050; margin-bottom:8px }
+.columns span:first-child,.model { text-align:left }
+details { break-inside:avoid }
+summary { display:grid; grid-template-columns:var(--gutter) minmax(0,1fr); align-items:center; font:15px/1.25 var(--mono);
+          list-style:none; cursor:pointer; padding:7px 0; min-height:54px }
+summary::-webkit-details-marker { display:none }
+.rank { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#777; font-size:15px }
+.r1,.r2,.r3 { color:white; font-size:14px; font-weight:500 }
+.r1 { background:#111 } .r2 { background:#525252 } .r3 { background:#929292 }
+.model { font-weight:450; letter-spacing:-.02em }
+.valid,.solved { color:#626262; font-size:14px }
+.score { font-weight:550 }
+.track { display:block; margin-top:5px; height:16px; border-radius:2px; overflow:hidden; background:#f4f4f4 }
+.fill { display:block; height:100%; border-radius:0 2px 2px 0 }
+.detail { font:14px/1.6 Geist, sans-serif; padding:4px 0 12px; margin-left:var(--gutter); color:#414141 }
+summary:hover .track,details[open] .track { background:#ededed }
+summary:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid #396DA7; outline-offset:3px }
+footer { border-top:1px solid #dadada; padding-top:13px; margin-top:12px; color:#515151; font-size:14px; line-height:1.48 }
+footer p+p { margin-top:5px }
+footer p:first-child { color:#202020 }
+#hint { font-size:13px; color:#666 }
+.export nav,.export .detail, .export #hint { display:none }
+.export summary { cursor:default }
+.export .track { background:#f4f4f4!important }
+@media(max-width:735px) {
+  :root { --gutter:40px; --columns:minmax(0,1fr) 104px 96px 84px }
+  main { padding:24px 20px }
+  header { display:block } #summary { margin-top:6px; font-size:14px }
+  .columns { font-size:12px } summary { font-size:13px }
+  .valid,.solved { font-size:12px }
+  .rank { width:30px; height:30px; font-size:13px }
+}
+@media(max-width:605px) {
+  :root { --gutter:35px; --columns:minmax(0,1fr) 70px }
+  main { padding:20px 14px }
+  h1 { font-size:28px }
+  h2 { font-size:13px }
+  #scale { font-size:12px }
+  .heading { gap:4px; flex-wrap:wrap; margin:18px 0 7px }
+  .valid,.solved,.columns span:nth-child(2),.columns span:nth-child(3) { display:none }
+  .track { height:13px }
+  .rank { width:27px; height:27px; font-size:12px }
+  #hint { width:100%; font-size:12px }
+  summary { font-size:clamp(12px,3.3vw,14px); padding:6px 0; min-height:48px }
+  footer { font-size:13px }
+  nav { margin:16px 0 12px; font-size:13px; gap:10px }
+}
+@media print {
+  body { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  nav,.detail,#hint { display:none }
+}
+</style>
+<main>
+  <header><h1>CellAnalogy</h1><p id="summary" aria-live="polite"></p></header>
+  <nav aria-label="Comparison views">
+    <select id="view" aria-label="Pilot and model selection">
+      <option value="paired">All paired models (19)</option>
+      <option value="modal">Modal only (17)</option>
+      <option value="native">Native APIs only (2)</option>
+      <option value="direct">Earlier direct pilot (6)</option>
+    </select>
+    <label><input type="checkbox" id="absolute" checked>Absolute scale (0–100)</label>
+  </nav>
+  <div class="heading"><h2>Performance comparison</h2><span id="scale"></span></div>
+  <div class="columns"><span>Model</span><span>Valid outputs</span><span id="solves"></span><span id="metric"></span></div>
+  <section id="chart" aria-label="Models in descending score order"></section>
+  <footer id="notes"></footer>
+</main>
+<script>
+'use strict';
+const data = {"paired":[],"direct":[]};
+// Family colors and bar layout follow https://labs.scale.com/leaderboard/drugdiscoverybench
+const colors = {
+  'Google':'#598DD2', 'OpenAI':'#65C2B9', 'Meta':'#6FCBEF', 'Anthropic':'#E27553',
+  'Moonshot AI':'#A37CAD', 'DeepSeek':'#E39CAB', 'Thinking Machines':'#9ACD32',
+  'Z.ai':'#D1B745', 'Qwen':'#E072AF', 'NVIDIA':'#76B900'
+};
+const byId = id => document.getElementById(id);
+const view = byId('view'), absolute = byId('absolute');
+function element(tag, cls, text) {
+  const result = document.createElement(tag);
+  result.className = cls;
+  if (text !== undefined) result.textContent = text;
+  return result;
+}
+function explain(row, early) {
+  if (early) return row.provider + ' · ' + row.valid + ' valid outputs from 101 requests. ' +
+    row.solved + ' of 83 eligible forecasts were within the tolerance. The score balances donors and directions.';
+  const names = {timeout:'timeouts',invalid:'invalid outputs',refusal:'refusals',max_tokens:'length stops',
+                 transport_error:'transport errors',http_502:'HTTP 502',http_503:'HTTP 503'};
+  const parts = [row.provider, row.route === 'native' ? 'Native API' : 'Modal',
+                 row.valid + '/118 valid outputs', row.solved + '/59 pairs solved'];
+  for (const [key,n] of Object.entries(row.outcomes)) if (key !== 'ok' && n) parts.push(n + ' ' + (names[key] || key));
+  parts.push('Lowest directional validity ' + row.minimum.toFixed(1) + '%', row.eligible ? 'Rank eligible' : 'Below threshold');
+  return parts.join(' · ');
+}
+function render() {
+  const mode = view.value, early = mode === 'direct';
+  const rows = (early ? data.direct : data.paired).filter(r => early || mode === 'paired' || r.route === mode)
+    .sort((a,b) => b.score - a.score || a.name.localeCompare(b.name, 'en', {numeric:true}));
+  const max = absolute.checked ? 100 : Math.max(1, Math.ceil(rows[0].score / (early ? 1 : 5)) * (early ? 1 : 5));
+  byId('scale').textContent = (early ? 'Tolerance score' : 'Pair pass rate') + ' · 0–' + max +
+    (early ? (max === 100 ? '' : ' of 100') : '%');
+  byId('summary').textContent = rows.length + ' models  ·  ' + (early ? '101 tasks each' : '59 pairs each') + '  ·  1 trial';
+  byId('solves').textContent = early ? 'In tolerance' : 'Pairs solved';
+  byId('metric').textContent = early ? 'Score' : 'Pass rate';
+  const chart = byId('chart');
+  chart.replaceChildren();
+  let rank = 0;
+  rows.forEach((row,index) => {
+    if (!index || row.score !== rows[index-1].score) rank = index + 1;
+    const item = element('details','row'), label = element('summary','');
+    const plot = element('span','plot'), line = element('span','caption');
+    const score = row.score.toFixed(2) + (early ? '' : '%');
+    line.append(element('span','model',row.name),element('span','valid',row.valid + (early ? '/101' : '/118')),
+                element('span','solved',row.solved + (early ? '/83' : '/59')),element('span','score',score));
+    const bar = element('span','track'), fill = element('span','fill');
+    fill.style.width = (100 * row.score / max) + '%';
+    fill.style.backgroundColor = colors[row.provider];
+    bar.setAttribute('aria-hidden','true');
+    bar.append(fill);
+    plot.append(line,bar);
+    label.setAttribute('aria-label','Position ' + rank + ', ' + row.name + ', ' + score + '. Show run details.');
+    label.append(element('span','rank' + (rank <= 3 && row.score > 0 ? ' r' + rank : ''),rank),plot);
+    item.append(label,element('p','detail',explain(row,early)));
+    chart.append(item);
+  });
+  const notes = byId('notes');
+  notes.replaceChildren();
+  function note(text) { notes.append(element('p','',text)); }
+  if (early) {
+    const qualified = rows.filter(r => r.eligible).map(r => r.name);
+    note('Earlier pilot · These descriptive ranks use a different test from the paired pilot. ' +
+      (qualified.length ? qualified.join(' and ') + ' met' : 'No model met') + ' the output validity requirement.');
+    note('The score balances donors and transfer directions across 83 eligible tasks. A forecast counts when its MMD² is at most 1.10 times the real-cell reference.');
+    note('The six retained models exclude GPT-6 Luna and Claude Haiku 5.5.');
+  } else {
+    const qualified = rows.filter(r => r.eligible).map(r => r.name);
+    const who = qualified.length === 1 ? 'Only ' + qualified[0] + ' met' : qualified.length ? qualified.join(', ') + ' met' : 'No model met';
+    note('Descriptive ranks · ' + who + ' the 95% valid-output threshold in every transfer direction.');
+    note('A pair passes when correct matches have lower mean MMD² than swapped matches and each prediction beats Resample B. A missing or invalid output fails the pair.');
+    if (mode === 'paired') note('Astra and Opus had a 4,096-token output limit. The 17 Modal models used provider defaults.');
+    if (mode === 'native') note('Both native APIs used a 4,096-token output limit.');
+    if (mode === 'modal') note('The 17 Modal models used provider defaults. This view excludes the later synthetic checks.');
+  }
+  const hint = element('p','','Select a model to inspect its results. Equal scores share a position.');
+  hint.id = 'hint';
+  notes.append(hint);
+}
+view.addEventListener('change',render);
+absolute.addEventListener('change',render);
+if (data.paired.length) {
+  render();
+} else {
+  document.querySelector('main').textContent = 'Run tools/performance_comparison.py to build this chart from local results.';
+}
+</script>
+</html>
