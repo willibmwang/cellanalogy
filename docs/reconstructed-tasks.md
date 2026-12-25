@@ -53,7 +53,7 @@ The [offline builder](../tools/reconstruct_pairs.py) preserves the original prop
 | Distinct receiver donors | 16 | 16 |
 | Pairs with spare real cells for both targets after donor checks | 50 / 59 | 59 / 59 |
 
-The 23 same-study human controls reuse the receiver B, D and feature panel from the animal-to-human comparisons. The giver is a different human from the same study. The [paired grader](paired-batch.md) uses 50% animal-to-human, 25% donor-transfer and 25% assay weights. Its offline controls use this exact roster. The earlier control percentages apply only to the original proposal.
+The 23 same-study human controls reuse the receiver B, D and feature panel from the animal-to-human comparisons. The giver is a different human from the same study. The [current scorecard](paired-batch.md#reading-the-scorecard) weights every assigned pair equally. The original grader also reports a historical summary weighted 50% animal-to-human, 25% donor-transfer and 25% assay. Its offline controls use this exact roster. The earlier control percentages apply only to the original proposal.
 
 ## Biological comparisons to review
 
