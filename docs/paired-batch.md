@@ -22,6 +22,8 @@ The [scorecard](../evaluation/paired_report.py) adapts the [DrugDiscoveryBench p
 
 The report includes the overall results, each arm and per-trial pass rates. Repeated trials measure generation variability on the same donors. They do not increase the biological sample size.
 
+The [Modal open-weight pilot](modal-pilot.md) uses the same roster and grader. Its output budget differs from the native pilot. Report the two conditions separately.
+
 ## Offline checks on the selected pairs
 
 These are **local control results** for the December 25 roster. Each percentage is the donor- and direction-balanced rate at which both predictions matched the right targets and beat the fixed Resample B prediction on each target.
