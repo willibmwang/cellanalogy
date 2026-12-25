@@ -4,6 +4,21 @@ This **single trial** uses the [same 59 pairs, 118 prompts and paired pass rule]
 
 **Output budget change.** The initial 4,096-token condition stopped early after frequent truncation. Preserve those attempts and their costs separately. The revised trial starts each model at the first request, omits both output-limit fields and uses provider defaults. An endpoint can impose its own limit or produce reasoning tokens before its answer. The revised trial cannot support a fixed-budget comparison against the capped Astra and Opus results. Keep one outcome per assignment. Never combine the better of two outputs.
 
+## Find a running pilot
+
+The organizer's computer sends requests to Modal and grades the predictions locally. Keep that computer awake and online until collection finishes. This workflow does not deploy a CellAnalogy runner to the Apps tab.
+
+Select the workspace and environment used at launch, then look for names beginning with `ca-59-`. The seven shared models appear under [Model APIs](https://modal.com/model-apis) and the ten dedicated GPU services under [Endpoints](https://modal.com/endpoints). A stopped endpoint drops off the active list. A live endpoint confirms service availability. Check the local records for completed assignments and timeouts.
+
+Both commands below are read-only. Set `profile` and `env_name` to the launch profile and environment for the second command.
+
+```sh
+.venv/bin/python -m evaluation.gateway.modal_pilot status sealed/alpha003-modal-open-output
+modal endpoint list --profile "$profile" --env "$env_name"
+```
+
+Each model has 118 assignments. A lock records all outcomes, including failures. An `ok` response passed the format checks. Only the offline grader determines whether a pair passed the biological criteria. The client waits up to 900 seconds for a network read even when the output token limit is omitted.
+
 ## Organizer workflow
 
 Use the alpha Python environment, a reviewed native preview stage and a fresh private folder. The [preparation command](../evaluation/gateway/modal_pilot.py) is offline and defaults to no release or spending approval.

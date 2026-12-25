@@ -43,6 +43,7 @@ A frozen model gets one A/B/C packet and returns an 8 × 64 matrix of nonnegativ
 | [Development atlas](alpha/metadata/README.md#task-atlas) | 49,837 cells and nuclei, 62 study donors, 79 cell-type labels and 24,190 single-query episodes across 24 directions. This is the source pool. |
 | [Original frontier pilot](docs/frontier-pilot.md) | Completed for six retained models on 101 single-query tasks each. It contains no fixed-anchor target pairs. |
 | [Reconstructed preview](docs/paired-batch.md) | Astra 6.3 and Opus 5.6 completed one development trial each on 59 pairs, including 23 human donor controls outside the core. The [scorecard](docs/paired-batch.md#reading-the-scorecard) reanalyzes the same 118 inputs per model. |
+| [Modal open-weight pilot](docs/modal-pilot.md#find-a-running-pilot) | Seven shared models and ten dedicated endpoints use the same 59 pairs. Report results separately because this trial uses provider-default output limits. |
 | [Extensions](docs/reconstructed-tasks.md#two-separate-extensions) | Human lung across cohorts (9,762 possible rotations) and two-anchor prostate (18). Report separately. Chemistry changes with lung cohort, and prostate changes the anchor budget. |
 | [Spleen confirmation](docs/spleen.md) | 36 mouse → human single-query episodes and 36 reverse episodes in previously unused donors. Keep sealed through method selection. |
 
