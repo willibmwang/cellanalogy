@@ -90,6 +90,33 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(out["trace"], {"prediction": MATRIX})
         self.assertNotIn("世界", json.dumps(out, ensure_ascii=False))
 
+    def test_active_stream_can_deliver_first_content_after_fifteen_minutes(self):
+        events = [chunk(reasoning_content="private"), chunk(reasoning_content="private"),
+                  chunk(json.dumps({"counts": MATRIX}), "stop"), END]
+        with patch.object(stream.time, "monotonic", return_value=0) as clock:
+            attempt = stream._Attempt(0, 3600, 600)
+
+            def timed_events(_):
+                for instant, event in zip([1, 500, 931, 934], events):
+                    clock.return_value = instant
+                    yield event.decode().removeprefix("data: ").strip()
+
+            with patch.object(stream, "_events", timed_events):
+                trace = attempt.consume(None, MODEL, wrapped=True)
+            self.assertEqual(trace, {"prediction": MATRIX})
+            self.assertEqual(attempt.timing(trace)["first_content_s"], 931)
+            self.assertEqual(attempt.timing(trace)["elapsed_s"], 934)
+
+    def test_provider_length_exhaustion_with_no_answer_is_not_a_timeout(self):
+        wire = (chunk(finish="length", reasoning_content="private") +
+                b'data: {"choices":[],"usage":{"completion_tokens":249152}}\n\n' + END)
+        out = self.call(Response(wire))
+        self.assertEqual(out["trace"], {"error": "max_tokens"})
+        self.assertIsNone(out["timing"]["first_content_s"])
+        self.assertNotIn("timeout_phase", out["timing"])
+        self.assertEqual(out["usage"]["output_tokens"], 249152)
+        self.conn.request.assert_called_once()
+
     def test_no_prediction_from_partial_malformed_or_conflicting_stream(self):
         good = chunk(TEXT, "stop")
         for wire in [
@@ -135,7 +162,7 @@ class StreamTests(unittest.TestCase):
             self.assertEqual(out["trace"], {"prediction": MATRIX})
             self.assertEqual(out["rate_retries"], 1)
             sleep.assert_called_once_with(10)
-        for status in (400, 401, 403, 307, 503):
+        for status in (400, 401, 403, 307, 502, 503):
             self.conn.reset_mock()
             out = self.call(Response(b"private", status=status))
             self.assertEqual(out["trace"], {"error": f"http_{status}"})

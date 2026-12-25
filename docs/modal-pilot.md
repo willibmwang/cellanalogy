@@ -78,6 +78,18 @@ All five models receive the same schema. The root must have exactly one key, `co
 
 The [offline check](../evaluation/gateway/modal_validation.py) reconstructs the three inputs for each service and checks their hashes and receipts. Require all 15 to return valid matrices before scaling up. A successful check establishes protocol compatibility on those examples. It does not estimate biological quality or guarantee a lower timeout rate.
 
+### What blocked the first streaming rollout
+
+The December 25 validation failed the 15-of-15 requirement. These examples from the unscored controls illustrate three distinct outcomes.
+
+| Observation | Interpretation |
+|---|---|
+| GLM 5.3 Flash returned a valid matrix after 933.5 seconds. Its first data arrived at 1.2 seconds and its longest event gap was 0.74 seconds. | An active stream can outlast the earlier 900-second wait. |
+| Qwen3.8 27B passed species and donor transfer. Its assay request used 12,992 input and 249,152 output tokens, then reported a length limit before emitting answer content. | The provider can exhaust the context even with no client cap. Extra time alone cannot recover an answer. |
+| Nemotron Ultra passed the model listing probe, then failed endpoint health checks. All three requests returned HTTP 502 with zero data events. | A successful listing cannot establish readiness for a long prompt. Test increasing synthetic input sizes on an isolated service before repeating validation. |
+
+Preserve those failures. Exclude service warmups from both the 15 checks and the measured pilot. Any change to reasoning settings needs a separately labeled evaluation condition.
+
 ### Separate evaluation condition
 
 Prepare a fresh stage with the same paired source, then inspect the control receipts. These commands do not submit requests.
