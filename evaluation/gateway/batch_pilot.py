@@ -47,12 +47,18 @@ def spec(provider, model):
 
 def payload(provider, model, raw, ids):
     check(model in ORIGINAL_PRICES[provider] and sha256(raw).hexdigest() == PACKETS)
-    check(len(ids) == N and len(set(ids)) == N and all(
+    check(len(ids) == N)
+    return native_payload(provider, model, raw, ids)
+
+
+def native_payload(provider, model, raw, ids, *, allow_donor=False):
+    """Format a previously pinned pilot or paired roster using identical provider settings."""
+    check(len(ids) == len(set(ids)) and all(
         re.fullmatch("[a-f0-9]{32}", v) for v in ids
     ))
     records = []
     for ident, line in zip(ids, raw.splitlines(), strict=True):
-        system, user = messages(json.loads(line), "predict")
+        system, user = messages(json.loads(line), "predict", allow_donor=allow_donor)
         _, url, _, body = request(provider, model, OUTPUT, system, user, "")
         if provider == "openai":
             # No shared cache or implicit write surcharge between independent episodes.
@@ -141,10 +147,10 @@ def update(receipt, info):
             receipt[field] = info[field]
 
 
-def submit_once(path, client, model, body, budget):
+def submit_once(path, client, model, body, budget, *, count=N):
     check(model in PRICES[client.provider])
     r = dict(provider=client.provider, model=model, started=stamp(), status="reserved",
-             reserved_micro=budget, body_sha256=sha256(body).hexdigest(), requests=N)
+             reserved_micro=budget, body_sha256=sha256(body).hexdigest(), requests=count)
     # A durable exclusive reservation before either POST. Interrupted jobs require reconciliation.
     write(path, r, new=True)
     try:

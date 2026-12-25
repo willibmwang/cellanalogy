@@ -4,7 +4,7 @@
 
 The original [101-task pilot](frontier-pilot.md) has one target per direction and no two queries on identical A/B. It cannot be rescored as this experiment. Keep its assignments, scores and failures intact. [Raw generated-versus-D MMD²](../evaluation/README.md#ranking-and-statistical-decisions) stays the primary fidelity measure. Keep the [10% real-cell comparison](../evaluation/results/mmd/README.md#a-descriptive-score-out-of-100) and formal direction-level inference separate. A paired pass makes a weaker claim than agreement with real-cell variation.
 
-The [reconstructed roster](reconstructed-tasks.md) explores a second way to select 59 pairs. The controls below refer to the first proposal only.
+The [reconstructed roster](reconstructed-tasks.md) uses a second way to select 59 pairs. See the [new batch launcher, grader and measured controls](paired-batch.md) for that roster. The controls below refer to the first proposal only.
 
 ## What earns a pass
 

@@ -1,0 +1,338 @@
+"""Native Batch for the exact reconstructed 59-pair preview. Offline by default."""
+
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+import math
+import os
+from pathlib import Path
+import secrets
+
+from alpha.export import Reader
+from alpha.build import checksum
+from alpha.verify import require
+from .. import paired, paired_score
+from ..protocol import digest
+from . import batch_pilot as pilot
+from .adapter import KEYS, cost
+from .batch_api import Client, ProviderError
+from .batch_results import convert
+
+DEFAULT_MODELS = ("gpt-6.3-astra", "claude-opus-5-6")
+PROVIDER = {model: p for p, models in pilot.PRICES.items() for model in models}
+TERMINAL = {"completed", "ended", "expired", "cancelled", "failed"}
+
+
+def _load(path):
+    require(path.is_file() and not path.is_symlink(), f"Expected a regular {path.name} file")
+    return json.loads(path.read_bytes())
+
+
+def _check_directory(folder):
+    require(
+        folder.is_dir() and not folder.is_symlink() and not folder.stat().st_mode & 0o077,
+        "Use a private organizer directory (0700)",
+    )
+
+
+def grading_fingerprint():
+    """Bind decisions, validation and calibration to the version reviewed before submission."""
+    base = Path(paired_score.__file__).parent
+    paths = (
+        "paired_score.py",
+        "paired.py",
+        "analysis.py",
+        "calibration.py",
+        "metrics.py",
+        "mmd.py",
+        "worker.py",
+        "protocol.py",
+        "gateway/batch_results.py",
+        "gateway/adapter.py",
+        "../tools/audit_paired_plan.py",
+        "../tools/reconstruct_pairs.py",
+    )
+    return digest({name: checksum(base / name) for name in paths})
+
+
+def payload(model, raw, ids):
+    require(model in PROVIDER and len(ids) == paired.N, "Wrong model or request count")
+    require(sha256(raw).hexdigest() == paired.MESSAGES, "Wrong paired message digest")
+    return pilot.native_payload(PROVIDER[model], model, raw, ids, allow_donor=True)
+
+
+def plan(raw, ids, models, controls):
+    require(
+        models and len(set(models)) == len(models) and set(models) <= PROVIDER.keys(),
+        "Select distinct retained model IDs",
+    )
+    jobs = {}
+    for model in models:
+        body = payload(model, raw, ids)
+        provider = PROVIDER[model]
+        rates = pilot.spec(provider, model)
+        jobs[model] = dict(
+            provider=provider,
+            calls=paired.N,
+            **rates,
+            reserved_micro=paired.N * cost(rates, pilot.INPUT, pilot.OUTPUT),
+            body_sha256=sha256(body).hexdigest(),
+        )
+    return dict(
+        stage="paired-preview-v1",
+        release="alpha-003",
+        transport="native_batch",
+        arm_pairs=paired.ARM_COUNTS,
+        roster_sha256=paired.ROSTER,
+        packets_sha256=paired.MESSAGES,
+        controls_sha256=digest(controls),
+        grader_sha256=grading_fingerprint(),
+        models=jobs,
+        input_bound=pilot.INPUT,
+        max_output_tokens=pilot.OUTPUT,
+        reserved_micro=sum(j["reserved_micro"] for j in jobs.values()),
+    )
+
+
+def prepare(folder, models=DEFAULT_MODELS):
+    """Build and audit locally. Only frozen wire messages enter the provider payloads."""
+    if folder.exists():
+        raise FileExistsError("Choose a new paired stage")
+    reader = Reader()
+    pairs = paired.build(reader)
+    raw = paired.serialize(pairs)
+    controls = paired_score.controls(reader, pairs)["summary"]
+    ids = [secrets.token_hex(16) for _ in range(paired.N)]
+    manifest = plan(raw, ids, models, controls)
+    folder.mkdir(parents=True, mode=0o700, exist_ok=False)
+    (folder / ".gitignore").write_text("*\n")
+    with (folder / "requests.jsonl").open("xb") as stream:
+        stream.write(raw)
+    for name, data in (("ids", ids), ("controls", controls), ("plan", manifest)):
+        pilot.write(folder / f"{name}.json", data, new=True)
+    pilot.write(
+        folder / "approval.json",
+        dict(
+            plan_sha256=digest(manifest),
+            data_release_approved=False,
+            spending_approved=False,
+            approval_ref="",
+            usd_cap=0,
+        ),
+        new=True,
+    )
+    return manifest
+
+
+def verify(folder, *, authorize=False, retrieval=False):
+    """Recreate every provider payload and check the complete stage before any upload."""
+    _check_directory(folder)
+    manifest = _load(folder / "plan.json")
+    controls = _load(folder / "controls.json")
+    ids = _load(folder / "ids.json")
+    require(not (folder / "requests.jsonl").is_symlink(), "Invalid request path")
+    raw = (folder / "requests.jsonl").read_bytes()
+    expected = plan(raw, ids, list(manifest["models"]), controls)
+    if retrieval and not authorize:
+        # Retrieving expiring results must not depend on having the old grader checked out.
+        expected["grader_sha256"] = manifest["grader_sha256"]
+    require(
+        expected["grader_sha256"] == manifest["grader_sha256"],
+        "Grader changed. Restore the reviewed version before submission or scoring.",
+    )
+    require(digest(manifest) == digest(expected), "Paired plan changed")
+    require(controls["passed"] is True, "Local controls did not separate in every arm")
+    if authorize:
+        approval = _load(folder / "approval.json")
+        require(approval["plan_sha256"] == digest(manifest), "Approval is for a different plan")
+        require(
+            approval["spending_approved"] is True
+            and approval["data_release_approved"] is True
+            and isinstance(approval["approval_ref"], str)
+            and approval["approval_ref"].strip(),
+            "New data release and spend approval required for this paired stage",
+        )
+        cap = approval["usd_cap"]
+        require(
+            type(cap) in (int, float)
+            and math.isfinite(cap)
+            and cap >= manifest["reserved_micro"] / 1e6,
+            "Insufficient paired stage cap",
+        )
+    return raw, ids, manifest
+
+
+def _receipt(path, model, job):
+    receipt = _load(path)
+    require(
+        receipt["model"] == model
+        and receipt["provider"] == job["provider"]
+        and receipt["body_sha256"] == job["body_sha256"]
+        and receipt["requests"] == job["calls"]
+        and receipt["reserved_micro"] == job["reserved_micro"],
+        "Batch receipt does not match the planned requests",
+    )
+    return receipt
+
+
+def _collect(folder, client, info, receipt, manifest, ids):
+    """Import by opaque ID, preserving failures. Do not read the development matrices."""
+    model = receipt["model"]
+    path = folder / f"{model}.predictions.json"
+    lines = list(client.results(info))
+    counts = receipt.get("counts", {})
+    successes = counts.get("completed", counts.get("succeeded", 0))
+    require(
+        len(lines) >= successes and (lines or receipt["status"] not in {"completed", "ended"}),
+        "Incomplete result download. Retry collection without resubmitting.",
+    )
+    traces, usage = convert(client.provider, model, ids, lines)
+    result = dict(
+        plan_sha256=digest(manifest),
+        model=model,
+        batch_id=receipt["id"],
+        traces=traces,
+        usage=usage,
+    )
+    # An interrupted import may have finished writing before its receipt was updated.
+    if path.exists():
+        require(_load(path) == result, "Refusing to overwrite earlier batch results")
+    else:
+        pilot.write(path, result, new=True)
+    receipt["locked_sha256"] = checksum(path)
+    receipt["outcomes"] = dict(Counter(r["status"] for r in usage))
+    receipt["collected"] = pilot.stamp()
+
+
+def run(folder, action, client):
+    """Provider calls are limited to a reviewed stage and a single named provider."""
+    require(action in ("submit", "status", "collect"), "Unknown provider operation")
+    raw, ids, manifest = verify(folder, authorize=action == "submit", retrieval=action != "submit")
+    jobs = {m: j for m, j in manifest["models"].items() if j["provider"] == client.provider}
+    require(jobs, "No planned jobs for that provider")
+    for model, job in jobs.items():
+        path = folder / f"{model}.receipt.json"
+        if not path.exists():
+            if action != "submit":
+                print(model, "unsent")
+                continue
+            receipt = pilot.submit_once(
+                path, client, model, payload(model, raw, ids), job["reserved_micro"], count=paired.N
+            )
+        else:
+            receipt = _receipt(path, model, job)
+            require(receipt.get("id"), "Prior submission has no confirmed ID. Reconcile it first.")
+            if action != "submit" and "locked_sha256" not in receipt:
+                info = client.status(receipt["id"])
+                pilot.update(receipt, info)
+                if action == "collect" and receipt["status"] in TERMINAL:
+                    _collect(folder, client, info, receipt, manifest, ids)
+                pilot.write(path, receipt)
+        print(model, receipt["status"], receipt.get("outcomes", receipt.get("counts", {})))
+
+
+def _locked(folder, ids, manifest):
+    """Check every model lock before opening the grader or looking at any scores."""
+    locks = {}
+    for model, job in manifest["models"].items():
+        receipt = _receipt(folder / f"{model}.receipt.json", model, job)
+        path = folder / f"{model}.predictions.json"
+        require(
+            receipt["status"] in TERMINAL
+            and receipt.get("locked_sha256")
+            and checksum(path) == receipt["locked_sha256"],
+            "Missing or changed predictions",
+        )
+        result = _load(path)
+        require(
+            result["plan_sha256"] == digest(manifest)
+            and result["model"] == model
+            and result["batch_id"] == receipt["id"]
+            and len(result["traces"]) == paired.N
+            and [r["custom_id"] for r in result["usage"]] == ids,
+            "Inconsistent prediction lock",
+        )
+        locks[model] = result
+    return locks
+
+
+def grade(folder):
+    raw, ids, manifest = verify(folder)
+    locked = _locked(folder, ids, manifest)
+    reader = Reader()
+    pairs = paired.build(reader)
+    require(paired.serialize(pairs) == raw, "Grading roster differs from submission")
+    keys = [sha256(line).hexdigest() for line in raw.splitlines()]
+    scores = {}
+    for model, run_data in locked.items():
+        predictions = dict(zip(keys, run_data["traces"], strict=True))
+        scores[model] = paired_score.score(reader, pairs, predictions)
+    paired_score.add_ranks(scores)
+    report = dict(
+        plan_sha256=digest(manifest),
+        grader_sha256=manifest["grader_sha256"],
+        predictions_sha256={m: digest(data) for m, data in locked.items()},
+        models=scores,
+    )
+    path = folder / "scores.json"
+    if path.exists():
+        require(_load(path) == report, "Refusing to overwrite different paired scores")
+    else:
+        pilot.write(path, report, new=True)
+    return scores
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "action", choices=("prepare", "check", "submit", "status", "collect", "score")
+    )
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--models", nargs="+", choices=tuple(PROVIDER), help="Only for prepare")
+    parser.add_argument("--provider", choices=pilot.PRICES)
+    parser.add_argument("--live", action="store_true")
+    args = parser.parse_args()
+    online = args.action in ("submit", "status", "collect")
+    if online != args.live or online != bool(args.provider):
+        parser.error("Specify --provider and --live only for submit, status or collect")
+    if args.models and args.action != "prepare":
+        parser.error("--models is only for prepare")
+    try:
+        if online:
+            token = os.environ.get(KEYS[args.provider])
+            require(token, "Missing provider credential")
+            run(args.folder, args.action, Client(args.provider, token))
+        elif args.action == "score":
+            for model, report in grade(args.folder).items():
+                summary = report["summary"]
+                print(
+                    model,
+                    "solved",
+                    summary["solved"],
+                    "/",
+                    summary["pairs"],
+                    "weighted %",
+                    summary["weighted_pass_pct"],
+                    "rank eligible",
+                    summary["eligible_for_rank"],
+                )
+        else:
+            if args.action == "prepare":
+                prepare(args.folder, args.models or DEFAULT_MODELS)
+            _, _, manifest = verify(args.folder)
+            print(
+                "Offline validation passed.",
+                paired.N,
+                "requests per model.",
+                "Planned USD reservation:",
+                manifest["reserved_micro"] / 1e6,
+            )
+            for model, job in manifest["models"].items():
+                print(model, "USD", job["reserved_micro"] / 1e6)
+    except (ValueError, OSError, ProviderError) as err:
+        parser.exit(1, f"{err}\n")
+
+
+if __name__ == "__main__":
+    main()

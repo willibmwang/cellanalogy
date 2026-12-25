@@ -53,7 +53,7 @@ The [offline builder](../tools/reconstruct_pairs.py) preserves the original prop
 | Distinct receiver donors | 16 | 16 |
 | Pairs with spare real cells for both targets after donor checks | 50 / 59 | 59 / 59 |
 
-The 23 same-study human controls reuse the receiver B, D and feature panel from the animal-to-human comparisons. The giver is a different human from the same study. The proposal's 50% animal-to-human, 25% donor-transfer and 25% assay weights remain available. Repeat the control audit and freeze a roster before any model comparison. The earlier control percentages do not transfer to this sample.
+The 23 same-study human controls reuse the receiver B, D and feature panel from the animal-to-human comparisons. The giver is a different human from the same study. The [paired grader](paired-batch.md) uses 50% animal-to-human, 25% donor-transfer and 25% assay weights. Its offline controls use this exact roster. The earlier control percentages apply only to the original proposal.
 
 ## Biological comparisons to review
 
@@ -104,4 +104,4 @@ Follow the [core index instructions](../README.md#reproduce-the-index) for all 1
 .venv/bin/python -m unittest discover -s tests
 ```
 
-The first command writes the 59-row roster in `pairs.csv`, the eligible comparison inventory in `contrasts.csv` and the two matching methods by direction in `capacity.csv`. Its private `organizer.jsonl` contains row indices and input digests. Keep that file and the roster away from workers. The 118 entries in `preview.jsonl` contain the frozen instruction, support and a single query, ordered by input digest. The files are for offline inspection. The current live gateway supports only the species and modality tracks, and the batch launcher remains pinned to the original single-query pilot. No provider submission, confirmation scoring or change to the combined matrix is part of this preview.
+The first command writes the 59-row roster in `pairs.csv`, the eligible comparison inventory in `contrasts.csv` and the two matching methods by direction in `capacity.csv`. Its private `organizer.jsonl` contains row indices and input digests. Keep that file and the roster away from workers. The 118 entries in `preview.jsonl` contain the frozen instruction, support and a single query, ordered by input digest. Keep these files for offline inspection. The [dedicated paired launcher](paired-batch.md) regenerates the roster, verifies its digest and serializes the approved message format for all three arms. The original single-query pilot stays separate.

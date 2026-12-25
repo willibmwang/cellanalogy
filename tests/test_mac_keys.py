@@ -28,10 +28,51 @@ class MacKeysTests(unittest.TestCase):
             keychain.assert_not_called()
             MAC["main"](["batch", "openai", "collect", "sealed/test"])
             _, argv, child = execute.call_args.args
+            self.assertIn("from evaluation.gateway.batch_pilot import main", argv[3])
             self.assertIn("collect", argv)
             self.assertEqual(argv[-3:], ["--provider", "openai", "--live"])
             self.assertNotIn(OPENAI, str(argv))
             self.assertEqual(child["OPENAI_API_KEY"], OPENAI)
+
+    def test_paired_batch_uses_only_selected_credential_and_paired_entry_point(self):
+        env = dict(OPENAI_API_KEY="other", ANTHROPIC_API_KEY="other", GEMINI_API_KEY="other",
+                   GOOGLE_API_KEY="other")
+        folder = "fake paired stage"
+        for provider, name, key in (
+            ("openai", "OPENAI_API_KEY", OPENAI),
+            ("anthropic", "ANTHROPIC_API_KEY", CLAUDE),
+        ):
+            result = SimpleNamespace(returncode=0, stdout=key.encode())
+            for action in ("submit", "status", "collect"):
+                with self.subTest(provider=provider, action=action), patch("sys.platform", "darwin"), \
+                        patch.dict(os.environ, env, clear=True), patch("os.execve") as execute, \
+                        patch("subprocess.run", return_value=result) as security:
+                    MAC["main"](["paired-batch", provider, action, folder])
+                    self.assertEqual(security.call_args.args[0][5], "CellAnalogy." + provider)
+                    execute.assert_called_once()
+                    python, argv, child = execute.call_args.args
+                    self.assertEqual(child, {name: key})
+                    self.assertNotIn(key, str(argv))
+                    self.assertEqual(argv[:3], [python, "-I", "-c"])
+                    self.assertIn("from evaluation.gateway.paired_batch import main", argv[3])
+                    self.assertEqual(argv[4:], [str(MAC["ROOT"]), action, str(Path(folder).resolve()),
+                                                "--provider", provider, "--live"])
+
+    def test_paired_batch_rejects_unsupported_commands_before_key_lookup(self):
+        with patch("sys.platform", "darwin"), patch("os.execve") as execute, \
+                patch("subprocess.run") as keychain:
+            for args in (
+                ["google", "submit", "test"],
+                ["openai", "prepare", "test"],
+                ["anthropic", "score", "test"],
+                ["openai", "submit"],
+                ["openai", "submit", "--live"],
+                ["anthropic", "collect", "test", "--provider", "openai"],
+            ):
+                with self.subTest(args=args), self.assertRaises(SystemExit):
+                    MAC["main"](["paired-batch", *args])
+            keychain.assert_not_called()
+            execute.assert_not_called()
 
     def test_hidden_setup_and_status(self):
         records = {}

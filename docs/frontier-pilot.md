@@ -1,5 +1,7 @@
 # Frontier pilot
 
+For the 59-pair experiment, use the [paired batch guide](paired-batch.md). Its requests, approvals and score reports are independent of this pilot.
+
 The [completed direct pilot](#openai-and-anthropic-pilot-estimates) retained three OpenAI and three Anthropic models on 101 tasks each. The batch commands here apply to that original pilot only. See [Ankh Labs MTS next steps](../README.md#ankh-labs-mts-next-steps) for the paired benchmark. The [50-model candidate panel](model-panel.md) remains a historical planning catalog.
 
 **Offline by default.** The repository contains candidate models and dated price estimates. Credentials, actual approvals and private results stay on the organizer host. From the repository root, print counts without contacting a provider.

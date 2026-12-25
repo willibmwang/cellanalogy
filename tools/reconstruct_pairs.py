@@ -268,7 +268,7 @@ def packets(reader, plan, tasks, donors, spare):
                 "Role changed",
             )
             require(len(spare[t["D"][0]]) >= 8, "Missing calibration cells")
-            # Local inspection only. The live gateway does not admit the donor track.
+            # Offline preview format. The paired launcher independently binds the wire messages.
             packet = dict(**frozen_prefix(ep.support()), query={"C": ep.query()["C"]})
             for role in ("A", "B"):
                 matrix(packet["support"][role], 32)

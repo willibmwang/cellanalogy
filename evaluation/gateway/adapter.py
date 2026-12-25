@@ -105,7 +105,7 @@ def matrix(rows, n):
         check(type(row) is list and len(row) == 64 and all(type(v) is int and v >= 0 for v in row))
 
 
-def messages(packet, phase):
+def messages(packet, phase, *, allow_donor=False):
     """Fail closed on extra organizer fields before making a provider request."""
     if phase == "predict":
         check(set(packet) == {"messages"})
@@ -176,8 +176,22 @@ def messages(packet, phase):
     required = {"track", "anchor_block_sizes", "giver", "receiver", "output_shape", "B"}
     check(required <= set(support) <= required | {"A", "paired_anchors", "tissue"})
     check(support["output_shape"] == [8, 64] and support["anchor_block_sizes"] == [11, 11, 10])
-    check(support["track"] in ("species", "modality") and type(support.get("tissue", "")) is str)
+    check(type(support.get("tissue", "")) is str)
     check(type(support.get("paired_anchors", False)) is bool)
+    if support["track"] == "donor":
+        # Paired preview only. The organizer verifies distinct donors and B-selected
+        # columns before serialization. No donor identifiers cross this boundary.
+        check(allow_donor is True and phase == "predict" and len(body["query"]["C"]) == 16)
+        check("A" in support and support.get("paired_anchors") is False and support.get("tissue"))
+        panel = support["receiver"]
+        check(type(panel) is dict and panel == support["giver"])
+        check(panel.get("species") == "Human" and panel.get("modality") == "rna")
+        check(type(panel.get("assay")) is str and panel["assay"])
+        for key in ("feature_names", "feature_ids"):
+            check(type(panel.get(key)) is list and all(type(v) is str and v for v in panel[key]))
+        check(len(set(panel["feature_ids"])) == 64)
+    else:
+        check(support["track"] in ("species", "modality"))
     for role in ("giver", "receiver"):
         spec = support[role]
         check(

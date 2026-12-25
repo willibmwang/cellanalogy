@@ -12,7 +12,7 @@ from .protocol import Episode, assignments, encode
 from .runner import frozen_prefix, snapshot
 
 
-def request_packet(episode):
+def request_packet(episode, *, allow_donor=False):
     # Preserve the runner's sorted support serialization before inserting C.
     state = json.loads(encode(frozen_prefix(episode.support())))
     user = json.dumps(
@@ -24,7 +24,7 @@ def request_packet(episode):
         {"role": "system", "content": state["system"]},
         {"role": "user", "content": user},
     ]}
-    messages(packet, "predict")  # Apply the same input checks as the live adapter.
+    messages(packet, "predict", allow_donor=allow_donor)
     return packet
 
 

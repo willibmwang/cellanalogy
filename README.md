@@ -42,13 +42,15 @@ A frozen model gets one A/B/C packet and returns an 8 × 64 matrix of nonnegativ
 |---|---|
 | [Development atlas](alpha/metadata/README.md#task-atlas) | 49,837 cells and nuclei, 62 study donors, 79 cell-type labels and 24,190 single-query episodes across 24 directions. This is the source pool. |
 | [Original frontier pilot](docs/frontier-pilot.md) | Completed for six retained models on 101 single-query tasks each. It contains no fixed-anchor target pairs. |
-| [Reconstructed preview](docs/reconstructed-tasks.md#a-fixed-budget-candidate) | 59 offline pairs, 118 inputs. Includes 23 human donor controls outside the core. The [earlier proposal](docs/paired-pilot.md) has different selections and control estimates. |
+| [Reconstructed preview](docs/paired-batch.md) | 59 pairs, 118 inputs per model. All three arms passed offline validation, including 23 human donor controls outside the core. The paired OpenAI and Anthropic runs await approval. |
 | [Extensions](docs/reconstructed-tasks.md#two-separate-extensions) | Human lung across cohorts (9,762 possible rotations) and two-anchor prostate (18). Report separately. Chemistry changes with lung cohort, and prostate changes the anchor budget. |
 | [Spleen confirmation](docs/spleen.md) | 36 mouse → human single-query episodes and 36 reverse episodes in previously unused donors. Keep sealed through method selection. |
 
 These collections overlap or use different units. Their counts cannot be summed into a sample size. Previous [baseline results](evaluation/results/mmd/README.md) and [feedback experiments](evaluation/rehearsal/V2.md) describe earlier designs.
 
 ## Ankh Labs MTS next steps
+
+**The [59-pair launcher and grader](docs/paired-batch.md) passed offline tests.** Anshul can review the provider payloads and failure handling. Minjun can reproduce the [control results](docs/paired-batch.md#offline-checks-on-the-selected-pairs). Copying C passed 84.63% of the human donor comparisons, so check donor sensitivity before interpreting this arm.
 
 **First tasks and pull requests due December 29, 2026.** The next team meeting is **December 30, 2026**. See the [deliverables and meeting agenda](#first-joint-check).
 
@@ -70,7 +72,7 @@ Will decides whether to change the study scope or definition of success, approve
 
 **Research question.** Does feedback help a frozen agent predict hidden cells as it gets more attempts?
 
-- [ ] **Build the paired grader and replay tools.** Implement the [pass criteria](tools/audit_paired_plan.py) with the [MMD² kernel](evaluation/mmd.py). Test on synthetic predictions. Verify that 15,804 distinct direct-generation inputs account for all 10,556 core pairs, including failures. Give Minjun a reproducible grading command.
+- [ ] **Review the [paired grader](evaluation/paired_score.py) and [batch replay tests](tests/test_paired_batch.py).** Reproduce the preview with Minjun. Separately extend replay to the full core and verify that 15,804 distinct direct-generation inputs account for all 10,556 pairs, including failures.
 - [ ] **Own the [eight-choice environment](evaluation/rehearsal/V2.md#protocol).** Give the selector four distinct probes on A/B and one commitment before either C appears. Apply the chosen rule separately to both queries. Extend the [isolation tests](tests/test_rehearsal_v2.py) and make each decision replayable from its observation, action and feedback.
 - [ ] **Run the frontier evaluations.** Recommend model versions, estimate costs and prepare the prompts, seeds, output limits and failure rules. Run approved batches, reconcile usage and lock predictions, failures and agent decisions before grading. Keep the original 101-task pilot intact.
 - [ ] **Analyze the feedback experiment.** Match tasks, seeds and probe budgets with and without practice scores. Use Minjun’s graded summaries to plot hidden MMD² and paired success after 1, 2 and 4 probes against blind and fixed controls. Report completion, tokens and cost. Investigate reward hacking, including cases where practice improves while hidden performance worsens.
@@ -92,7 +94,7 @@ Will decides whether to change the study scope or definition of success, approve
 
 **By Dec 29**, complete the first tasks and open both pull requests for review.
 
-- [ ] **Anshul** submits the paired grader, synthetic tests and a replayable A/B trajectory.
+- [ ] **Anshul** submits an independent grader review, any additional regression tests and a replayable A/B trajectory.
 - [ ] **Minjun** submits the cortex matching script, biological rationale and reproducible eligibility counts.
 
 **At the Dec 30 team meeting**, Anshul and Minjun share their reviews of each other’s pull requests and walk Will through one [cortex comparison](docs/reconstructed-tasks.md#cortex-giver-comparison). December work runs offline.
@@ -111,7 +113,7 @@ The candidate set contains 18 matched comparisons across six target contrasts an
 - Test perfect matches, swapped answers, identical outputs, a win on only one target, malformed output and a missing response. Minjun independently checks the expected results.
 - Use the same B-derived bandwidth for all four prediction-to-reference distances. Require two valid outputs, a lower mean MMD² for the correct assignment than for the swapped one, and lower loss than a single seeded Resample B draw on **each** target. All three improvements must exceed 10⁻¹².
 - For direct generation, reuse a result only for an identical request, model revision, configuration and seed within the run. This would avoid 5,308 duplicate generations per model and seed. Shuffling response order must preserve scores. Reject conflicting duplicates and fail every pair linked to a missing prediction. Never import previous pilot answers.
-- Add a separate path for the reconstructed pairs. The [existing paired suite](evaluation/targets.py) uses earlier rotations. Leave the [101-task launcher](evaluation/gateway/batch_pilot.py) unchanged. Before running the human donor preview, add gateway support, a separate analysis label and the [aligned receiver panel](tools/reconstruct_pairs.py).
+- Use the [paired batch route](evaluation/gateway/paired_batch.py) for the reconstructed preview. Verify that the donor controls use the [aligned receiver panel](tools/reconstruct_pairs.py) and appear separately in reports. The [existing paired suite](evaluation/targets.py) uses earlier rotations. The [101-task launcher](evaluation/gateway/batch_pilot.py) remains pinned to its original inputs.
 
 **Anshul checks the environment**
 
