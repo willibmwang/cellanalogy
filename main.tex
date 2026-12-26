@@ -1,0 +1,161 @@
+\documentclass{article}
+\usepackage{iclr2027_tacos_workshop,times}
+\usepackage[T1]{fontenc}
+\usepackage{math_commands}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\allowbreak\nolinkurl{#1}}}
+
+\title{Evaluating Single-Cell Generation Across\\Species and Assays with CellAnalogy}
+\author{Anonymous authors}
+
+% Keep the submission anonymous. Enable \iclrfinalcopy only for a camera-ready version.
+% \iclrfinalcopy
+\begin{document}
+\maketitle
+
+% Draft the abstract once the evaluation and claims are finalized.
+\section{Introduction}
+\label{sec:introduction}
+
+Single-cell atlases of human and mouse tissues reveal substantial differences
+in gene expression even among cell types conserved across species
+\citep{hodge2019conserved,emont2022atlas}. How much can we infer about a
+human cell population from its counterpart in a model organism? Consider
+an investigator who has profiled macrophages, monocytes and endothelial
+cells in adipose tissue from a mouse and a human donor. The mouse sample
+also contains adipocytes and preadipocytes. Predicting these two populations
+in the human donor requires deciding which differences between species
+extend to cell types observed in the mouse alone.
+
+Two simple rules illustrate the challenge of evaluating transfer. Sampling
+from the pooled human cells preserves donor information but yields the
+same distribution for both targets. When gene panels align, copying mouse
+cells can distinguish the targets without using any human measurements. A low prediction error for one population
+leaves both explanations open. For applications in personalized medicine,
+the distinction matters because a prediction may identify the correct
+cell type yet be insensitive to the individual.
+
+We introduce \textsc{CellAnalogy}, a benchmark for generating single-cell
+populations across species and assays. Each task provides 32 cells from
+each of two domains, grouped into three shared \emph{anchor} populations.
+We denote the source and receiver anchors by $A$ and $B$, respectively.
+Given 16 source cells $C$ from a fourth population, a model generates eight
+count profiles over 64 receiver features. We compare them with eight
+withheld receiver cells $D$ of the same type. Across species, the anchors
+correspond by cell type. In human bone marrow, two assays measure the
+same anchor cells, enabling prediction in both directions between RNA
+and either surface protein abundance or chromatin accessibility
+\citep{lance2022multimodal}. In both settings, $C$ and $D$ contain distinct
+cells. The prompt includes count matrices and feature names but omits
+cell-type labels and donor identifiers. Prior exposure to the public
+atlases during pretraining is unknown.
+
+We hold $A$ and $B$ fixed and present two target populations in separate
+requests. We compare sets of log-transformed counts using squared maximum
+mean discrepancy (MMD$^2$) \citep{gretton2012kernel}. A pair passes if both
+outputs are valid, their mean MMD$^2$ is lower for the correct assignment
+than for the exchanged references, and each prediction beats the same
+fixed draw of eight cells from $B$. Identical predictions necessarily
+tie on the assignment test. We separately compare prediction error with
+the discrepancy between two real samples of the same population.
+
+The development index contains 10,556 pairs across 22 transfer directions.
+These pairs reuse samples from 52 study donors.
+Each combination of three anchors and two targets requires at least three
+eligible donors per domain. In a single-trial pilot, we evaluated 19 frozen
+language models on 59 pairs, including 23 additional human donor controls.
+GPT-6.3 Astra, the only model to return valid outputs for all 118 requests,
+solved 21 of 23 donor pairs, 8 of 24 animal-to-human pairs and 4 of 12
+cross-assay pairs.
+Tissues, targets and feature overlap varied across groups.
+On the donor controls, both individuals were measured on the same gene
+panel. Copying the first eight cells of $C$ without consulting the receiver
+solved 19 of 23 pairs. To test donor specificity directly, we propose swapping in a
+different donor's anchors $B$ while keeping $C$ and $D$ fixed.
+
+Can a scientific agent select a method for an unseen population by testing
+candidate methods on the anchors? In a separate experiment on 738
+single-query tasks, a scripted selector improved anchor reconstruction
+over four trials. Mean MMD$^2$ on hidden cells was similar with and
+without feedback (0.3474 and 0.3470, respectively). Both evaluations are
+retrospective. A prospective test would lock predictions before independently
+measuring the target populations in the same donors.
+
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{Prediction across species and assays}
+
+\paragraph{Cross-species expression prediction.}
+AutoTransOP learns mappings between human and mouse lung transcriptomes
+without requiring a predefined set of orthologous genes
+\citep{meimetis2024autotransop}. Icebear evaluates a closely related
+prediction problem \citep{zhang2025icebear}. The authors withhold each
+major human cell type in turn, predict its expression from mouse cells
+and assess agreement across genes after averaging over cells.
+\textsc{CellAnalogy} asks how much of this transfer is possible given
+three anchor populations at inference time. Pairing two queries from
+the same tissue and donor allows us to test whether the predictions
+retain the differences between the two target populations.
+
+\paragraph{Cross-modal imputation.}
+The NeurIPS multimodal single-cell challenge evaluated prediction of a
+missing modality using paired measurements \citep{lance2022multimodal}.
+Both cTP-net and scButterfly examine generalization to cell types withheld
+during training. The former predicts surface protein abundance from RNA
+\citep{zhou2020surface}, while the latter translates between gene expression
+and chromatin accessibility \citep{cao2024scbutterfly}. In our setting,
+only the anchors retain cell-level correspondence. For example, given
+RNA counts from activated CD4$^+$ T cells, a model generates surface
+protein profiles for a different sample of activated CD4$^+$ T cells from
+the same donor. A second query asks the model to do the same for naive
+CD4$^+$ T cells.
+
+\subsection{Population-level prediction and scientific agents}
+
+\paragraph{Distributional evaluation.}
+When cells cannot be paired across conditions, discrepancies between
+distributions can reveal errors that averaging obscures. For example,
+a population in which two markers occur in mutually exclusive subsets
+can have the same mean profile as one in which all cells express both
+markers. CellOT learns transport maps between unpaired populations and
+uses distributional measures including MMD to evaluate predicted
+perturbation responses \citep{bunne2023cellot}. We use the same family
+of measures to compare each prediction with two candidate reference
+populations, making target identity part of the evaluation.
+
+\paragraph{In-context generation.}
+Stack uses unlabeled cells as context to predict how a query population
+would appear under a different condition or in another donor
+\citep{dong2026stack}. In its observational experiments, Stack receives
+cells from the recipient and the source query. Some comparison methods
+also receive other cell types from the source. We make these additional
+observations explicit in $A$ and match their population order to $B$.
+This design allows the correspondence between the anchor populations
+to be varied independently of the query.
+
+\paragraph{Feedback in scientific workflows.}
+BixBench evaluates agents on multistep analyses of biological datasets
+\citep{mitchener2025bixbench}. DrugDiscoveryBench measures how frequently
+an agent satisfies all criteria of a drug discovery task
+\citep{akyurek2026drugdiscoverybench}. We adopt a similarly strict pass
+criterion and use withheld measurements to evaluate a specific decision
+in an analysis workflow. A selector can test candidate rules by withholding
+each anchor population in turn and predicting it from the remaining
+populations. We compare selectors with and without access to these
+practice scores, holding the number of trials fixed. The choice is
+locked before revealing the query, so the hidden measurements can be
+used to assess whether the feedback improved generalization.
+
+% Next sections: benchmark design, evaluation, results, discussion and limitations.
+% Before submission, add the required validation and AI use statements.
+% Document the retrospective setting, calibration status and path to experimental
+% validation. Disclose AI-assisted study design, code, analysis, literature search
+% and drafting as applicable, and describe the human checks actually performed.
+% The original workshop instructions remain in iclr2027_tacos_workshop.pdf.
+
+\bibliography{iclr2027_conference}
+\bibliographystyle{iclr2027_conference}
+\end{document}
