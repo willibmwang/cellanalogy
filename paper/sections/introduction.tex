@@ -1,0 +1,66 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Single-cell atlases of human and mouse tissues reveal substantial differences
+in gene expression even among cell types conserved across species
+\citep{hodge2019conserved,emont2022atlas}. How much can we infer about a
+human cell population from its counterpart in a model organism? Consider
+an investigator who has profiled macrophages, monocytes and endothelial
+cells in adipose tissue from a mouse and a human donor. The mouse sample
+also contains adipocytes and preadipocytes. Predicting these two populations
+in the human donor requires deciding which differences between species
+extend to cell types observed in the mouse alone.
+
+Two simple rules illustrate the challenge of evaluating transfer. Sampling
+from the pooled human cells preserves donor information but yields the
+same distribution for both targets. When gene panels align, copying mouse
+cells can distinguish the targets without using any human measurements. A low prediction error for one population
+leaves both explanations open. For applications in personalized medicine,
+the distinction matters because a prediction may identify the correct
+cell type yet be insensitive to the individual.
+
+We introduce \textsc{CellAnalogy}, a benchmark for generating single-cell
+populations across species and assays. Each task provides 32 cells from
+each of two domains, grouped into three shared \emph{anchor} populations.
+We denote the source and receiver anchors by $A$ and $B$, respectively.
+Given 16 source cells $C$ from a fourth population, a model generates eight
+count profiles over 64 receiver features. We compare them with eight
+withheld receiver cells $D$ of the same type. Across species, the anchors
+correspond by cell type. In human bone marrow, two assays measure the
+same anchor cells, enabling prediction in both directions between RNA
+and either surface protein abundance or chromatin accessibility
+\citep{lance2022multimodal}. In both settings, $C$ and $D$ contain distinct
+cells. The prompt includes count matrices and feature names but omits
+cell-type labels and donor identifiers. Prior exposure to the public
+atlases during pretraining is unknown.
+
+We hold $A$ and $B$ fixed and present two target populations in separate
+requests. We compare sets of log-transformed counts using squared maximum
+mean discrepancy (MMD$^2$) \citep{gretton2012kernel}. A pair passes if both
+outputs are valid, their mean MMD$^2$ is lower for the correct assignment
+than for the exchanged references, and each prediction beats the same
+fixed draw of eight cells from $B$. Identical predictions necessarily
+tie on the assignment test. We separately compare prediction error with
+the discrepancy between two real samples of the same population.
+
+The development index contains 10,556 pairs across 22 transfer directions.
+These pairs reuse samples from 52 study donors.
+Each combination of three anchors and two targets requires at least three
+eligible donors per domain. In a single-trial pilot, we evaluated 19 frozen
+language models on 59 pairs, including 23 additional human donor controls.
+GPT-6.3 Astra, the only model to return valid outputs for all 118 requests,
+solved 21 of 23 donor pairs, 8 of 24 animal-to-human pairs and 4 of 12
+cross-assay pairs.
+Tissues, targets and feature overlap varied across groups.
+On the donor controls, both individuals were measured on the same gene
+panel. Copying the first eight cells of $C$ without consulting the receiver
+solved 19 of 23 pairs. To test donor specificity directly, we propose swapping in a
+different donor's anchors $B$ while keeping $C$ and $D$ fixed.
+
+Can a scientific agent select a method for an unseen population by testing
+candidate methods on the anchors? In a separate experiment on 738
+single-query tasks, a scripted selector improved anchor reconstruction
+over four trials. Mean MMD$^2$ on hidden cells was similar with and
+without feedback (0.3474 and 0.3470, respectively). Both evaluations are
+retrospective. A prospective test would lock predictions before independently
+measuring the target populations in the same donors.
