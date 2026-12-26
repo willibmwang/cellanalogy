@@ -20,6 +20,8 @@ Never paste measured rows into a coding agent, PR or issue. A worker may receive
 
 ### Build the matched cortex comparison
 
+For measured checks, [download and verify the alpha-003 ZIP](../CONTRIBUTING.md#alpha-003-organizer-access) and [build the two private indexes](../CONTRIBUTING.md#reproduce-the-index). The data directory is `../datasets/combined/` relative to your checkout. The pinned ZIP is sufficient for the matcher.
+
 **Existing checks** work in a clean checkout with Python’s standard library.
 
 ```bash

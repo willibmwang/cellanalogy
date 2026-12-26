@@ -57,6 +57,8 @@ assert list(reference.shape) == payload["output_shape"]
 
 ## Local data layout
 
+For the existing release, authorized organizers can [install the verified alpha-003 ZIP](../CONTRIBUTING.md#alpha-003-organizer-access). It contains the three files needed for `Reader()` and `tools.paired_core`. The complete build layout below includes additional files.
+
 The data folder is a sibling of the repository. `datasets/combined` is one persistent directory. Record the manifest version and task ID for reproducible runs. The builder stages changes temporarily, then replaces generated files in this directory. Avoid running evaluations during an update.
 
 | Relative to `datasets/` | Contents |

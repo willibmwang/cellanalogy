@@ -22,4 +22,5 @@ sealed/
 *.h5ad.part
 *.npz
 episodes.jsonl
+cellanalogy-alpha-*.zip
 datasets/

@@ -10,7 +10,7 @@
 | [Minjun · MTS 2](#minjun) | [M1 · Match cortex tasks and test copying](docs/mts-minjun.md#m1). Hold the human receiver fixed across both animal sources and measure the copying shortcut on the separate pilot. | Anshul checks the joins and data isolation. | [Biological validation playbook](docs/mts-minjun.md) |
 | Will · Research lead | Decide which scientific claims the evidence supports and which comparisons to fund. | Both MTS bring a joint recommendation. | [Study decisions](docs/translation-study.md) |
 
-[Setup](#start-from-a-clean-checkout) · [Anshul’s agent prompt](#anshul) · [Minjun’s agent prompt](#minjun) · [Handoff and meeting](#first-joint-check) · [PR checklist](#pull-request-checklist) · [January plan](#joint-review-and-decision-to-scale) · [Reporting rules](#reporting-rules-to-freeze-before-the-paired-run) · [Reproduce the index](#reproduce-the-index)
+[Setup](#start-from-a-clean-checkout) · [Alpha-003 download](#alpha-003-organizer-access) · [Anshul’s agent prompt](#anshul) · [Minjun’s agent prompt](#minjun) · [Handoff and meeting](#first-joint-check) · [PR checklist](#pull-request-checklist) · [January plan](#joint-review-and-decision-to-scale) · [Reporting rules](#reporting-rules-to-freeze-before-the-paired-run) · [Reproduce the index](#reproduce-the-index)
 
 ## Start your task
 
@@ -245,11 +245,28 @@ Bring Will one joint recommendation on December 31 with the proposed panel, cost
 - **Distributional fidelity and coverage.** Rank valid predictions by raw MMD² against measured D. Lower is better. Report the mean over valid generations and the mean over inputs valid for all models in the same trial. Count each distinct input once per model and trial for fidelity. Require at least 95% valid outputs in every contributing direction for an aggregate rank. Show valid generations and complete pairs separately. For a direction with six or eight requests in a single trial, one invalid answer is already below 95%. Mark the model unranked and still show its observed pass rate.
 - **Real-cell comparison.** Separately report how often loss falls within 10% of mean real-redraw loss against the same D, plus the [direction-level statistical test](evaluation/README.md#ranking-and-statistical-decisions). Keep the donor as the unit of uncertainty. Show leave-one-donor-out ranges and treat groups with three to five receivers as descriptive. No percentage is a calibrated probability of patient benefit.
 
+## Alpha-003 organizer access
+
+**Minjun and Anshul** can use the same development ZIP for measured checks. The public clone includes metadata only. Run these steps yourself on a trusted machine, outside any agent or model session.
+
+1. Sign in to GitHub with your account that has write access to this repository. Open [Releases](https://github.com/willibmwang/cellanalogy/releases) and find the **alpha-003 · organizer data** draft. Download `cellanalogy-alpha-003.zip` (280 MiB). Keep it zipped and outside the checkout. A 404 usually means you need to switch accounts or check your repository permissions. **Never publish the draft.** It contains the hidden answers.
+2. From the repository root on current `main`, run the two commands below with Python 3.11–3.13. Substitute your download path if needed. Skip the first command if you already have a combined folder. The installer refuses to overwrite it.
+
+```bash
+python3 -m tools.install_alpha "$HOME/Downloads/cellanalogy-alpha-003.zip"
+python3 -m tools.install_alpha --check
+```
+
+The installer checks the [pinned manifest](alpha/releases/alpha-003.json) and SHA-256 hashes before installing exactly `cellanalogy_alpha.h5ad`, `episodes.jsonl` and `manifest.json` under **`../datasets/combined/`**, beside the clone. If verification fails, keep the existing data intact and check the download in a separate workspace. The ZIP excludes the sealed confirmation set, staging tables, model stream and run logs. Use `--check` for this bundle. The full source audit in `alpha.check` requires staging files.
+
+- **Minjun** · Install the [scientific dependencies](#start-from-a-clean-checkout), then [rebuild the paired index](#reproduce-the-index) before running the [M1 matcher](docs/mts-minjun.md#m1). Use `pairs.jsonl` and `components.jsonl` from the rebuild. The raw episodes alone do not contain the reconstructed pairings.
+- **Anshul** · [A1](docs/mts-anshul.md#a1) runs on synthetic inputs. Keep the ZIP and installed directory inaccessible to workers during organizer checks. A worker receives only its allowed input.
+
 ## Reproduce the index
 
 **Any checkout.** Review the aggregate table with `python3 -m unittest discover -s tests -p 'test_paired_core.py' -v`. This checks the published counts only.
 
-**Organizer only.** Use the [local development matrices](alpha/README.md#local-data-layout) and the environment from [setup](#start-from-a-clean-checkout). Use two fresh paths under `runs/`. If either exists, choose new names here and in the M1 command. The subshell stops on any failed build or difference.
+**Organizer only.** Use the [verified development files](#alpha-003-organizer-access) and the environment from [setup](#start-from-a-clean-checkout). Use two fresh paths under `runs/`. If either exists, choose new names here and in the M1 command. The subshell stops on any failed build or difference.
 
 ```bash
 (

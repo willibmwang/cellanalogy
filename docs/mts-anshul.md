@@ -6,6 +6,8 @@ From a clean checkout, start with `python3 -m tools.mts_start anshul`. With the 
 
 [A1 · Score and replay](#a1) · [A2 · Reliability](#a2) · [A3 · Feedback](#a3) · [A4 · Future design](#a4)
 
+For measured organizer checks, use the [alpha-003 ZIP and verification instructions](../CONTRIBUTING.md#alpha-003-organizer-access). Keep the archive, combined folder and private index outside all worker environments.
+
 ## A1
 
 **Verify the score independently and replay a complete turn sequence. Due December 29.**
