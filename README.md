@@ -111,7 +111,7 @@ On the organizer host, rebuild this pilot with `python3 -m tools.export_leaderbo
 
 ## Manuscript
 
-The [TACoS manuscript](paper/iclr2027_tacos_workshop.tex) and [bibliography](paper/iclr2027_conference.bib) live in [paper/](paper/). The [sync helper](tools/sync-paper) maps this folder to the root of the Overleaf project. Sync is manual.
+Edit all manuscript sections in [main.tex](paper/main.tex). References live in the [bibliography](paper/iclr2027_conference.bib). The [sync helper](tools/sync-paper) maps this folder to the root of the Overleaf project. Sync is manual.
 
 On a new clone, add the project's Git URL once with `git remote add overleaf <project-git-url>`. Use the URL from Overleaf's Git integration and keep credentials out of the URL. The original organizer checkout already has this remote.
 
