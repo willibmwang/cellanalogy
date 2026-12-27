@@ -2,14 +2,20 @@
 
 import unittest
 
-import numpy as np
+try:
+    import anndata
+    import numpy as np
+except ImportError:
+    np = None
 
-from evaluation.paired_score import _outcome
-from tools.mts_minjun_controls import (
-    FIRST_EIGHT, HUMAN, SHARED_COPY, first_eight, summarize,
-)
+if np is not None:
+    from evaluation.paired_score import _outcome
+    from tools.mts_minjun_controls import (
+        FIRST_EIGHT, HUMAN, SHARED_COPY, first_eight, summarize,
+    )
 
 
+@unittest.skipIf(np is None, "Install alpha/requirements.txt for Copy-C checks")
 class CopyControlTests(unittest.TestCase):
     def test_first_eight_preserves_source_order(self):
         query = list(reversed(range(16)))
