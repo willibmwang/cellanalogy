@@ -9,13 +9,16 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 BASIC = {
     "anshul": ("modal_api", "modal_stream"),
-    "minjun": ("alpha_episodes", "paired_core"),
+    "minjun": (
+        "alpha_episodes", "paired_core", "mts_minjun_cortex", "mts_minjun_index",
+        "mts_minjun_inspect",
+    ),
 }
-SHARED = ("paired_plan", "paired_score", "paired_report", "mmd")
+SHARED = ("paired_plan", "paired_score", "paired_report", "mmd", "mts_handoff")
 EXTRA = {
     "anshul": ("modal_app", "modal_format", "modal_grade", "modal_run", "modal_validation",
                "rehearsal_v2"),
-    "minjun": ("reconstruct_pairs", "donor_packet", "prostate_pairs"),
+    "minjun": ("reconstruct_pairs", "donor_packet", "prostate_pairs", "mts_minjun_controls"),
 }
 
 
@@ -91,7 +94,9 @@ def main():
         except ImportError:
             parser.error("Install alpha/requirements.txt in this Python environment first.")
     inventory(args.role)
-    names = BASIC[args.role] + (SHARED + EXTRA[args.role] if args.full else ())
+    names = ("install_alpha",) + BASIC[args.role]
+    if args.full:
+        names += SHARED + EXTRA[args.role]
     suite = unittest.TestSuite()
     for name in names:
         file = f"test_{name}.py"

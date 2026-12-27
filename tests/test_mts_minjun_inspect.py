@@ -8,7 +8,11 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from test_mts_minjun_index import fixture
+if __package__:
+    from .test_mts_minjun_index import fixture
+else:
+    from test_mts_minjun_index import fixture
+
 from tools.mts_minjun_index import validate_pair
 from tools.mts_minjun_inspect import annotation_rows, pair_views, write_inspection
 

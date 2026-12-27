@@ -112,6 +112,7 @@ def main():
     original = controls(reader, pairs)
     rows = [*original["rows"], *fixed_copy_rows(reader, pairs)]
     summary = summarize(rows, roster)
+    summary["arm_checks_passed"] = original["summary"]["passed"]
     result = json.dumps(summary, indent=2, sort_keys=True) + "\n"
     if output is not None:
         output.mkdir(mode=0o700, parents=True)

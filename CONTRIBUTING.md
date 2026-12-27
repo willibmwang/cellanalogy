@@ -29,7 +29,7 @@ Next up · [A2 · Inference reliability](docs/mts-anshul.md#a2) · [A3 · Feedba
 
 ### Minjun · Biological validation
 
-Start on `mts/minjun-cortex`. [M1 instructions](#minjun) · [Full tutorial](docs/mts-minjun.md#m1)
+[M1 is merged](https://github.com/willibmwang/cellanalogy/pull/1). Review it on current `main` with [the M1 handoff checks](#first-joint-check) and [Minjun’s playbook](docs/mts-minjun.md#m1).
 
 ```bash
 python3 -m tools.mts_start minjun
@@ -80,11 +80,11 @@ python3 -m venv .venv
 | Owner | First branch | Print the prompt without running tests |
 |---|---|---|
 | Anshul | `git switch -c mts/anshul-replay` | `python3 -m tools.mts_start anshul --prompt A1` |
-| Minjun | `git switch -c mts/minjun-cortex` | `python3 -m tools.mts_start minjun --prompt M1` |
+| Minjun | Use current `main` for the M1 review | `python3 -m tools.mts_start minjun --prompt M1` |
 
 Paste the output into a new agent session. Ask it to show a diff and test results. Review those before moving on. For later tasks, substitute `A2`, `A3`, `A4` or `M2`, `M3`, `M4`. A4 is an optional proposal.
 
-- **Check your output.** Both roles should see 10,556 pairs, 21,112 slots and 15,804 distinct requests. At this revision, Anshul has 16 basic tests and 75 with `--full`. Minjun has 8 and 41 respectively. Anshul’s full check replays a tiny two-column A/B example twice and prints choices at 1, 2 and 4 probes. The measured output width stays 64. Minjun should see 24 marmoset and 33 rhesus cortex pairs before matching.
+- **Check your output.** Both roles should see 10,556 pairs, 21,112 slots and 15,804 distinct requests. Anshul has 19 basic tests and 81 with `--full`. Minjun has 28 and 68 respectively. Both full runs include a synthetic check of the handoff from matcher to grader. Anshul’s full check replays a tiny two-column A/B example twice and prints choices at 1, 2 and 4 probes. The measured output width stays 64. Minjun should see 24 marmoset and 33 rhesus cortex pairs before matching.
 - **Separate the coding agent from the evaluated model.** Give a coding agent the checkout, a prompt below and synthetic examples. Keep credentials, private inputs, cell rows, linkage files, predictions and logs out of its context and out of Git. Use the [organizer workflow](#reproduce-the-index) for measured data. Return reviewed aggregates only.
 - **If you lack the private files**, ship the code, synthetic tests, expected counts and one organizer command. Label measured checks `pending`. The public CSV cannot prove a row-level match. A skipped test is not a pass.
 - **Scope for both first PRs.** Work offline on development tasks. Preserve the original runs, packet order, scorer and [spleen confirmation split](docs/spleen.md). No API submissions, cloud deployments, new cohorts or model training. Existing commands are labeled in the playbooks. Proposed commands become acceptance tests for the code you write.
@@ -131,25 +131,7 @@ checks, and a five-minute demo for Minjun. Stop after A1 for review.
 
 ## Minjun
 
-**Own biological validity, controls, private grading and statistics.** [Open the full tutorial](docs/mts-minjun.md). Paste this block into your agent from the checkout. Start with M1.
-
-```text
-Work in CellAnalogy as Minjun, MTS 2. Read CONTRIBUTING.md through
-"Reporting rules", then docs/mts-minjun.md section M1.
-Check git status first. Create mts/minjun-cortex from main if needed. Preserve
-others' work. Leave commits, pushes and PR submission to me.
-Run python3 -m tools.mts_start minjun and the --full version with the project
-environment. Implement M1 only. Start with a three-receiver synthetic fixture.
-Match marmoset and rhesus pairs to identical human anchors, ordered targets,
-references and receiver features. Reject ambiguous joins, leakage and donor
-shortfalls. Explain the biology of all six candidate contrasts and count exclusions.
-Implement the first-eight and sampled C controls as separate analyses on the
-59-pair preview. Keep both weighting schemes explicit. Do not change pilot scores.
-Work in tools/mts_minjun*, tests/test_mts_minjun* and the biological review note.
-Use synthetic fixtures. No private records, confirmation data, new studies or APIs.
-Return a PR-ready diff, exact commands, tests, aggregate counts, exclusions,
-pending organizer checks and a demo for Anshul. Stop after M1 for review.
-```
+**Own biological validity, controls, private grading and statistics.** [Review the merged M1 results](docs/mts-minjun-cortex-review.md) and prepare the joint demo with Anshul. Run `python3 -m tools.mts_start minjun --prompt M1` for the review prompt. Start follow-up work from an updated `main` on a new branch.
 
 | Task | Work in order | Evidence to hand off |
 |---|---|---|
@@ -173,7 +155,7 @@ pending organizer checks and a demo for Anshul. Stop after M1 for review.
 
 ## First joint check
 
-**December 29** · Open A1 and M1 as separate pull requests. Assign each other as reviewers. Both demos must work on synthetic inputs from a fresh checkout. Include an organizer checklist for anything that depends on private data.
+**December 29** · M1 has merged. Open A1 separately and cross-review the two implementations. Both demos must work on synthetic inputs from a fresh checkout. Include an organizer checklist for anything that depends on private data.
 
 **December 30** · Bring one example all the way from matching to a verdict. Use this agenda even if the organizer checks are pending.
 
@@ -182,12 +164,14 @@ pending organizer checks and a demo for Anshul. Stop after M1 for review.
 3. **Cross-check one score (5 min).** Minjun computes the example below before Anshul reveals the scorer’s verdict. Anshul independently checks Minjun’s donor intersections and that no mapping reaches a worker. Run the other person’s synthetic test and leave the command and result in the review.
 4. **Bring Will a decision (5 min).** Give the proposed comparison, what the controls let us claim, one unresolved risk, the next experiment and its cost. Mark each check passed, failed or pending. Keep uncertain directions visible.
 
-**Private handoff for M1 and A3.** Minjun’s proposed `runs/m1-cortex/comparison.jsonl` has two rows per matched comparison. These illustrative strings stand in for full `request_sha256` values from `components.jsonl`. Keep the `first` and `second` order from `pairs.jsonl` for targets X and Y.
+**Private handoff for M1 and A3.** Minjun’s `comparison.jsonl` has two rows per matched comparison. These illustrative strings stand in for full `request_sha256` values from `components.jsonl`. Keep the `first` and `second` order from `pairs.jsonl` for targets X and Y.
 
 ```jsonl
 {"comparison_id":"toy-01","giver":"mtg_marmoset","split":"development","first":"m-x","second":"m-y"}
 {"comparison_id":"toy-01","giver":"mtg_rhesus","split":"development","first":"r-x","second":"r-y"}
 ```
+
+**Check the handoff offline.** Run `.venv/bin/python -m unittest discover -s tests -p 'test_mts_handoff.py' -v` on the synthetic fixture. On the organizer host with [verified alpha-003](#alpha-003-organizer-access), run `bash tools/mts_minjun_verify.sh`. Both builds must agree. The [handoff check](tools/mts_handoff.py) runs the existing scripted selector, reconstructs each direct request, then grades identical B forecasts. Expect 72 valid outputs and zero solved pairs. It makes no model calls. A `REVIEW` result returns a nonzero exit code. Inspect the aggregate reports before proceeding, including when new donor aliases change the roster.
 
 - **Minjun → Anshul.** Deliver the index checksum privately, aggregate exclusions, expected totals and a command for serving isolated inputs. One comparison has two pairs and four direct requests. Before biological review, six contrasts × three human receivers give **18 comparisons, 36 pairs and 72 distinct requests**. Count agent turns separately. [Rebuild twice](#reproduce-the-index) and explain differences before running.
 - **Anshul → Minjun.** Keep the linkage file with the organizer. A direct worker sees one A/B/C packet. A selector sees only A/B and its allowed practice history. Lock choices before either C, then lock forecasts, failure records, traces and checksums before grading. Transfer the locks privately.

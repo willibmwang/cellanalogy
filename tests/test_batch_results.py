@@ -3,6 +3,7 @@
 import csv
 import gzip
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import tempfile
@@ -50,7 +51,14 @@ def anthropic(key, **changes):
     return dict(custom_id=key, result=dict(type="succeeded", message=reply))
 
 
+# Reply decoding uses the frozen numerical validator. ID-only checks need no extras.
+numeric_validation = unittest.skipUnless(
+    find_spec("numpy") and find_spec("scipy"), "Install alpha/requirements.txt for numeric validation"
+)
+
+
 class BatchResultTests(unittest.TestCase):
+    @numeric_validation
     def test_openai_output_and_errors_are_aligned_even_when_partial(self):
         lines = [
             openai("f", 9),
@@ -86,6 +94,7 @@ class BatchResultTests(unittest.TestCase):
         self.assertEqual(traces[2], {"error": "missing"})
         self.assertNotIn("private", str((traces, rows)))
 
+    @numeric_validation
     def test_anthropic_fallbacks_refusals_and_expiry(self):
         lines = [
             anthropic("a"),

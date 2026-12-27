@@ -195,6 +195,8 @@ Use [environment.py](../evaluation/rehearsal/environment.py) for the eight rules
 
 ### Reuse identical direct requests safely
 
+Run the [joint handoff check](../CONTRIBUTING.md#first-joint-check) before extending replay. The core uses `digest(request_packet(episode))`, including the outer `messages` field. Earlier single-query traces use `digest(packet["messages"])`. Joining those values directly loses the match. Keep the existing formats and use the core key for comparisons. The offline check exercises the scripted selector and identical-output control on the matched subset. A3 still needs to handle repeated requests across the full index.
+
 [The index](../tools/paired_core.py) maps each `request_sha256` in `components.jsonl` to a task. Each ordered `first, second` in `pairs.jsonl` references two components. The [preview grader](../evaluation/paired_score.py) and [preview report](../evaluation/paired_report.py) require unique requests across pairs. Build a separate core replay path and retain those guards.
 
 - Verify the manifest and the exact ordered feature panels. Bind reuse to one run, trial, split, model revision, configuration, seed and identical packet. Reject unknown or conflicting outputs. Never import old pilot predictions or transfer a selector’s state between conditions.

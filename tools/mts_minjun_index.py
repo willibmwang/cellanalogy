@@ -101,7 +101,8 @@ def mapping_rows(matches, digest):
                        split="development", first=pair.requests[0], second=pair.requests[1])
 
 
-def run(release, index, output, alias_path, inspect_mapping=None, include_counts=False):
+def run(release, index, output, alias_path, inspect_mapping=None, include_counts=False,
+        verify_handoff=False):
     from alpha.build import checksum
     from alpha.coverage import donor_key
     from alpha.export import Reader
@@ -198,6 +199,10 @@ def run(release, index, output, alias_path, inspect_mapping=None, include_counts
     with (output / "comparison.jsonl").open("x", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, sort_keys=True) + "\n")
+    if verify_handoff:
+        from tools.mts_handoff import check_handoff
+
+        counts["handoff_requests"] = check_handoff(reader, tasks, records(output / "comparison.jsonl"))
     audit = contrast_audit(candidates, spare_excluded, provisional, matches)
     (output / "contrast-review.json").write_text(
         json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -220,11 +225,13 @@ def main():
                         help="Verified prior comparison.jsonl to reproduce and inspect locally")
     parser.add_argument("--include-counts", action="store_true",
                         help="Also export private 64-feature count matrices (requires --inspect-mapping)")
+    parser.add_argument("--check-handoff", action="store_true",
+                        help="Run offline selector, packet and identical-forecast checks")
     args = parser.parse_args()
     if args.include_counts and args.inspect_mapping is None:
         parser.error("--include-counts requires --inspect-mapping")
     run(args.release, args.index, args.output, args.aliases,
-        args.inspect_mapping, args.include_counts)
+        args.inspect_mapping, args.include_counts, args.check_handoff)
 
 
 if __name__ == "__main__":

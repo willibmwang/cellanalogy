@@ -33,7 +33,7 @@ if (( $# == 1 )); then
 fi
 "$python" -m tools.mts_minjun_index \
   --release "$release" --index "$run_dir/first" \
-  --output "$run_dir/cortex" "$@" > "$run_dir/cortex-summary.json"
+  --output "$run_dir/cortex" --check-handoff "$@" > "$run_dir/cortex-summary.json"
 
 echo 'Running Copy-C controls on the separate 59-pair preview...'
 "$python" -m tools.mts_minjun_controls \
@@ -44,35 +44,11 @@ import json
 from pathlib import Path
 import sys
 
+from tools.mts_handoff import verify
+
 run = Path(sys.argv[1])
 cortex = json.loads((run / "cortex-summary.json").read_text())
 controls = json.loads((run / "copy-c" / "summary.json").read_text())
-human = controls["arms"]["human-human"]
-sampled = human["copy-c"]
-
-print("\nCheck | Observed | Expected | Status")
-checks = (
-    ("Cortex comparisons", cortex["retained_comparisons"], 18),
-    ("Cortex pairs", cortex["retained_source_pairs"], 36),
-    ("Cortex requests", cortex["distinct_requests"], 72),
-    ("Preview pairs", controls["preview_pairs"], 59),
-    ("First-eight C, passed/assigned",
-     f'{controls["first_eight_human_passes"]}/{human["first-eight-c"]["pairs"]}', "19/23"),
-    ("Sampled C, pair-weighted (%)", f'{sampled["task_proportional_pass_pct"]:.2f}', "81.35"),
-    ("Sampled C, donor/direction-balanced (%)", f'{sampled["balanced_pass_pct"]:.2f}', "84.63"),
-    ("Mixed control, pair-weighted (%)",
-     f'{controls["mixed"]["task_proportional_pass_pct"]:.2f}', "42.44"),
-)
-for label, observed, expected in checks:
-    status = "MATCH" if observed == expected else "REVIEW"
-    print(f"{label} | {observed} | {expected} | {status}")
-
-print("\nCortex exclusions")
-for key in (
-    "pairs_excluded_for_spare_cells",
-    "unmatched_source_pairs",
-    "comparisons_excluded_by_donor_floor",
-):
-    print(f"{key}: {cortex[key]}")
-print("\nAggregate reports:", run / "cortex-summary.json", "and", run / "copy-c" / "summary.json")
+print("Aggregate reports:", run / "cortex-summary.json", "and", run / "copy-c" / "summary.json")
+verify(cortex, controls)
 PY

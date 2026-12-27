@@ -16,7 +16,7 @@ Never paste measured rows into a coding agent, PR or issue. A worker may receive
 
 ## M1
 
-**First PR by December 29, 2026 · Match the two animal sources in cortex and reproduce the copying shortcut.** Use branch `mts/minjun-cortex`. M2 through M4 are follow-up PRs. Bring one synthetic walk-through, the reviewed denominator and any unresolved exclusions to the December 30 meeting.
+**[M1 merged](https://github.com/willibmwang/cellanalogy/pull/1) · Verify the cortex matches and copying controls on current `main`.** M2 through M4 are follow-up PRs. Bring one synthetic walk-through, the reviewed denominator and any unresolved exclusions to the December 30 meeting.
 
 ### Build the matched cortex comparison
 
@@ -80,14 +80,14 @@ The [Copy-C controls](../tools/mts_minjun_controls.py) and [tests](../tests/test
 
 For task-proportional results, average `passed` in the individual control rows with equal weight per assigned pair. The [scorecard](../evaluation/paired_report.py) expects binary model attempts and casts passes to integers. Keep fractional control means out of it. For the mixed control select exactly one method per pair. For the preview’s balanced rate, average within receiver and direction, across receivers in each direction, then across directions in each arm. Combine balanced arms in proportion to their 24/23/12 pair counts for the current report. Keep the old weighted result labeled separately. The 100 repetitions measure sensitivity to sampling the same cells. They add no donors.
 
-**Reproduce M1.** Run `bash tools/mts_minjun_verify.sh` on the organizer host to build both indexes, compare them and run the matcher and controls in a new private directory. Check each reported result for `REVIEW`. The [exclusion ledger](mts-minjun-cortex-review.md#organizer-run-and-exclusion-ledger) explains the expected counts.
+**Reproduce M1.** Run `bash tools/mts_minjun_verify.sh` on the organizer host to build both indexes, compare them and run the matcher and controls in a new private directory. It runs the [handoff check](../CONTRIBUTING.md#first-joint-check) and exits nonzero for any `REVIEW` result. A documented alias change can legitimately alter the count. Inspect the reports before using a changed roster. The [exclusion ledger](mts-minjun-cortex-review.md#organizer-run-and-exclusion-ledger) explains the expected counts.
 
 To run the steps separately with an existing verified index in `runs/paired-core-review`, use the commands below. The first test needs only the standard library.
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_mts_minjun_cortex.py' -v
 .venv/bin/python -m unittest discover -s tests -p 'test_mts_minjun*.py' -v
-.venv/bin/python -m tools.mts_minjun_index --release ../datasets/combined --index runs/paired-core-review --output runs/m1-cortex
+.venv/bin/python -m tools.mts_minjun_index --release ../datasets/combined --index runs/paired-core-review --output runs/m1-cortex --check-handoff
 .venv/bin/python -m tools.mts_minjun_controls --output runs/m1-controls
 ```
 
@@ -96,14 +96,14 @@ python3 -m unittest discover -s tests -p 'test_mts_minjun_cortex.py' -v
 **Agent prompt for M1**
 
 ```text
-On mts/minjun-cortex, implement M1 in docs/mts-minjun.md. Limit edits to
-tools/mts_minjun_{cortex,controls}.py, corresponding tests/test_mts_minjun_*.py
-and docs/mts-minjun-cortex-review.md. Start with the three-receiver toy join.
-Verify the private interface in CONTRIBUTING.md under “First joint check”.
-Implement sampled and first-eight C separately. Run offline tests. Give me
-commands, actual counts, exclusions and pending checks. Use synthetic fixtures
-and checked-in metadata only. No provider
-calls, private files, confirmation data, commits or pushes.
+Review the merged M1 code and docs/mts-minjun-cortex-review.md on current main.
+Use only synthetic fixtures and checked-in metadata. Run the Minjun starter,
+the full check if dependencies are available and tests/test_mts_handoff.py.
+Show why changing one B row loses a match and triggers the three-donor floor.
+Check both Copy-C aggregations and explain why identical predictions must fail.
+Return the commands, counts, failures and questions for Anshul. Separate
+synthetic evidence from organizer checks. Do not access private records,
+make provider calls, edit code, commit or push.
 ```
 
 ## M2

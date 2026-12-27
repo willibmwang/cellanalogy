@@ -21,9 +21,12 @@ def verify(target, manifest):
     if card["version"] != "alpha-003" or (target / "manifest.json").read_bytes() != pinned:
         raise ValueError("Expected the exact alpha-003 release manifest")
     for name in FILES[:2]:
+        checksum = hashlib.sha256()
         with (target / name).open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != card["files"][name]:
-                raise ValueError(f"Release checksum mismatch for {name}")
+            for block in iter(lambda: stream.read(4 << 20), b""):
+                checksum.update(block)
+        if checksum.hexdigest() != card["files"][name]:
+            raise ValueError(f"Release checksum mismatch for {name}")
 
 
 def install(archive, target, manifest):
