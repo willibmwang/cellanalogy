@@ -38,7 +38,7 @@ PY
 
 Expect 8 contrasts and 24 marmoset pairs, 11 contrasts and 33 rhesus pairs, each with three human receivers. These are **marginal counts**. Only a private join can identify which receivers and targets match. Review the [six candidate contrasts](reconstructed-tasks.md#cortex-giver-comparison) and [MTG source checks](../alpha/sources/mtg.py). The study supplies a shared cluster taxonomy and matched assay chemistry. Shared labels support a comparison, but a consensus taxonomy built across species can make the apparent alignment easier. Sample selection and animal donors also change with species.
 
-**Proposed files** are `tools/mts_minjun_cortex.py`, `tests/test_mts_minjun_cortex.py` and a short public `docs/mts-minjun-cortex-review.md` with the rationale, inclusion decisions, exclusions and aggregate counts. Start with [the core writer](../tools/paired_core.py) and [the matching tests](../tests/test_reconstruct_pairs.py).
+The [organizer command](../tools/mts_minjun_index.py) runs the [matcher](../tools/mts_minjun_cortex.py). See the [synthetic tests](../tests/test_mts_minjun_cortex.py) and [review of the six contrasts](mts-minjun-cortex-review.md) for inclusion decisions, exclusions and aggregate counts. Start with [the core writer](../tools/paired_core.py) and [the matching tests](../tests/test_reconstruct_pairs.py).
 
 1. **Validate the inputs.** On the organizer host, rebuild the index twice with the [existing commands](../CONTRIBUTING.md#reproduce-the-index) using two fresh directories. Compare both coverage files with the checked-in CSV and both sets of file checksums with each other. Check each manifest against the verified alpha-003 snapshot. Reject duplicate or unresolved request keys. Join `pairs.jsonl` fields `first` and `second` to `components.jsonl` by `request_sha256` and read the nested `task`.
 2. **Verify each pair.** Keep RNA → RNA from `mtg_marmoset` or `mtg_rhesus` to `mtg_human`. Within a pair require identical ordered A and B rows, the same 11/11/10 anchor blocks and two distinct targets outside the anchors. Verify donor consistency of A/C and B/D, 16 C cells per query, eight hidden D cells per target and no visible row overlapping any hidden row. Use [pools](../evaluation/calibration.py) across the **entire** development release for the eight spare cells required per receiver target.
@@ -69,7 +69,7 @@ for arm, methods in audit["summary"]["arms"].items():
 PY
 ```
 
-**Proposed** `tools/mts_minjun_controls.py` and `tests/test_mts_minjun_controls.py` should compute the second aggregation and deterministic copying. Use the same four prediction-to-reference distances, single B-derived bandwidth and fixed seeded B threshold as [the grader](../tools/audit_paired_plan.py). For each draw, require a lower mean loss under the correct assignment and a win over the fixed B prediction on **both** targets, all by more than 10⁻¹². Average the resulting binary decisions. Testing the average distances instead changes the question.
+The [Copy-C controls](../tools/mts_minjun_controls.py) and [tests](../tests/test_mts_minjun_controls.py) cover both aggregations and deterministic copying. Use the same four prediction-to-reference distances, single B-derived bandwidth and fixed seeded B threshold as [the grader](../tools/audit_paired_plan.py). For each draw, require a lower mean loss under the correct assignment and a win over the fixed B prediction on **both** targets, all by more than 10⁻¹². Average the resulting binary decisions. Testing the average distances instead changes the question.
 
 | Check on the original preview | Replication target | What to verify |
 |---|---:|---|
@@ -80,12 +80,14 @@ PY
 
 For task-proportional results, average `passed` in the individual control rows with equal weight per assigned pair. The [scorecard](../evaluation/paired_report.py) expects binary model attempts and casts passes to integers. Keep fractional control means out of it. For the mixed control select exactly one method per pair. For the preview’s balanced rate, average within receiver and direction, across receivers in each direction, then across directions in each arm. Combine balanced arms in proportion to their 24/23/12 pair counts for the current report. Keep the old weighted result labeled separately. The 100 repetitions measure sensitivity to sampling the same cells. They add no donors.
 
-**Proposed commands after implementation** assume the fresh organizer index is in `runs/paired-core-review`. The pure join test should also work with `python3` on a clean checkout.
+**Reproduce M1.** Run `bash tools/mts_minjun_verify.sh` on the organizer host to build both indexes, compare them and run the matcher and controls in a new private directory. Check each reported result for `REVIEW`. The [exclusion ledger](mts-minjun-cortex-review.md#organizer-run-and-exclusion-ledger) explains the expected counts.
+
+To run the steps separately with an existing verified index in `runs/paired-core-review`, use the commands below. The first test needs only the standard library.
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -p 'test_mts_minjun_cortex.py' -v
-.venv/bin/python -m unittest discover -s tests -p 'test_mts_minjun_controls.py' -v
-.venv/bin/python -m tools.mts_minjun_cortex --index runs/paired-core-review --output runs/m1-cortex
+python3 -m unittest discover -s tests -p 'test_mts_minjun_cortex.py' -v
+.venv/bin/python -m unittest discover -s tests -p 'test_mts_minjun*.py' -v
+.venv/bin/python -m tools.mts_minjun_index --release ../datasets/combined --index runs/paired-core-review --output runs/m1-cortex
 .venv/bin/python -m tools.mts_minjun_controls --output runs/m1-controls
 ```
 
