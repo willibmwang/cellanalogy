@@ -10,13 +10,19 @@ from statistics import median
 import unittest
 from unittest.mock import Mock
 
-from alpha.episodes import SEED
-from evaluation.paired_report import scorecard
-from evaluation.paired_score import _outcome, score
-from evaluation.protocol import digest
-from evaluation.worker import predict
-from test_paired_score import fixture, matrix
-from tools import mts_anshul_replay as audit
+try:
+    import anndata
+except ImportError:
+    anndata = None
+
+if anndata is not None:
+    from alpha.episodes import SEED
+    from evaluation.paired_report import scorecard
+    from evaluation.paired_score import _outcome, score
+    from evaluation.protocol import digest
+    from evaluation.worker import predict
+    from test_paired_score import fixture, matrix
+    from tools import mts_anshul_replay as audit
 
 
 def transformed(rows):
@@ -49,6 +55,7 @@ def verdict(x, y, base):
     return all(g > 1e-12 for g in gains)
 
 
+@unittest.skipIf(anndata is None, "Install alpha/requirements.txt for A1 checks")
 class ScoreAudit(unittest.TestCase):
     def setUp(self):
         self.reader, pairs, self.answers = fixture()
@@ -173,6 +180,7 @@ class ScoreAudit(unittest.TestCase):
             audit.waterfall(rows)
 
 
+@unittest.skipIf(anndata is None, "Install alpha/requirements.txt for A1 checks")
 class ReplayAudit(unittest.TestCase):
     def test_replay_and_isolation(self):
         trace = audit.record(11)
