@@ -101,18 +101,19 @@ def mapping_rows(matches, digest):
                        split="development", first=pair.requests[0], second=pair.requests[1])
 
 
-def run(release, index, output, alias_path, inspect_mapping=None, include_counts=False,
-        verify_handoff=False):
+def records(path):
+    with path.open(encoding="utf-8") as handle:
+        yield from map(json.loads, handle)
+
+
+def verified_cortex(release, index, alias_path=None):
+    """Rebuild the verified M1 comparisons in memory for the index and M3 panel audit."""
     from alpha.build import checksum
     from alpha.coverage import donor_key
     from alpha.export import Reader
     from evaluation.calibration import pools
     from evaluation.protocol import digest
     from evaluation.runner import snapshot
-
-    def records(path):
-        with path.open(encoding="utf-8") as handle:
-            yield from map(json.loads, handle)
 
     pinned = json.loads((ROOT / "alpha/releases/alpha-003.json").read_text())
     manifest = json.loads((index / "manifest.json").read_text())
@@ -181,12 +182,23 @@ def run(release, index, output, alias_path, inspect_mapping=None, include_counts
 
     provisional = match_cortex_pairs(candidates, minimum_donors=1)
     matches = match_cortex_pairs(candidates)
+    counts.update({
+        "unmatched_source_pairs": len(candidates) - 2 * len(provisional),
+        "comparisons_excluded_by_donor_floor": len(provisional) - len(matches),
+    })
+    audit = contrast_audit(candidates, spare_excluded, provisional, matches)
+    return reader, tasks, matches, counts, audit
+
+
+def run(release, index, output, alias_path, inspect_mapping=None, include_counts=False,
+        verify_handoff=False):
+    from evaluation.protocol import digest
+
+    reader, tasks, matches, counts, audit = verified_cortex(release, index, alias_path)
     rows = list(mapping_rows(matches, digest))
     if inspect_mapping is not None and list(records(inspect_mapping)) != rows:
         raise ValueError("Rebuilt mapping differs from the mapping requested for inspection")
     counts.update({
-        "unmatched_source_pairs": len(candidates) - 2 * len(provisional),
-        "comparisons_excluded_by_donor_floor": len(provisional) - len(matches),
         "retained_comparisons": len(matches),
         "retained_source_pairs": len(rows),
         "distinct_requests": len({row[k] for row in rows for k in ("first", "second")}),
@@ -203,7 +215,6 @@ def run(release, index, output, alias_path, inspect_mapping=None, include_counts
         from tools.mts_handoff import check_handoff
 
         counts["handoff_requests"] = check_handoff(reader, tasks, records(output / "comparison.jsonl"))
-    audit = contrast_audit(candidates, spare_excluded, provisional, matches)
     (output / "contrast-review.json").write_text(
         json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

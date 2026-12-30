@@ -2,6 +2,8 @@
 
 # MTS Next Steps
 
+**Research priority · [M3 feature alignment](docs/mts-minjun.md#m3).** Complete the M2 handoff, then compare aligned and shuffled giver columns on identical shared genes before expanding model runs. Minjun owns the mapping and exclusions. Anshul checks prediction order and the [paired sensitivity report](docs/paired-robustness.md). Withhold donor-specific generalization claims until the effect of receiver-selected panels is resolved.
+
 **First pull requests due December 29, 2026. Team review December 30.** Start with the task in your row. Each playbook includes a prompt for each later task, tests, expected outputs and the evidence to send your reviewer.
 
 | Owner | First PR | Review partner | Detailed instructions |
@@ -224,6 +226,8 @@ Bring Will one joint recommendation on December 31 with the proposed panel, cost
 
 ## Reporting rules to freeze before the paired run
 
+- **Mandatory comparisons.** Keep the frozen grader and historical scorecards. For every paired preview report, include Stratified B overall and by arm. Show each model's margin over that shortcut under the original rule and the mean of 100 B reference losses. Report changed verdicts, ties and rank reversals. With fewer than two eligible models, mark ranking stability unavailable. Use the same validity floor under both rules.
+- **Scope of claims.** Report target discrimination and joint pass separately. A positive average receiver advantage can reflect which donor chose the genes. Withhold donor-specific claims until the panel and target-exchange checks are resolved and independently reviewed.
 - **Primary pass rate.** Every assigned pair counts equally. Divide passes by all pair attempts across three fresh trials. Missing or invalid generations fail the pair. The December preview has one trial. Its [new scorecard](evaluation/paired_report.py) is a post hoc analysis. Preserve the original 50/25/25 report for comparison.
 - **Donor-balanced pass rate.** Average repeats within pair, then pairs within receiver donor and target contrast, contrasts within donor, donors within direction and directions within transfer family. Weight families by their share of assigned pairs. Show animal → human separately. The preview has one target contrast per direction in each family. The full core reuses inputs and needs its own replay.
 - **Distributional fidelity and coverage.** Rank valid predictions by raw MMD² against measured D. Lower is better. Report the mean over valid generations and the mean over inputs valid for all models in the same trial. Count each distinct input once per model and trial for fidelity. Require at least 95% valid outputs in every contributing direction for an aggregate rank. Show valid generations and complete pairs separately. For a direction with six or eight requests in a single trial, one invalid answer is already below 95%. Mark the model unranked and still show its observed pass rate.

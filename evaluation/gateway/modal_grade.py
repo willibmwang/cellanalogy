@@ -136,6 +136,7 @@ def grade(folder):
     card["release"] = plan["release"]
     if plan.get("stream_sha256"):
         card["output_policy"] = plan["output_policy"]
+    batch._comparison(folder, reader, pairs, [scores], card)
     _publish(folder / "scorecard.json", encode(card) + b"\n")
     return card
 
@@ -146,5 +147,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         paired_report.display(grade(args.folder))
+        print("See robustness-v2.json for Stratified B and 100-seed rank changes.")
+        print("Donor-specific generalization claims remain withheld.")
     except (ValueError, OSError) as err:
         parser.exit(1, f"{err}\n")
