@@ -201,8 +201,9 @@ class TransportTests(unittest.TestCase):
 
         with patch.object(batch.paired_score, "score", side_effect=fake_score), patch.object(
             batch.paired_score, "add_ranks"
-        ):
+        ), patch.object(batch, "_comparison") as compare:
             card = batch.report(root)
+            self.assertEqual(len(compare.call_args.args[3]), 3)
             self.assertEqual(card["trials"], 3)
             self.assertEqual(card["models"][model]["overall"]["pair_attempts"], 3)
             self.assertEqual(card, batch.report(root))

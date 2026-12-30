@@ -354,6 +354,19 @@ def _verify_trials(folder, *, locked=False):
     return inputs, plans
 
 
+def _comparison(folder, reader, pairs, trials, card):
+    """Require a separate, reproducible Stratified B and ranking comparison for each scorecard."""
+    from ..paired_robustness import audit
+
+    comparison = audit(reader, pairs, trials)
+    comparison["scorecard_sha256"] = digest(card)
+    path = folder / "robustness-v2.json"
+    if path.exists():
+        require(_load(path) == comparison, "Refusing to overwrite a different comparison")
+    else:
+        pilot.write(path, comparison, new=True)
+
+
 def report(folder):
     """Regrade locked predictions offline. Never replace an earlier score artifact."""
     inputs, plans = _verify_trials(folder, locked=True)
@@ -361,12 +374,14 @@ def report(folder):
     pairs = paired.build(reader)
     raw = paired.serialize(pairs)
     require(all(t[1] == raw for t in inputs), "Grading roster differs from submission")
-    card = paired_report.scorecard([_grade_trial(*trial, reader, pairs) for trial in inputs])
+    trials = [_grade_trial(*trial, reader, pairs) for trial in inputs]
+    card = paired_report.scorecard(trials)
     card["release"] = plans[0]["release"]
     path = folder / "scorecard.json"
     if path.exists():
         require(_load(path) == card, "Refusing to overwrite a different scorecard")
-    else:
+    _comparison(folder, reader, pairs, trials, card)
+    if not path.exists():
         pilot.write(path, card, new=True)
     return card
 
@@ -394,6 +409,8 @@ def main():
             run(args.folder, args.action, Client(args.provider, token))
         elif args.action == "score":
             paired_report.display(report(args.folder))
+            print("See robustness-v2.json for Stratified B and 100-seed rank changes.")
+            print("Donor-specific generalization claims remain withheld.")
         else:
             if args.action == "prepare":
                 prepare(args.folder, args.models or DEFAULT_MODELS, trials=args.trials or 1)

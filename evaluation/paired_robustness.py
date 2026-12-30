@@ -1,6 +1,6 @@
 """Offline sensitivity analysis for the paired preview. Never writes official scores."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import numpy as np
 from scipy.stats import rankdata
@@ -11,6 +11,7 @@ from tools.audit_paired_plan import EPS, draw_losses
 from . import paired_report, paired_score
 from .mmd import gram, mmd2
 from .protocol import digest
+from .rank_stability import rank_stability
 from .shortcut_controls import poisson_swap, stratified_b
 from .worker import predict
 
@@ -74,6 +75,8 @@ def compare(losses, thresholds, *, original_verdicts=None):
         ties=int(ties.sum()), beats_both=int(beats[:, 0].sum()),
         passed=passed[:, :len(RULES)].sum(axis=0),
         reversed=reverse.sum(axis=0), seed_passes=seeds.sum(axis=0),
+        lost_mean=int((passed[:, 0] & ~passed[:, 1]).sum()),
+        gained_mean=int((~passed[:, 0] & passed[:, 1]).sum()),
         pass_to_fail=int((initial & ~seeds).sum()), fail_to_pass=int((~initial & seeds).sum()),
         seed_sensitive=int((seeds != initial).any(axis=1).sum()),
     )
@@ -97,6 +100,11 @@ def _summary(rows):
         matched_but_lost_to_b=strict - int(passed[0]),
         pass_pct=dict(zip(RULES, (100 * passed / total).tolist())),
         reversed_pass_pct=dict(zip(RULES, (100 * reverse / total).tolist())),
+        mean_100_change=dict(
+            pass_to_fail=sum(r["lost_mean"] for r in rows),
+            fail_to_pass=sum(r["gained_mean"] for r in rows),
+            pass_delta_pp=100 * int(passed[1] - passed[0]) / total,
+        ),
         exact_net_pass_pp=100 * int(passed[2] - reverse[2]) / total,
         sensitivity=dict(
             comparisons=comparisons, pass_to_fail=lost, fail_to_pass=gained,
@@ -149,6 +157,22 @@ def _controls(arm, support, queries, refs, extras, sigma, thresholds):
                  for i, pool in enumerate(sources, 1)]
         results[name] = compare(np.asarray(costs).transpose(2, 0, 1), thresholds)
     return results
+
+
+def _require_stratified(controls, pairs):
+    """Every assigned support needs both 100-draw B controls, even in controls-only mode."""
+    counts = Counter(pair.arm for pair in pairs)
+    for name in ("stratified_b", "shared_stratified_b"):
+        require(name in controls and counts.keys() == controls[name]["arms"].keys(),
+                "Missing mandatory Stratified B comparison")
+        for arm, count in counts.items():
+            result = controls[name]["arms"][arm]
+            require(result["complete"] == result["attempts"] == count * 100,
+                    "Incomplete Stratified B comparison")
+            if name == "shared_stratified_b":
+                require(result["assignment_ties"] == result["attempts"]
+                        and not any(result["pass_pct"].values()),
+                        "Shared Stratified B must tie and never pass")
 
 
 def _separation(controls):
@@ -226,6 +250,7 @@ def audit(reader, pairs, trials=None):
             models[model].append(dict(arm=info["arm"], **_model_comparison(rows, thresholds)))
 
     baselines = {name: _by_arm(rows) for name, rows in controls.items()}
+    _require_stratified(baselines, pairs)
     summaries = {}
     for name, entries in models.items():
         official = card["models"][name]["overall"]
@@ -241,7 +266,9 @@ def audit(reader, pairs, trials=None):
             }
         summaries[name] = summary
     _ranks(summaries, models)
-    return dict(schema="paired-robustness-v1", trials=card["trials"] if card else 0,
+    return dict(schema="paired-robustness-v2", trials=card["trials"] if card else 0,
                 pairs_per_trial=len(pairs), reference_seeds=list(REFERENCE_SEEDS),
                 control_seeds=list(CONTROL_SEEDS), models=summaries, controls=baselines,
+                rank_stability=rank_stability(summaries) if card else None,
+                donor_specific_claim="withheld", reason="unresolved_panel_selection",
                 control_separation=_separation(baselines), receiver=None)

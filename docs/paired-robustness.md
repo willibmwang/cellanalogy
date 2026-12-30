@@ -1,6 +1,8 @@
 # How sensitive is the paired preview?
 
-Run this offline check before interpreting a difference in pass rates. It reuses the [frozen grader](../evaluation/paired_score.py) and compares the same forecasts under three reference rules. It leaves the official scorecard, validity floor, model inputs and published ranks unchanged. No command here contacts a provider or writes to a stage.
+The native and Modal scoring commands now require Stratified B and a comparison of the original and mean-of-100 pass rates. They save a separate `robustness-v2.json` beside each new scorecard. This file includes a digest of the scorecard. A conflicting report blocks replacement. The [frozen grader](../evaluation/paired_score.py), validity floor, historical scorecard format and model inputs stay unchanged.
+
+The standalone replay commands below leave stages untouched and make no provider calls. Keep the [M3 alignment investigation](mts-minjun.md#m3) separate from the preview. Withhold donor-specific generalization claims while panel selection remains a confound.
 
 ## Reproduce the synthetic example
 
@@ -12,6 +14,7 @@ Use the [scientific environment](../CONTRIBUTING.md#start-from-a-clean-checkout)
 .venv/bin/python -m unittest discover -s tests -p 'test_*robustness*.py' -v
 .venv/bin/python -m unittest discover -s tests -p 'test_shortcut_controls.py' -v
 .venv/bin/python -m unittest discover -s tests -p 'test_receiver_sensitivity.py' -v
+.venv/bin/python -m unittest discover -s tests -p 'test_rank_stability.py' -v
 ```
 
 One invented pair illustrates the distinction. The borderline forecast matches the right targets but misses the original B threshold. It passes against the expected B loss. The perfect forecast always wins or ties for first. The missing forecast still has one assigned attempt and no rank. Giving both queries the same B sample produces a tie every time. The panel example reverses sign when the selecting donor changes and has zero advantage under the third donor's panel. These are constructed checks, with no measured results.
@@ -40,6 +43,8 @@ Every model has 59 assigned pair attempts per trial. Every repeated control has 
 | Flip % | Changed verdicts divided by 100 times the number of assigned attempts. Both directions, the number of attempts ever flipped and the range of pass rates across seeds appear in JSON. |
 | Net pp | Exact pass rate minus the exact pass rate with the forecasts exchanged. An exchangeable query-blind pair has zero expected net advantage, even when it sometimes passes. A finite sample can be negative. |
 | Diagnostic rank | Order by joint pass rate across models meeting the frozen 95% validity floor in every arm and direction. Ties share the best occupied rank. The range uses the same 100 reference seeds for every model. |
+
+The `rank_stability` section compares eligible models under the original and mean-of-100 thresholds. A negative rank change means a model moved up. It separates strict order reversals from new ties, broken ties and persistent ties. Kendall’s tau-b accounts for ties and is undefined for a flat ordering. With fewer than two eligible models, report insufficient coverage for rank stability. All models still receive pass rates, changes in verdicts and margins over Stratified B. Never interpret zero reversals across zero model pairs as evidence of stability.
 
 For each pair, both targets share a reference draw. Keep predictions fixed across the entire sweep. The 100 reference seeds follow the official seed. The next 100 drive the stratified and Poisson controls. The spare-cell, independent B and copy-C controls reuse the frozen control sampler. Passing against the **mean loss** is a single decision. Averaging the **100 binary verdicts** gives a different quantity, reported as `sensitivity.mean_pass_pct`.
 

@@ -104,6 +104,43 @@ class VerifiedReplayTests(unittest.TestCase):
             self.assertNotIn(key, output.getvalue())
         self.assertEqual(before, {p: p.read_bytes() for p in self.folder.rglob("*") if p.is_file()})
 
+    def test_native_score_requires_stratified_b_and_preserves_frozen_card(self):
+        self.native(3)
+        report = self.folder / "robustness-v2.json"
+        original = batch.report(self.folder)
+        payload = json.loads(report.read_bytes())
+        self.assertEqual(payload["scorecard_sha256"], digest(original))
+        self.assertEqual(payload["controls"]["stratified_b"]["overall"]["complete"], 100)
+        self.assertEqual(payload["donor_specific_claim"], "withheld")
+        self.assertEqual(payload["rank_stability"]["status"], "insufficient")
+        self.assertNotIn("rank_stability", original)
+        self.assertEqual(batch.report(self.folder), original)
+        report.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "different comparison"):
+            batch.report(self.folder)
+        self.assertEqual(json.loads((self.folder / "scorecard.json").read_bytes()), original)
+
+    def test_modal_requires_both_stratified_controls_before_new_card(self):
+        self.modal()
+        from evaluation import paired_robustness
+
+        original = paired_robustness._controls
+
+        def without_stratified(*args):
+            results = original(*args)
+            del results["stratified_b"]
+            return results
+
+        with patch.object(paired_robustness, "_controls", side_effect=without_stratified):
+            with self.assertRaisesRegex(ValueError, "mandatory Stratified B"):
+                modal_grade.grade(self.folder)
+        self.assertFalse((self.folder / "scorecard.json").exists())
+        card = modal_grade.grade(self.folder)
+        report = json.loads((self.folder / "robustness-v2.json").read_bytes())
+        self.assertEqual(report["scorecard_sha256"], digest(card))
+        self.assertEqual(report["models"]["a"]["overall"]["gain_over_stratified_b_pp"]["mean_100"], 100)
+        self.assertEqual(report["models"]["b"]["overall"]["gain_over_stratified_b_pp"]["mean_100"], 0)
+
     def test_native_series_preserves_missing_answers_and_order(self):
         paths = self.native(3)
         with self.assertRaisesRegex(ValueError, "series root"):

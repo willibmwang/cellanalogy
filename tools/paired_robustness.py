@@ -40,7 +40,7 @@ def display(report):
           f"model trials {report['trials']} · sensitivity only")
     print("Pass rates and flips use all attempts. Assignment uses complete pairs with half ties.")
     print(f"{'Method':<24} {'Complete':>10} {'Assign%':>8} {'Orig%':>7} {'Mean100%':>9} "
-          f"{'Exact%':>7} {'Net pp':>7} {'Flip%':>7}  Rank across seeds")
+          f"{'Exact%':>7} {'Net pp':>7} {'Flip%':>7} {'vs SB pp':>9}  Rank orig→mean (seed range)")
     for section in ("controls", "models"):
         for name, result in sorted(report[section].items()):
             s = result["overall"]
@@ -49,12 +49,27 @@ def display(report):
             acc = "—" if assignment is None else f"{assignment:.2f}"
             orig, mean, exact = (s["pass_pct"][key] for key in RULES)
             rank = "—"
+            margin = "—"
             if section == "models":
+                margin = f"{s['gain_over_stratified_b_pp']['mean_100']:+.2f}"
                 ranks = result["diagnostic_rank"]
-                rank = "unranked" if ranks is None else "–".join(map(str, ranks["seed_range"]))
+                rank = "unranked"
+                if ranks is not None:
+                    lo, hi = ranks["seed_range"]
+                    rank = f"{ranks['original']}→{ranks['mean_100']} ({lo}–{hi})"
             label = "copy-c (human only)" if section == "controls" and name == "copy-c" else name
             print(f"{label:<24} {num:>10} {acc:>8} {orig:7.2f} {mean:9.2f} {exact:7.2f} "
-                  f"{s['exact_net_pass_pp']:7.2f} {s['sensitivity']['flip_pct']:7.2f}  {rank}")
+                  f"{s['exact_net_pass_pp']:7.2f} {s['sensitivity']['flip_pct']:7.2f} "
+                  f"{margin:>9}  {rank}")
+    print("vs SB compares the model and Stratified B under the mean of 100 reference losses.")
+    stability = report["rank_stability"]
+    if stability and stability["status"] == "insufficient":
+        print("Rank stability unavailable · fewer than two models meet the validity floor.")
+    elif stability:
+        counts = stability["pairwise"]
+        print(f"Original → mean of 100 · {stability['changed_ranks']} changed ranks · "
+              f"{counts['reversals']} reversals · {counts['ties_formed']} new ties · "
+              f"{counts['ties_broken']} broken ties")
     swaps = report["controls"]["shuffled_abc"]["overall"]
     print(f"Anchor swap exchanged both distinct forecasts on "
           f"{swaps['exact_forecast_exchanges']}/{swaps['attempts']} attempts.")
@@ -70,7 +85,7 @@ def display(report):
         print(f"Panel sign reversal {receiver['panel_sign_reversal']} · "
               f"donor-specific claim {receiver['donor_specific_claim']}")
     else:
-        print("Receiver specificity untested. It requires separately locked panel rotations.")
+        print("Donor-specific generalization withheld pending independent panel checks.")
 
 
 def main(argv=None):

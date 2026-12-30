@@ -104,8 +104,11 @@ class ModalGradeTests(unittest.TestCase):
 
         with patch.object(paired, "build", return_value=pairs), patch.object(
             paired, "serialize", return_value=self.raw
-        ), patch.object(paired_score, "_examples", side_effect=examples):
+        ), patch.object(paired_score, "_examples", side_effect=examples), patch.object(
+            modal.batch, "_comparison"
+        ) as compare:
             card = modal.grade(self.folder)
+            self.assertEqual(len(compare.call_args.args[3]), 1)
             self.assertEqual(card, modal.grade(self.folder))
         self.assertEqual(card["trials"], 1)
         self.assertEqual(card["models"]["a"]["overall"]["solved"], 59)
