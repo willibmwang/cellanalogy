@@ -26,6 +26,8 @@ The [Modal open-weight pilot](modal-pilot.md) uses the same roster and grader. I
 
 ## Offline checks on the selected pairs
 
+Run the [paired robustness audit](paired-robustness.md) to check stratified B, anchor swaps, alternative reference thresholds and changes in model order. It can use the locked predictions without submitting another batch. Receiver panel comparisons require separate rotations.
+
 These are **local control results** for the December 25 roster. Each percentage is the donor- and direction-balanced rate at which both predictions matched the right targets and beat the fixed Resample B prediction on each target.
 
 | Transfer | Pairs | Requests | Independent B draws | Unused real targets | Real targets exchanged |
