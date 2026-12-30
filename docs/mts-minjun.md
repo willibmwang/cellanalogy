@@ -1,5 +1,7 @@
 # Minjun’s playbook for biological validation
 
+**Current priority · [M3 feature alignment](#m3).** Finish the M2 handoff and run the M3 mapping audit before expanding model runs. Withhold donor-specific generalization claims pending independent checks of receiver panel selection. The [paired review](paired-robustness.md) requires Stratified B and compares the original ranking with the mean of 100 reference losses.
+
 **Start with one question.** If the human receiver, anchors and two missing populations stay fixed, does changing the animal source improve either prediction? A model could tell two cell types apart by copying C and still miss everything specific to the receiver. M1 measures that shortcut. M2 tests the receiver, M3 tests the gene panels and M4 tests whether the conclusions generalize.
 
 [First joint check and private interface](../CONTRIBUTING.md#first-joint-check) · [M1 · Cortex and shortcuts](#m1) · [M2 · Receiver specificity](#m2) · [M3 · Gene panels](#m3) · [M4 · Generalization](#m4)
@@ -137,7 +139,7 @@ PY
 Extend the M1 controls script with a separately labeled sensitivity table. Use [worker methods](../evaluation/worker.py) for rounded mean B, pooled Poisson B, Resample B and Poisson ABC. Add a B-only sampler drawing from the three blocks in a prespecified 3/3/2 allocation. Compare independent draws with the same draw repeated on both queries. Also shuffle the two 11-cell A blocks for Poisson ABC. Verify each method’s use of A, B and C.
 
 - Freeze a list of 100 seeds. Use a reproducible stream per draw and query for the independent versions. Calling `resample-b` twice with the same B and seed yields identical predictions. Never pick a winning seed.
-- First score every challenger against the original **single** B draw. Then hold forecasts fixed and vary the reference B draw across 100 seeds, shared by the two targets within a pair. Report per-pair pass frequency, changes relative to the frozen grader and sensitivity to an optional mean-of-100 B loss threshold. Keep alternative thresholds out of the official score.
+- First score every challenger against the original **single** B draw. Then hold forecasts fixed and vary the reference B draw across 100 seeds, shared by the two targets within a pair. Report per-pair pass frequency privately, changes relative to the frozen grader and rank sensitivity to the mean of 100 B losses. Compare every method with Stratified B under both rules. Keep alternative thresholds out of the official score.
 - For uncertainty average seeds and repeated configurations within receiver. Show each receiver’s effect privately and aggregate leave-one-receiver-out ranges publicly. In a swap experiment a receiver appears as both the correct and wrong B. Remove its contributions in both roles and rebuild cycles for sensitivity, labeling any loss of eligibility. With three receivers, a deletion leaves only two. Keep such diagnostics descriptive.
 
 **Proposed commands**
@@ -148,7 +150,7 @@ Extend the M1 controls script with a separately labeled sensitivity table. Use [
 .venv/bin/python -m tools.mts_minjun_controls --seeds 100 --output runs/m2-baselines
 ```
 
-**Handoff.** Give Anshul a matched-versus-swapped table with the locked configuration, shared coverage, missingness and control results. Recommend a donor-specific claim only if the matched advantage persists across panels and exceeds shortcuts. If the effect disappears, report the narrower finding of target discrimination.
+**Handoff.** Give Anshul a matched-versus-swapped table with the locked configuration, shared coverage, missingness and control results. Keep donor-specific generalization claims on hold. Review matched effects under third-donor panels, target exchange, depth controls, shortcuts and independent donor splits before reconsidering that decision.
 
 **Agent prompt for M2**
 
@@ -164,6 +166,15 @@ checks and unresolved confounding. Do not change the grader or publish data.
 
 ## M3
 
+**First comparison.** Run the [cortex audit](../tools/mtg_alignment.py) on verified M1 matches. The default command uses only metadata and visible anchors to plan the panels. The second command runs an exploratory offline control on the eligible subset.
+
+```sh
+.venv/bin/python -m tools.mtg_alignment --index runs/paired-core-review
+.venv/bin/python -m tools.mtg_alignment --index runs/paired-core-review --copy-control
+```
+
+Compare the first eight C rows copied directly into receiver positions under aligned and shuffled giver order. Predict lower MMD² with aligned order. Hold the cells, genes, human B/D order, B bandwidth and draws fixed. Check that jointly permuting all columns preserves loss. Report the original and mean-of-100 joint rates alongside Stratified B for each giver. Use the same 64 three-way genes for both givers. This tests a positional shortcut. It cannot establish model ability or a donor effect. If the native receiver panel changes, keep native scores separate.
+
 **Separate gene correspondence from panel choice.** Test whether limited overlap in the native RNA panels explains part of a transfer gap. Start with cortex, where the [MTG source](../alpha/sources/mtg.py) includes an author ortholog map. Keep the native track frozen.
 
 **Existing inspection** starts with [the alpha feature layout](../alpha/README.md) and [Reader._panel](../alpha/export.py). The default 64 columns are chosen independently on each side, half by anchor detection and half by variation across anchor blocks. RNA columns belong to a particular source. Zeros outside that source’s block are unmeasured. Equal width does not establish correspondence.
@@ -172,7 +183,7 @@ checks and unresolved confounding. Do not change the grader or publish data.
 git grep -n -E 'ortholog|source|feature_id' -- alpha/sources/mtg.py alpha/export.py
 ```
 
-**Proposed** `tools/mts_minjun_panels.py` and `tests/test_mts_minjun_panels.py` should produce an overlap audit before any alternative requests.
+Use [the alignment planner](../evaluation/feature_alignment.py) for the initial overlap audit. The proposed `tools/mts_minjun_panels.py` and `tests/test_mts_minjun_panels.py` can build the separate model-facing track after review.
 
 1. Per distinct support and direction report usable mappings on each side, shared one-to-one genes, shared fraction of 64, intersection over union of mapped genes and how many occur at the same column index. Show ambiguous, duplicated, empty and unavailable mappings separately. A name or case-insensitive symbol match is a diagnostic only. Use the author mapping to human symbols and verify uniqueness in every participating source. For other studies with no verified mapping record unavailable. Add no new cohorts or online lookups.
 2. Freeze a separate version such as `mtg-ortholog-v1` with mapping provenance, checksum, feature selection, order, source release, exclusions and distinct request hashes. For matched cortex comparisons restrict to genes uniquely mapped in **both animals and human**. Pick 64 using the receiver’s B anchor statistics on the eligible genes, with deterministic ties. Use the identical human panel for both givers. Select no features on C, D, real redraws or model performance. With fewer than 64 eligible genes exclude and recount joint donor support.

@@ -1,5 +1,7 @@
 # CellAnalogy study decisions
 
+**Current decision.** Prioritize [M3 feature alignment](mts-minjun.md#m3) before expanding the panel of models. Compare aligned and shuffled columns on a fixed gene set and report the copy shortcut. Withhold donor-specific generalization claims while receiver-dependent gene selection remains unresolved. Require the [Stratified B and rank sensitivity comparison](paired-robustness.md) alongside each new paired scorecard.
+
 **Primary question** — With three cross-domain anchor populations, can a frozen model generate the distribution of a fourth population in a particular receiver? Start with animal-to-human translation by tissue and cohort. Test RNA, protein and accessibility separately. The model’s job in a discovery workflow is to propose a missing measurement. An organizer compares it with measured cells. A low error from copying B is a warning that a plausible prediction need not convey information about C.
 
 **Secondary question** — At the same four-probe budget, does A/B feedback help an agent choose a transfer method that improves hidden D? A result in the [scripted study](../evaluation/rehearsal/V2.md) is evidence about the policy tested. A stronger general claim would need replicated gains against both feedback-blind and fixed controls, with comparable completion and improved paired assignments. No policy training or gradient updates form part of this study.
