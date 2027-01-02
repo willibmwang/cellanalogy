@@ -1,5 +1,6 @@
 """One authenticated Modal Chat Completions attempt per frozen preview request."""
 
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
@@ -113,6 +114,32 @@ def stream_window(plan):
     return waves * (plan["wall_seconds"] + 300)
 
 
+def _stream_records(pool, generate, first, folder, model, plan):
+    """Read receipts in packet order, keeping at most two generations outstanding."""
+    records = [first]
+    pending = deque()
+    failed = False
+    while len(records) < plan["requests"]:
+        # After a 5xx wait for the next result alone. A second failure then
+        # leaves no queued work, even if the two responses arrived out of order.
+        width = 1 if failed else plan["concurrency"]
+        while len(pending) < width and len(records) + len(pending) < plan["requests"]:
+            pending.append(pool.submit(generate, len(records) + len(pending)))
+        record = pending.popleft().result()
+        records.append(record)
+        service_error = 500 <= (record["http"] or 0) < 600
+        if failed and service_error and len(records) < plan["requests"]:
+            # Replaying saved receipts recreates the same pause on restart.
+            token = digest([digest(plan), model, len(records) - 1, records[-2:]])
+            reviewed = batch._load(folder / "approval.json").get("reviewed_service_pauses", [])
+            require(isinstance(reviewed, list) and token in reviewed,
+                    f"Repeated service failures for {model}. Review before resuming: {token}")
+            failed = False
+        else:
+            failed = service_error
+    return records
+
+
 def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, submit=None):
     """Record the first request as part of the pilot and then process the rest."""
     plan, bodies = checked(folder, model, info)
@@ -123,7 +150,8 @@ def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, sub
     where.mkdir(mode=0o700, exist_ok=True)
     batch._check_directory(where)
     limit = 10800 if submit is not None else 3600
-    if plan.get("output_policy") == modal_format.STREAM_POLICY:
+    streaming = plan.get("output_policy") == modal_format.STREAM_POLICY
+    if streaming:
         require(submit is not None and concurrency == plan["concurrency"], "Use the streaming App")
         # The first request is serial. Leave room for one full wall budget per wave.
         limit = stream_window(plan)
@@ -137,7 +165,7 @@ def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, sub
     first = generate(0)
     print(model, "initial response", first["http"], first["trace"].get("error", "ok"), flush=True)
     error = first["trace"].get("error")
-    if plan.get("output_policy") == modal_format.STREAM_POLICY:
+    if streaming:
         require(first["http"] == 200 and first["trace"].keys() == {"prediction"},
                 "Check first streaming response before continuing")
         modal_grade.validate(first["trace"]["prediction"], 64)
@@ -148,7 +176,10 @@ def run(folder, model, info, authorization, *, concurrency=12, seconds=1800, sub
     require((first["usage"].get("input_tokens") or 0) <= plan["input_bound"],
             "Exceeded planned prompt allowance")
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
-        records = [first, *pool.map(generate, range(1, len(bodies)))]
+        if streaming:
+            records = _stream_records(pool, generate, first, folder, model, plan)
+        else:
+            records = [first, *pool.map(generate, range(1, len(bodies)))]
     receipt = modal_grade.lock(folder, model, [r["trace"] for r in records])
     print(model, "locked", receipt["outcomes"], flush=True)
     return receipt

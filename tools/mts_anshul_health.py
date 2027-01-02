@@ -44,13 +44,13 @@ def diagnostic(record):
     error = trace.get("error")
     if error == "missing":
         status = "missing"
-    elif error == "timeout":
+    elif error in ("timeout", "request_timeout"):
         status = "timeout_" + (phase or "unknown")
     elif http == 429:
         status = "rate_rejected"
     elif http is not None and 500 <= http < 600:
         status = "service"
-    elif error in ("max_tokens", "truncated"):
+    elif error in ("max_tokens", "truncated", "model_context_window_exceeded"):
         status = "truncated"
     elif error in ("invalid", "oversized", "refusal", "model_mismatch", "transport_error"):
         status = error
@@ -70,25 +70,41 @@ def diagnostic(record):
 
 
 def summary(records, *, scored_rows=None):
-    """One model, policy and trial. Supply every assigned slot in pair order, None for missing."""
+    """One model, policy and trial. Use None for missing, UNSENT only for confirmed unsent.
+
+    For A1 supply a dict keyed by the frozen packet digest (request_sha256).
+    Without the grader's pair mapping only request-level counts are available.
+    """
+    if scored_rows is not None:
+        targets = [t for pair in scored_rows for t in pair["targets"]]
+        keys = [t["request_sha256"] for t in targets]
+        require(isinstance(records, dict) and len(keys) == len(records) and set(keys) == set(records),
+                "A1 request roster mismatch")
+        records = [records[k] for k in keys]
+    elif isinstance(records, dict):
+        records = records.values()
     rows = [diagnostic(record) for record in records]
     require(rows and len(rows) % 2 == 0, "Expected both slots for every pair")
     counts = Counter(row["status"] for row in rows)
-    by_valid = [0, 0, 0]
-    for i in range(0, len(rows), 2):
-        by_valid[sum(r["status"] == "valid" for r in rows[i:i + 2])] += 1
+    by_valid = None
     if scored_rows is not None:
+        by_valid = [0, 0, 0]
+        for i in range(0, len(rows), 2):
+            by_valid[sum(r["status"] == "valid" for r in rows[i:i + 2])] += 1
         # A1 counts confirmed unsent slots as missing answers when scoring a frozen roster.
         buckets, errors = a1.waterfall(scored_rows)
         require(len(scored_rows) == sum(by_valid), "A1 pair count mismatch")
         require(by_valid[:2] == [buckets["neither"], buckets["one"]]
                 and errors["missing"] == counts["missing"] + counts["unsent"]
                 and errors["invalid"] == counts["invalid"], "A1 request counts disagree")
-        targets = [t for pair in scored_rows for t in pair["targets"]]
-        for target, row in zip(targets, rows, strict=True):
-            require(target["valid"] == (row["status"] == "valid")
-                    and (target["status"] == "missing") == (row["status"] in ("missing", "unsent"))
-                    and (target["status"] == "invalid") == (row["status"] == "invalid"),
+        for target, row, record in zip(targets, rows, records, strict=True):
+            if row["status"] in ("missing", "unsent"):
+                expected = "missing"
+            elif row["status"] == "valid":
+                expected = "ok"
+            else:
+                expected = record.get("trace", {}).get("error", "invalid")
+            require(target["valid"] == (row["status"] == "valid") and target["status"] == expected,
                     "A1 request status mismatch")
     usage = {}
     for key in ("input_tokens", "output_tokens"):
@@ -160,14 +176,14 @@ def demo():
     del answers[pairs[0].keys[1]]
     answers[pairs[1].keys[0]] = {"error": "invalid"}
     answers[pairs[1].keys[1]] = {"error": "max_tokens"}
-    slots = [dict(trace=answers[k], http=200) if k in answers else None
-             for pair in pairs for k in pair.keys]
-    slots[3].update(usage={"output_tokens": 249152},
-                    timing={"events": 2, "first_data_s": 1, "max_gap_s": 2, "elapsed_s": 3})
+    keys = sorted(k for pair in pairs for k in pair.keys)
+    slots = {k: dict(trace=answers[k], http=200) if k in answers else None for k in keys}
+    slots[pairs[1].keys[1]].update(usage={"output_tokens": 249152},
+                                   timing={"events": 2, "first_data_s": 1, "max_gap_s": 2, "elapsed_s": 3})
     report = summary(slots, scored_rows=a1.score(reader, pairs, answers)["rows"])
     details = report.pop("diagnostics")
     print("Synthetic A1 cross-check:", json.dumps(report))
-    print("Synthetic length stop:", json.dumps(details[3]))
+    print("Synthetic length stop:", json.dumps(next(d for d in details if d["status"] == "truncated")))
     print("Private replay checklist and budget worksheet: docs/mts-anshul-health.md")
 
 

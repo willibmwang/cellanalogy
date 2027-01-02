@@ -204,22 +204,50 @@ class HealthTests(unittest.TestCase):
         del answers[pairs[0].keys[1]]
         answers[pairs[1].keys[0]] = {"prediction": [[0] * 65] * 8}
         rows = a1.score(reader, pairs, answers)["rows"]
-        slots = [dict(trace=answers[k]) if k in answers else None for p in pairs for k in p.keys]
+        keys = sorted(k for pair in pairs for k in pair.keys)
+        slots = {k: dict(trace=answers[k]) if k in answers else None for k in keys}
         result = health.summary(slots, scored_rows=rows)
         self.assertEqual(result["outcomes"], {"valid": 7, "invalid": 1, "missing": 2})
         self.assertEqual(result["pairs_by_valid"], [1, 1, 3])
         self.assertEqual(result["usage"]["input_tokens"], dict(known_sum=None, unknown=10))
         self.assertEqual((result["assigned"], result["terminal"], result["valid"]), (10, 8, 7))
+        self.assertIsNone(health.summary(slots)["pairs_by_valid"])
+        unsent = health.summary({**slots, pairs[0].keys[0]: health.UNSENT}, scored_rows=rows)
+        self.assertEqual(unsent["outcomes"], {"valid": 7, "invalid": 1, "missing": 1, "unsent": 1})
+        self.assertEqual(result, health.summary(dict(reversed(slots.items())), scored_rows=rows))
         with self.assertRaisesRegex(ValueError, "A1"):
-            health.summary(slots[:-2], scored_rows=rows)
+            health.summary({k: slots[k] for k in keys[:-1]}, scored_rows=rows)
         with self.assertRaisesRegex(ValueError, "A1"):
-            health.summary(slots[:2] + [{"trace": {"error": "timeout"}}] + slots[3:],
+            health.summary({**slots, pairs[1].keys[0]: {"trace": {"error": "timeout"}}},
                            scored_rows=rows)
-        with self.assertRaisesRegex(ValueError, "A1"):
-            health.summary(list(reversed(slots)), scored_rows=rows)
         other = health.diagnostic({"trace": {"error": "SENTINEL"}, "usage": {"private": 1}})
         self.assertEqual(other["status"], "unclassified")
         self.assertNotIn("SENTINEL", json.dumps(other))
+
+    def test_native_timeout_and_length_stop_retain_reported_usage(self):
+        report = health.summary([
+            {"trace": {"error": "request_timeout"}},
+            {"trace": {"error": "model_context_window_exceeded"},
+             "usage": {"input_tokens": 200, "output_tokens": 0}},
+        ])
+        self.assertEqual(report["outcomes"], {"timeout_unknown": 1, "truncated": 1})
+        self.assertEqual(report["usage"]["input_tokens"], {"known_sum": 200, "unknown": 1})
+        self.assertEqual(report["usage"]["output_tokens"], {"known_sum": 0, "unknown": 1})
+
+    def test_packet_order_is_not_pair_order(self):
+        reader, pairs, answers = a1.examples(3)
+        keys = sorted(answers)  # paired.serialize sorts packets by digest.
+        answers[keys[0]] = {"error": "http_502"}
+        answers[keys[1]] = {"error": "max_tokens"}
+        rows = a1.score(reader, pairs, answers)["rows"]
+        slots = {k: dict(trace=answers[k], http=502 if k == keys[0] else 200) for k in keys}
+        self.assertIsNone(health.summary(list(slots.values()))["pairs_by_valid"])
+        report = health.summary(slots, scored_rows=rows)
+        self.assertEqual(report["pairs_by_valid"], [0, 2, 1])
+        self.assertEqual(report["outcomes"], {"valid": 4, "service": 1, "truncated": 1})
+        slots[keys[0]], slots[keys[1]] = slots[keys[1]], slots[keys[0]]
+        with self.assertRaisesRegex(ValueError, "A1 request status"):
+            health.summary(slots, scored_rows=rows)
 
     def test_concurrent_claim_and_restart_preserve_failure(self):
         path = self.root / "000"
@@ -298,6 +326,78 @@ class HealthTests(unittest.TestCase):
                          [listing, call(self.slug, 0, dict(bodies[0], model=alias)), listing])
         saved = json.loads((self.root / self.slug / "000.json").read_text())
         self.assertEqual(health.diagnostic(saved)["status"], "service")
+
+    def test_separated_service_errors_do_not_pause_or_retry(self):
+        plan, service, bodies = self.streaming_stage()
+        remote = Mock()
+
+        def reply(slug, i, body):
+            if i == -1:
+                return {"available": True}
+            if i in (1, 3, 5):
+                return dict(http=502, trace={"error": "http_502"}, usage={})
+            if i == 2:
+                return dict(http=200, trace={"error": "invalid"}, usage={})
+            return dict(http=200, trace={"prediction": MATRIX}, usage={})
+
+        remote.remote.side_effect = reply
+        with patch.object(modal_run, "checked", return_value=(plan, bodies)), \
+                patch.object(modal_run.modal_grade, "lock", return_value={"outcomes": {}}) as lock, \
+                redirect_stdout(StringIO()):
+            modal_app.collect(self.root, self.slug, service, remote)
+        self.assertEqual(sorted(c.args[1] for c in remote.remote.call_args_list), list(range(-1, 118)))
+        traces = lock.call_args.args[2]
+        self.assertEqual([t.get("error") for t in traces[1:6]],
+                         ["http_502", "invalid", "http_502", None, "http_502"])
+
+    def test_repeated_service_errors_pause_until_review_then_resume_only_unsent(self):
+        plan, service, bodies = self.streaming_stage()
+        stage = self.root.parent / "trial"
+        directory = stage / self.slug
+        approval = stage / "approval.json"
+        approval.write_text("{}")
+        remote = Mock()
+
+        def reply(slug, i, body):
+            if i == -1:
+                return {"available": True}
+            # Fail the 47th and 48th generations after a healthy start.
+            if i in (46, 47):
+                status = 502 if i == 46 else 503
+                return dict(http=status, trace={"error": f"http_{status}"}, usage={})
+            return dict(http=200, trace={"prediction": MATRIX}, usage={})
+
+        remote.remote.side_effect = reply
+        with patch.object(modal_run, "checked", return_value=(plan, bodies)), \
+                patch.object(modal_run.modal_grade, "lock", return_value={"outcomes": {}}) as lock, \
+                redirect_stdout(StringIO()):
+            for _ in range(2):
+                with self.assertRaisesRegex(ValueError, "Repeated service failures") as paused:
+                    modal_app.collect(stage, self.slug, service, remote)
+                lock.assert_not_called()
+                sent = [c.args[1] for c in remote.remote.call_args_list if c.args[1] >= 0]
+                self.assertEqual(sorted(sent), list(range(48)))
+                self.assertFalse(list(directory.glob("*.pending")))
+            before = [json.loads((directory / f"{i:03d}.json").read_text()) for i in range(48)]
+            report = health.summary(before + [health.UNSENT] * 70)
+            self.assertEqual(report["outcomes"], {"valid": 46, "service": 2, "unsent": 70})
+            self.assertEqual((report["terminal"], report["assigned"]), (48, 118))
+            token = digest([digest(plan), self.slug, 47, before[-2:]])
+            self.assertIn(token, str(paused.exception))
+            approval.write_text(json.dumps({"reviewed_service_pauses": ["unrelated"]}))
+            remote.reset_mock()
+            with self.assertRaisesRegex(ValueError, "Repeated service failures"):
+                modal_app.collect(stage, self.slug, service, remote)
+            self.assertEqual(remote.remote.call_args_list, [call(self.slug, -1, None)])
+            approval.write_text(json.dumps({"reviewed_service_pauses": [token]}))
+            remote.reset_mock()
+            modal_app.collect(stage, self.slug, service, remote)
+            self.assertEqual(sorted(c.args[1] for c in remote.remote.call_args_list),
+                             [-1, *range(48, 118)])
+            lock.assert_called_once()
+            traces = lock.call_args.args[2]
+            self.assertEqual(len(traces), 118)
+            self.assertEqual(traces[46:48], [{"error": "http_502"}, {"error": "http_503"}])
 
     def test_interrupted_submission_blocks_app_restart(self):
         directory = self.root / self.slug
